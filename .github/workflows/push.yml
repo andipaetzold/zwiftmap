@@ -44,7 +44,7 @@ jobs:
           echo "${API_ENV_YAML}" >> .env.yaml
           gcloud functions deploy api --gen2 \
                                       --region=europe-west1 \
-                                      --runtime=nodejs20 \
+                                      --runtime=nodejs26 \
                                       --trigger-http \
                                       --env-vars-file .env.yaml \
                                       --memory=1G \
