@@ -44,7 +44,7 @@ jobs:
           echo "${API_ENV_YAML}" >> .env.yaml
           gcloud functions deploy api --gen2 \
                                       --region=europe-west1 \
-                                      --runtime=nodejs20 \
+                                      --runtime=nodejs26 \
                                       --trigger-http \
                                       --env-vars-file .env.yaml \
                                       --memory=1G \
@@ -96,7 +96,7 @@ jobs:
         working-directory: frontend
 
       - name: Deploy
-        run: npm run deploy -- --prod
+        run: npm run deploy -- --prod --no-build
         if: github.ref == 'refs/heads/main'
         working-directory: frontend
         env:

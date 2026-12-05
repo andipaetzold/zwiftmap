@@ -93,7 +93,7 @@
     "happy-dom": "21.0.4",
     "husky": "9.1.7",
     "lint-staged": "16.4.0",
-    "netlify-cli": "12.2.8",
+    "netlify-cli": "27.23.0",
     "prettier": "3.9.10",
     "pwa-asset-generator": "8.1.7",
     "sass": "1.107.0",
