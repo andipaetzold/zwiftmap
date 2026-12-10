@@ -94,7 +94,7 @@
     "husky": "9.1.7",
     "lint-staged": "17.6.3",
     "netlify-cli": "27.23.0",
-    "prettier": "3.9.10",
+    "prettier": "3.10.2",
     "pwa-asset-generator": "8.1.7",
     "sass": "1.107.0",
     "schema-dts": "2.1.0",
