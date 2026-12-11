@@ -1,6 +1,7 @@
 import turfDistance from "@turf/distance";
 import { point as turfPoint } from "@turf/helpers";
 import { useMemo } from "react";
+import { latLngToPosition } from "../../../../shared/coordinates";
 import { LatLngAlt } from "../../../../types";
 import { ElevationChart } from "../../../ElevationChart";
 
@@ -19,9 +20,11 @@ export function CustomRouteElevationChart({ stream }: Props) {
         .map((latlng, index, array) =>
           index === 0
             ? 0
-            : turfDistance(turfPoint(array[index - 1]), turfPoint(latlng), {
-                units: "meters",
-              }),
+            : turfDistance(
+                turfPoint(latLngToPosition(array[index - 1])),
+                turfPoint(latLngToPosition(latlng)),
+                { units: "meters" },
+              ),
         )
         .reduce(
           (prev, cur, index) =>
