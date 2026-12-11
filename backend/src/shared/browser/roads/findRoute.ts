@@ -86,14 +86,14 @@ export function findRoute(
 
 function distance(from: RoadsNode, to: RoadsNode): number {
   return turfDistance(
-    turfPoint(latLngToPosition([from.position[0], from.position[1]])),
-    turfPoint(latLngToPosition([to.position[0], to.position[1]]))
+    turfPoint(latLngToPosition(from.position)),
+    turfPoint(latLngToPosition(to.position))
   );
 }
 
 function edgeDistance(edge: RoadsEdge): number {
   return turfLength(
-    turfLineString(edge.stream.map((p) => latLngToPosition([p[0], p[1]])))
+    turfLineString(edge.stream.map((latlng) => latLngToPosition(latlng)))
   );
 }
 

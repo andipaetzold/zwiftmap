@@ -64,22 +64,26 @@ export class Roads {
       newRoads.createEdge(
         newNodes.get(edge.from)!,
         newNodes.get(edge.to)!,
-        edge.stream.slice(1, -1)
+        edge.stream.slice(1, -1),
       );
     }
 
     return newRoads;
   }
 
-  splitEdge({ edge, edgeStreamIndex, position }: SnappedPoint): RoadsNode {
+  splitEdge({
+    edge,
+    edgeStreamIndex,
+    position: positionLatLng,
+  }: SnappedPoint): RoadsNode {
     this.#edges.delete(edge);
     edge.from.edges.delete(edge);
     edge.to.edges.delete(edge);
 
     const nearestExistingPoint = edge.stream[edgeStreamIndex];
     const newNode = this.createNode([
-      position[0],
-      position[1],
+      positionLatLng[0],
+      positionLatLng[1],
       nearestExistingPoint[2],
     ]);
 
@@ -93,19 +97,19 @@ export class Roads {
     } else if (
       turfNearestPointOnLine(
         lineString(
-          [fromStream[fromStream.length - 1], nearestExistingPoint].map((p) =>
-            latLngToPosition([p[0], p[1]])
-          )
+          [fromStream[fromStream.length - 1], nearestExistingPoint].map(
+            (latlng) => latLngToPosition(latlng)
+          ),
         ),
-        latLngToPosition([position[0], position[1]])
+        latLngToPosition(positionLatLng)
       ).properties.dist! <
       turfNearestPointOnLine(
         lineString(
-          [nearestExistingPoint, toStream[0]].map((p) =>
-            latLngToPosition([p[0], p[1]])
+          [nearestExistingPoint, toStream[0]].map((latlng) =>
+            latLngToPosition(latlng),
           )
         ),
-        latLngToPosition([position[0], position[1]])
+        latLngToPosition(positionLatLng)
       ).properties.dist!
     ) {
       toStream.unshift(nearestExistingPoint);
@@ -128,7 +132,7 @@ export class Roads {
       turfNearestPointOnLine(
         turfLineString(edge.stream.map(([lat, lng, alt]) => [lng, lat, alt])),
         latLngToPosition(point)
-      )
+      ),
     );
     const nearestPosition = minBy(
       nearestPositions,

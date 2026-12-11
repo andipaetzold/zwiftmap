@@ -15,7 +15,9 @@ interface Props {
 export function CustomRouteFacts({ stream }: Props) {
   const distance = useMemo(
     () =>
-      turfLength(lineString(stream.map((p) => latLngToPosition([p[0], p[1]])))),
+      turfLength(
+        lineString(stream.map((latlng) => latLngToPosition(latlng))),
+      ),
     [stream],
   );
   const elevation = useMemo(

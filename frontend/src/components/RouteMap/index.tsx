@@ -179,10 +179,8 @@ function useRouteStreams(state: LocationState): RouteStreams | undefined {
           index === 0
             ? 0
             : turfDistance(
-                turfPoint(
-                  latLngToPosition([array[index - 1][0], array[index - 1][1]]),
-                ),
-                turfPoint(latLngToPosition([latlng[0], latlng[1]])),
+                turfPoint(latLngToPosition(array[index - 1])),
+                turfPoint(latLngToPosition(latlng)),
                 { units: "meters" },
               ),
         )

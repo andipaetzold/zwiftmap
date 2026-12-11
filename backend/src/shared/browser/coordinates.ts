@@ -1,9 +1,12 @@
-export function positionToLatLng(position: number[]): [number, number] {
+export function positionToLatLng(
+  position: number[],
+): [lat: number, lng: number] {
   return [position[1], position[0]];
 }
 
 export function latLngToPosition(
-  latLng: [number, number] | { lat: number; lng: number }
+  latLng:
+    [lat: number, lng: number, alt?: number] | { lat: number; lng: number },
 ): number[] {
   if (Array.isArray(latLng)) {
     return [latLng[1], latLng[0]];
