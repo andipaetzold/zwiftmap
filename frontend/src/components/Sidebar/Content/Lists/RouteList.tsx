@@ -1,19 +1,12 @@
 import { Button } from "@react-md/button";
 import { List, SimpleListItem } from "@react-md/list";
-import {
-  CloudSVGIcon,
-  EventSVGIcon,
-  ModeEditSVGIcon,
-} from "@react-md/material-icons";
+import { CloudSVGIcon, EventSVGIcon, ModeEditSVGIcon } from "@react-md/material-icons";
 import { MenuItemSeparator } from "@react-md/menu";
 import { Helmet } from "react-helmet-async";
 import { routes } from "zwift-data";
 import { useSessionSettings } from "../../../../hooks/useSessionSettings";
 import { useSettings } from "../../../../hooks/useSettings";
-import {
-  LocationStateDefault,
-  navigate,
-} from "../../../../services/location-state";
+import { LocationStateDefault, navigate } from "../../../../services/location-state";
 import { sortRoute } from "../../../../util/sort";
 import { StravaAvatar } from "../../../Avatar";
 import { ListItemRoute } from "../../../ListItemRoute";
@@ -32,16 +25,10 @@ export function RouteList({ state }: Props) {
     <>
       <Helmet>
         <title>{state.world.name}</title>
-        <meta
-          name="description"
-          content={`List routes in ${state.world.name} on Zwift`}
-        />
+        <meta name="description" content={`List routes in ${state.world.name} on Zwift`} />
 
         <meta property="og:title" content={`${state.world.name} - ZwiftMap`} />
-        <meta
-          property="og:description"
-          content={`List routes in ${state.world.name} on Zwift`}
-        />
+        <meta property="og:description" content={`List routes in ${state.world.name} on Zwift`} />
       </Helmet>
 
       <List style={{ paddingTop: 0, paddingBottom: 0 }} role="presentation">
@@ -104,11 +91,7 @@ export function RouteList({ state }: Props) {
         <MenuItemSeparator />
       </List>
 
-      <List
-        style={{ paddingTop: 0 }}
-        role="list"
-        aria-label={`Routes in ${state.world.name}`}
-      >
+      <List style={{ paddingTop: 0 }} role="list" aria-label={`Routes in ${state.world.name}`}>
         <SortButton />
         {routes
           .filter((route) => route.world === state.world.slug)
@@ -116,11 +99,7 @@ export function RouteList({ state }: Props) {
           .filter((route) => route.stravaSegmentId !== undefined)
           .sort((a, b) => sortRoute(sortState, a, b))
           .map((route) => (
-            <ListItemRoute
-              route={route}
-              key={route.slug}
-              showWorldName={false}
-            />
+            <ListItemRoute route={route} key={route.slug} showWorldName={false} />
           ))}
       </List>
     </>

@@ -20,8 +20,7 @@ export function Time({ seconds: secondsInput }: Props) {
   } else {
     return (
       <>
-        {hours}:{minutes.toString().padStart(2, "0")}:
-        {seconds.toString().padStart(2, "0")}h
+        {hours}:{minutes.toString().padStart(2, "0")}:{seconds.toString().padStart(2, "0")}h
       </>
     );
   }

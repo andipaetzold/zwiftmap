@@ -6,15 +6,9 @@ import { Record, String } from "runtypes";
 import { World, worlds } from "zwift-data";
 import { latLngToPosition } from "../../../../shared/browser/coordinates.js";
 import { WORLD_ROADS } from "../../../../shared/browser/roads/index.js";
-import {
-  readStravaFog,
-  writeStravaFogStats,
-} from "../../../../shared/persistence/index.js";
+import { readStravaFog, writeStravaFogStats } from "../../../../shared/persistence/index.js";
 import { readStravaActivitiesByWorld } from "../../../../shared/persistence/stravaActivity.js";
-import {
-  calcCoveredEdges,
-  DetailedActivity,
-} from "../../../../shared/services/strava/index.js";
+import { calcCoveredEdges, DetailedActivity } from "../../../../shared/services/strava/index.js";
 import { Session } from "../../../types.js";
 
 const slugs = worlds.map((w) => w.slug as string);
@@ -41,10 +35,7 @@ export async function handleGETStravaFogStats(req: Request, res: Response) {
   const stravaFog = await readStravaFog(stravaAthleteId, world.slug);
   let stats = stravaFog?.stats;
   if (!stats) {
-    const activities = await readStravaActivitiesByWorld(
-      stravaAthleteId,
-      world.slug
-    );
+    const activities = await readStravaActivitiesByWorld(stravaAthleteId, world.slug);
 
     stats = {
       activityDistance: getActivityDistance(activities),
@@ -81,10 +72,7 @@ async function getWorldDistance(world: World) {
   return round(sum(distances));
 }
 
-async function getUnlockedDistance(
-  world: World,
-  activities: DetailedActivity[]
-) {
+async function getUnlockedDistance(world: World, activities: DetailedActivity[]) {
   const coveredEdges = await calcCoveredEdges(world, activities);
   const coveredEdgeDistances = coveredEdges
     .map((stream) => lineString(stream))

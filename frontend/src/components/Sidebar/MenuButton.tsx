@@ -21,16 +21,13 @@ interface Props {
 
 export function MenuButton({ onBottomSheetClose }: Props) {
   const [visible, setVisible] = useState(false);
-  const { menuRef, menuProps, toggleRef, toggleProps } = useMenu<HTMLLIElement>(
-    {
-      baseId: "sidebar-menu",
-      visible,
-      setVisible,
-      anchor: BOTTOM_RIGHT_ANCHOR,
-    }
-  );
-  const [settingsDialogVisible, showSettingsDialog, hideSettingsDialog] =
-    useToggle(false);
+  const { menuRef, menuProps, toggleRef, toggleProps } = useMenu<HTMLLIElement>({
+    baseId: "sidebar-menu",
+    visible,
+    setVisible,
+    anchor: BOTTOM_RIGHT_ANCHOR,
+  });
+  const [settingsDialogVisible, showSettingsDialog, hideSettingsDialog] = useToggle(false);
   const [infoDialogVisible, showInfoDialog, hideInfoDialog] = useToggle(false);
 
   const isMobile = useIsMobile();
@@ -75,10 +72,7 @@ export function MenuButton({ onBottomSheetClose }: Props) {
         </List>
       </Menu>
 
-      <SettingsDialog
-        visible={settingsDialogVisible}
-        onClose={hideSettingsDialog}
-      />
+      <SettingsDialog visible={settingsDialogVisible} onClose={hideSettingsDialog} />
 
       <InfoDialog visible={infoDialogVisible} onClose={hideInfoDialog} />
     </>

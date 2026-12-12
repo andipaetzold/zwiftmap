@@ -21,13 +21,10 @@ export class FirestoreStore extends Store {
 
   async get(
     sessionId: string,
-    callback: (err?: Error | null, session?: SessionData | null) => void
+    callback: (err?: Error | null, session?: SessionData | null) => void,
   ): Promise<void> {
     try {
-      const doc = await this.#firestore
-        .collection(this.#collection)
-        .doc(sessionId)
-        .get();
+      const doc = await this.#firestore.collection(this.#collection).doc(sessionId).get();
 
       if (!doc.exists) {
         callback();
@@ -48,7 +45,7 @@ export class FirestoreStore extends Store {
   async set(
     sessionId: string,
     session: SessionData,
-    callback?: (err?: Error) => void
+    callback?: (err?: Error) => void,
   ): Promise<void> {
     try {
       const expireAt = session.cookie?.expires ?? null;
@@ -57,25 +54,16 @@ export class FirestoreStore extends Store {
         expireAt: expireAt ? new Date(expireAt) : null,
       };
 
-      await this.#firestore
-        .collection(this.#collection)
-        .doc(sessionId)
-        .set(data);
+      await this.#firestore.collection(this.#collection).doc(sessionId).set(data);
       callback?.();
     } catch (e) {
       callback?.(e as Error);
     }
   }
 
-  async destroy(
-    sessionId: string,
-    callback?: (err?: Error) => void
-  ): Promise<void> {
+  async destroy(sessionId: string, callback?: (err?: Error) => void): Promise<void> {
     try {
-      await this.#firestore
-        .collection(this.#collection)
-        .doc(sessionId)
-        .delete();
+      await this.#firestore.collection(this.#collection).doc(sessionId).delete();
       callback?.();
     } catch (e) {
       callback?.(e as Error);

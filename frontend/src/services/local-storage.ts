@@ -25,8 +25,7 @@ export function addLocalStorageListener(
   key: string,
   callback: (value: string | null) => void,
 ): () => void {
-  const listener = (v: string | null | undefined) =>
-    callback(v as string | null);
+  const listener = (v: string | null | undefined) => callback(v as string | null);
   emitter.on(key, listener);
   return () => emitter.off(key, listener);
 }

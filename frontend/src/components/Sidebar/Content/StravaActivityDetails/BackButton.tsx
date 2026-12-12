@@ -1,10 +1,7 @@
 import { TextIconSpacing } from "@react-md/icon";
 import { SimpleListItem } from "@react-md/list";
 import { ListSVGIcon } from "@react-md/material-icons";
-import {
-  DEFAULT_WORLD,
-  LocationStateStravaActivity,
-} from "../../../../services/location-state";
+import { DEFAULT_WORLD, LocationStateStravaActivity } from "../../../../services/location-state";
 import { ButtonState } from "../../../ButtonState";
 
 interface Props {
@@ -21,9 +18,7 @@ export function BackButton({ state }: Props) {
           type: "strava-activities",
         }}
       >
-        <TextIconSpacing icon={<ListSVGIcon />}>
-          Strava activities
-        </TextIconSpacing>
+        <TextIconSpacing icon={<ListSVGIcon />}>Strava activities</TextIconSpacing>
       </ButtonState>
     </SimpleListItem>
   );

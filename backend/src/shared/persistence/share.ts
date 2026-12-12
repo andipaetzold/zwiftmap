@@ -9,59 +9,55 @@ import { Share } from "./types.js";
 
 const { decompressFromBase64, compressToBase64 } = lzString;
 
-const collection = firestore
-  .collection(SHARES_COLLECTION_NAME)
-  .withConverter<Share>({
-    fromFirestore: (snap: QueryDocumentSnapshot) => {
-      const share = snap.data() as any;
-      share.id = snap.id;
+const collection = firestore.collection(SHARES_COLLECTION_NAME).withConverter<Share>({
+  fromFirestore: (snap: QueryDocumentSnapshot) => {
+    const share = snap.data() as any;
+    share.id = snap.id;
 
-      switch (share.type) {
-        case "strava-activity":
-          return {
-            ...share,
-            streams: mapValues(share.streams, (stream) => {
-              let data: any;
-              try {
-                data = JSON.parse(stream.data);
-              } catch {
-                const decompressed = decompressFromBase64(stream.data);
-                if (decompressed === null) {
-                  return [];
-                }
-                data = JSON.parse(decompressed);
+    switch (share.type) {
+      case "strava-activity":
+        return {
+          ...share,
+          streams: mapValues(share.streams, (stream) => {
+            let data: any;
+            try {
+              data = JSON.parse(stream.data);
+            } catch {
+              const decompressed = decompressFromBase64(stream.data);
+              if (decompressed === null) {
+                return [];
               }
+              data = JSON.parse(decompressed);
+            }
 
-              return { ...stream, data };
-            }),
-          };
-        default:
-          throw new Error(`'${share.type}' is not a valid share type`);
-      }
-    },
-    toFirestore: (share: Share) => {
-      switch (share.type) {
-        case "strava-activity":
-          return {
-            ...share,
-            streams: mapValues(share.streams, (stream) => ({
-              ...stream,
-              data: compressToBase64(JSON.stringify(stream!.data)),
-            })),
-          };
-        default:
-          throw new Error(`'${share.type}' is not a valid share type`);
-      }
-    },
-  });
+            return { ...stream, data };
+          }),
+        };
+      default:
+        throw new Error(`'${share.type}' is not a valid share type`);
+    }
+  },
+  toFirestore: (share: Share) => {
+    switch (share.type) {
+      case "strava-activity":
+        return {
+          ...share,
+          streams: mapValues(share.streams, (stream) => ({
+            ...stream,
+            data: compressToBase64(JSON.stringify(stream!.data)),
+          })),
+        };
+      default:
+        throw new Error(`'${share.type}' is not a valid share type`);
+    }
+  },
+});
 
 export function getShareUrl(id: string) {
   return `${config.frontendUrl}/s/${id}`;
 }
 
-export async function writeShare(
-  shareWithoutId: Omit<Share, "id">
-): Promise<Share> {
+export async function writeShare(shareWithoutId: Omit<Share, "id">): Promise<Share> {
   const snap = await collection
     .where("athlete.id", "==", shareWithoutId.athlete.id)
     .where("activity.id", "==", shareWithoutId.activity.id)

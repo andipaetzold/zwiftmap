@@ -6,16 +6,8 @@ import edgeCastle4 from "./edges/castle-4.js";
 import edgeCastle5 from "./edges/castle-5.js";
 import edgeCastle6 from "./edges/castle-6.js";
 import edgeCastle7 from "./edges/castle-7.js";
-import {
-  edgeCastleSouthA1,
-  edgeCastleSouthA2,
-  edgeCastleSouthA3,
-} from "./edges/castle-south-a.js";
-import {
-  edgeCastleSouthB1,
-  edgeCastleSouthB2,
-  edgeCastleSouthB3,
-} from "./edges/castle-south-b.js";
+import { edgeCastleSouthA1, edgeCastleSouthA2, edgeCastleSouthA3 } from "./edges/castle-south-a.js";
+import { edgeCastleSouthB1, edgeCastleSouthB2, edgeCastleSouthB3 } from "./edges/castle-south-b.js";
 import edgeCountryAToB from "./edges/country-a-to-b.js";
 import edgeCountryBToCastle from "./edges/country-b-to-castle.js";
 import edgeCountryBToTemple from "./edges/country-b-to-temple.js";
@@ -26,11 +18,7 @@ import edgeCountryCastleToE from "./edges/country-castle-to-e.js";
 import edgeCountryDToE from "./edges/country-d-to-e.js";
 import edgeCountryDToF from "./edges/country-d-to-f.js";
 import edgeCountryDToPaddock from "./edges/country-d-to-paddock.js";
-import {
-  edgeCountryE1,
-  edgeCountryE2,
-  edgeCountryE3,
-} from "./edges/country-e.js";
+import { edgeCountryE1, edgeCountryE2, edgeCountryE3 } from "./edges/country-e.js";
 import edgeCountryNeokyo from "./edges/country-neokyo.js";
 import edgeCountryNeokyo2 from "./edges/country-neokyo-2.js";
 import edgeCountryPaddockToA from "./edges/country-paddock-to-a.js";
@@ -230,12 +218,8 @@ const PADDOCK_NEOKYO_NORTH_2 = createNode([-10.781446, 165.8438, 66.4]);
 const PADDOCK_NEOKYO_NORTH_3 = createNode([-10.780777, 165.842094, 66.4]);
 const PADDOCK_NEOKYO_NORTH_4 = createNode([-10.780777, 165.843816, 66.4]);
 const PADDOCK_NEOKYO_NORTH_MIDDLE = createNode([-10.780276, 165.842995, 66.4]);
-const PADDOCK_NEOKYO_NORTH_ROW_FRONT = createNode([
-  -10.782184, 165.843006, 66.4,
-]);
-const PADDOCK_NEOKYO_NORTH_ROW_BACK = createNode([
-  -10.781477, 165.842995, 66.4,
-]);
+const PADDOCK_NEOKYO_NORTH_ROW_FRONT = createNode([-10.782184, 165.843006, 66.4]);
+const PADDOCK_NEOKYO_NORTH_ROW_BACK = createNode([-10.781477, 165.842995, 66.4]);
 const PADDOCK_NEOKYO_NORTH_EXIT_1 = createNode([-10.782895, 165.843006, 66.4]);
 const PADDOCK_NEOKYO_NORTH_EXIT_2 = createNode([-10.783338, 165.843019, 66.4]);
 const PADDOCK_NEOKYO_NORTH_EXIT_3 = createNode([-10.783169, 165.842577, 66.4]);
@@ -243,36 +227,12 @@ createEdge(PADDOCK_NEOKYO_NORTH_1, PADDOCK_NEOKYO_NORTH_ROW_FRONT, [], false);
 createEdge(PADDOCK_NEOKYO_NORTH_2, PADDOCK_NEOKYO_NORTH_ROW_FRONT, [], false);
 createEdge(PADDOCK_NEOKYO_NORTH_3, PADDOCK_NEOKYO_NORTH_ROW_BACK, [], false);
 createEdge(PADDOCK_NEOKYO_NORTH_4, PADDOCK_NEOKYO_NORTH_ROW_BACK, [], false);
-createEdge(
-  PADDOCK_NEOKYO_NORTH_MIDDLE,
-  PADDOCK_NEOKYO_NORTH_ROW_BACK,
-  [],
-  false
-);
-createEdge(
-  PADDOCK_NEOKYO_NORTH_ROW_BACK,
-  PADDOCK_NEOKYO_NORTH_ROW_FRONT,
-  [],
-  false
-);
-createEdge(
-  PADDOCK_NEOKYO_NORTH_ROW_FRONT,
-  PADDOCK_NEOKYO_NORTH_EXIT_1,
-  [],
-  false
-);
+createEdge(PADDOCK_NEOKYO_NORTH_MIDDLE, PADDOCK_NEOKYO_NORTH_ROW_BACK, [], false);
+createEdge(PADDOCK_NEOKYO_NORTH_ROW_BACK, PADDOCK_NEOKYO_NORTH_ROW_FRONT, [], false);
+createEdge(PADDOCK_NEOKYO_NORTH_ROW_FRONT, PADDOCK_NEOKYO_NORTH_EXIT_1, [], false);
 createEdge(PADDOCK_NEOKYO_NORTH_EXIT_1, PADDOCK_NEOKYO_NORTH_EXIT_2, [], false);
-createEdge(
-  PADDOCK_NEOKYO_NORTH_EXIT_3,
-  PADDOCK_NEOKYO_NORTH_EXIT_2,
-  edgePaddockNeokyoExit1
-);
-createEdge(
-  PADDOCK_NEOKYO_NORTH_EXIT_1,
-  PADDOCK_NEOKYO_NORTH_EXIT_3,
-  edgePaddockNeokyoExit2,
-  false
-);
+createEdge(PADDOCK_NEOKYO_NORTH_EXIT_3, PADDOCK_NEOKYO_NORTH_EXIT_2, edgePaddockNeokyoExit1);
+createEdge(PADDOCK_NEOKYO_NORTH_EXIT_1, PADDOCK_NEOKYO_NORTH_EXIT_3, edgePaddockNeokyoExit2, false);
 
 // Paddock Neokyo South
 const PADDOCK_NEOKYO_SOUTH_1 = createNode([-10.807506, 165.838333, 63]);
@@ -283,24 +243,9 @@ const PADDOCK_NEOKYO_SOUTH_MIDDLE = createNode([-10.808323, 165.839514, 63]);
 const PADDOCK_NEOKYO_SOUTH_ROW_BACK = createNode([-10.807169, 165.839159, 63]);
 const PADDOCK_NEOKYO_SOUTH_ROW_FRONT = createNode([-10.806521, 165.838969, 63]);
 const PADDOCK_NEOKYO_SOUTH_EXIT = createNode([-10.805406, 165.838655, 63]);
-createEdge(
-  PADDOCK_NEOKYO_SOUTH_MIDDLE,
-  PADDOCK_NEOKYO_SOUTH_ROW_BACK,
-  [],
-  false
-);
-createEdge(
-  PADDOCK_NEOKYO_SOUTH_ROW_BACK,
-  PADDOCK_NEOKYO_SOUTH_ROW_FRONT,
-  [],
-  false
-);
-createEdge(
-  PADDOCK_NEOKYO_SOUTH_ROW_FRONT,
-  PADDOCK_NEOKYO_SOUTH_EXIT,
-  [],
-  false
-);
+createEdge(PADDOCK_NEOKYO_SOUTH_MIDDLE, PADDOCK_NEOKYO_SOUTH_ROW_BACK, [], false);
+createEdge(PADDOCK_NEOKYO_SOUTH_ROW_BACK, PADDOCK_NEOKYO_SOUTH_ROW_FRONT, [], false);
+createEdge(PADDOCK_NEOKYO_SOUTH_ROW_FRONT, PADDOCK_NEOKYO_SOUTH_EXIT, [], false);
 createEdge(PADDOCK_NEOKYO_SOUTH_1, PADDOCK_NEOKYO_SOUTH_ROW_FRONT, [], false);
 createEdge(PADDOCK_NEOKYO_SOUTH_2, PADDOCK_NEOKYO_SOUTH_ROW_FRONT, [], false);
 createEdge(PADDOCK_NEOKYO_SOUTH_3, PADDOCK_NEOKYO_SOUTH_ROW_BACK, [], false);
@@ -327,40 +272,16 @@ createEdge(NEOKYO_ROOFTOP_3, NEOKYO_ROOFTOP_4, edgeNeokyoRooftopJunction4);
 const NEOKYO_CASTLE_NORTH_1 = createNode([-10.799473, 165.842966, 66.6]);
 const NEOKYO_CASTLE_NORTH_2 = createNode([-10.799225, 165.842721, 66.4]);
 const NEOKYO_CASTLE_NORTH_3 = createNode([-10.799083, 165.842987, 66.4]);
-createEdge(
-  NEOKYO_CASTLE_NORTH_2,
-  NEOKYO_CASTLE_NORTH_1,
-  edgeNeokyoCastleNorth1
-);
-createEdge(
-  NEOKYO_CASTLE_NORTH_2,
-  NEOKYO_CASTLE_NORTH_3,
-  edgeNeokyoCastleNorth2
-);
-createEdge(
-  NEOKYO_CASTLE_NORTH_3,
-  NEOKYO_CASTLE_NORTH_1,
-  edgeNeokyoCastleNorth3
-);
+createEdge(NEOKYO_CASTLE_NORTH_2, NEOKYO_CASTLE_NORTH_1, edgeNeokyoCastleNorth1);
+createEdge(NEOKYO_CASTLE_NORTH_2, NEOKYO_CASTLE_NORTH_3, edgeNeokyoCastleNorth2);
+createEdge(NEOKYO_CASTLE_NORTH_3, NEOKYO_CASTLE_NORTH_1, edgeNeokyoCastleNorth3);
 
 const NEOKYO_CASTLE_SOUTH_1 = createNode([-10.803689, 165.843738, 65.6]);
 const NEOKYO_CASTLE_SOUTH_2 = createNode([-10.803578, 165.844116, 65.6]);
 const NEOKYO_CASTLE_SOUTH_3 = createNode([-10.803451, 165.843867, 65.6]);
-createEdge(
-  NEOKYO_CASTLE_SOUTH_1,
-  NEOKYO_CASTLE_SOUTH_2,
-  edgeNeokyoCastleSouth1
-);
-createEdge(
-  NEOKYO_CASTLE_SOUTH_3,
-  NEOKYO_CASTLE_SOUTH_2,
-  edgeNeokyoCastleSouth2
-);
-createEdge(
-  NEOKYO_CASTLE_SOUTH_3,
-  NEOKYO_CASTLE_SOUTH_1,
-  edgeNeokyoCastleSouth3
-);
+createEdge(NEOKYO_CASTLE_SOUTH_1, NEOKYO_CASTLE_SOUTH_2, edgeNeokyoCastleSouth1);
+createEdge(NEOKYO_CASTLE_SOUTH_3, NEOKYO_CASTLE_SOUTH_2, edgeNeokyoCastleSouth2);
+createEdge(NEOKYO_CASTLE_SOUTH_3, NEOKYO_CASTLE_SOUTH_1, edgeNeokyoCastleSouth3);
 
 createEdge(NEOKYO_CASTLE_NORTH_1, NEOKYO_CASTLE_SOUTH_3, edgeNeokyoCastle);
 
@@ -497,21 +418,9 @@ createEdge(URUKAZI_NORTH_ISLE_EAST_1, URUKAZI_NORTH_ISLE_EAST_2, []);
 createEdge(URUKAZI_NORTH_ISLE_EAST_2, URUKAZI_NORTH_ISLE_EAST_3, []);
 createEdge(URUKAZI_NORTH_ISLE_EAST_3, URUKAZI_NORTH_ISLE_EAST_1, []);
 
-createEdge(
-  URUKAZI_NORTH_ISLE_WEST_1,
-  URUKAZI_PADDOCK_EXIT,
-  edgeUrukaziNorthIsle1
-);
-createEdge(
-  URUKAZI_PADDOCK_EXIT,
-  URUKAZI_NORTH_ISLE_EAST_1,
-  edgeUrukaziNorthIsle2
-);
-createEdge(
-  URUKAZI_NORTH_ISLE_EAST_3,
-  URUKAZI_NORTH_ISLE_WEST_3,
-  edgeUrukaziNorthIsle3
-);
+createEdge(URUKAZI_NORTH_ISLE_WEST_1, URUKAZI_PADDOCK_EXIT, edgeUrukaziNorthIsle1);
+createEdge(URUKAZI_PADDOCK_EXIT, URUKAZI_NORTH_ISLE_EAST_1, edgeUrukaziNorthIsle2);
+createEdge(URUKAZI_NORTH_ISLE_EAST_3, URUKAZI_NORTH_ISLE_WEST_3, edgeUrukaziNorthIsle3);
 
 // Urukazi - West Isle
 const URUKAZI_WEST_ISLE_NORTH_1 = createNode([-10.801055, 165.808121, 5.8]);
@@ -528,21 +437,9 @@ createEdge(URUKAZI_WEST_ISLE_SOUTH_1, URUKAZI_WEST_ISLE_SOUTH_2, []);
 createEdge(URUKAZI_WEST_ISLE_SOUTH_2, URUKAZI_WEST_ISLE_SOUTH_3, []);
 createEdge(URUKAZI_WEST_ISLE_SOUTH_3, URUKAZI_WEST_ISLE_SOUTH_1, []);
 
-createEdge(
-  URUKAZI_WEST_ISLE_NORTH_3,
-  URUKAZI_WEST_ISLE_SOUTH_1,
-  edgeUrukaziWestIsle1
-);
-createEdge(
-  URUKAZI_WEST_ISLE_SOUTH_3,
-  URUKAZI_WEST_ISLE_NORTH_1,
-  edgeUrukaziWestIsle2
-);
-createEdge(
-  URUKAZI_NORTH_ISLE_WEST_2,
-  URUKAZI_WEST_ISLE_NORTH_2,
-  edgeUrukaziNorthIsleBridge
-);
+createEdge(URUKAZI_WEST_ISLE_NORTH_3, URUKAZI_WEST_ISLE_SOUTH_1, edgeUrukaziWestIsle1);
+createEdge(URUKAZI_WEST_ISLE_SOUTH_3, URUKAZI_WEST_ISLE_NORTH_1, edgeUrukaziWestIsle2);
+createEdge(URUKAZI_NORTH_ISLE_WEST_2, URUKAZI_WEST_ISLE_NORTH_2, edgeUrukaziNorthIsleBridge);
 
 // Urukazi - South Isle
 const URUKAZI_SOUTH_ISLE_WEST_1 = createNode([-10.808799, 165.816103, 4.2]);
@@ -559,21 +456,9 @@ createEdge(URUKAZI_SOUTH_ISLE_EAST_1, URUKAZI_SOUTH_ISLE_EAST_2, []);
 createEdge(URUKAZI_SOUTH_ISLE_EAST_2, URUKAZI_SOUTH_ISLE_EAST_3, []);
 createEdge(URUKAZI_SOUTH_ISLE_EAST_3, URUKAZI_SOUTH_ISLE_EAST_1, []);
 
-createEdge(
-  URUKAZI_SOUTH_ISLE_WEST_3,
-  URUKAZI_SOUTH_ISLE_EAST_3,
-  edgeUrukaziSouthIsle1
-);
-createEdge(
-  URUKAZI_SOUTH_ISLE_WEST_2,
-  URUKAZI_SOUTH_ISLE_EAST_1,
-  edgeUrukaziSouthIsle2
-);
-createEdge(
-  URUKAZI_WEST_ISLE_SOUTH_2,
-  URUKAZI_SOUTH_ISLE_WEST_1,
-  edgeUrukaziSouthIsleBridge
-);
+createEdge(URUKAZI_SOUTH_ISLE_WEST_3, URUKAZI_SOUTH_ISLE_EAST_3, edgeUrukaziSouthIsle1);
+createEdge(URUKAZI_SOUTH_ISLE_WEST_2, URUKAZI_SOUTH_ISLE_EAST_1, edgeUrukaziSouthIsle2);
+createEdge(URUKAZI_WEST_ISLE_SOUTH_2, URUKAZI_SOUTH_ISLE_WEST_1, edgeUrukaziSouthIsleBridge);
 
 // Urukazi - Mainland
 const URUKAZI_COAST_NORTH_1 = createNode([-10.795961, 165.818745, 3.2]);
@@ -590,30 +475,10 @@ createEdge(URUKAZI_COAST_SOUTH_1, URUKAZI_COAST_SOUTH_2, []);
 createEdge(URUKAZI_COAST_SOUTH_2, URUKAZI_COAST_SOUTH_3, []);
 createEdge(URUKAZI_COAST_SOUTH_3, URUKAZI_COAST_SOUTH_1, []);
 
-createEdge(
-  URUKAZI_COAST_SOUTH_2,
-  URUKAZI_COAST_NORTH_3,
-  edgeUrukaziCoastCenter
-);
-createEdge(
-  URUKAZI_COAST_NORTH_2,
-  URUKAZI_NORTH_ISLE_EAST_2,
-  edgeUrukaziCoastBridgeNorth
-);
-createEdge(
-  URUKAZI_SOUTH_ISLE_EAST_2,
-  URUKAZI_COAST_SOUTH_1,
-  edgeUrukaziCoastBridgeSouth
-);
-createEdge(
-  URUKAZI_NEOKYO_NORTH_1,
-  URUKAZI_COAST_NORTH_1,
-  edgeUrukaziNeokyoNorthConnector
-);
-createEdge(
-  URUKAZI_COAST_SOUTH_3,
-  URUKAZI_NEOKYO_SOUTH_1,
-  edgeUrukaziNeokyoSouthConnector
-);
+createEdge(URUKAZI_COAST_SOUTH_2, URUKAZI_COAST_NORTH_3, edgeUrukaziCoastCenter);
+createEdge(URUKAZI_COAST_NORTH_2, URUKAZI_NORTH_ISLE_EAST_2, edgeUrukaziCoastBridgeNorth);
+createEdge(URUKAZI_SOUTH_ISLE_EAST_2, URUKAZI_COAST_SOUTH_1, edgeUrukaziCoastBridgeSouth);
+createEdge(URUKAZI_NEOKYO_NORTH_1, URUKAZI_COAST_NORTH_1, edgeUrukaziNeokyoNorthConnector);
+createEdge(URUKAZI_COAST_SOUTH_3, URUKAZI_NEOKYO_SOUTH_1, edgeUrukaziNeokyoSouthConnector);
 
 export default ROADS;

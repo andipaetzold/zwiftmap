@@ -1,8 +1,4 @@
-import {
-  QueryFunctionContext,
-  useQuery,
-  UseQueryOptions,
-} from "@tanstack/react-query";
+import { QueryFunctionContext, useQuery, UseQueryOptions } from "@tanstack/react-query";
 import { getStravaSegmentStream } from "../services/StravaSegmentRepository";
 import { StravaSegment } from "../types";
 
@@ -13,12 +9,7 @@ interface Params<S extends Stream> {
   stream: S;
 }
 
-type QueryKey<S = Stream> = [
-  "strava-segments",
-  number | undefined,
-  "streams",
-  S,
-];
+type QueryKey<S = Stream> = ["strava-segments", number | undefined, "streams", S];
 
 const createQueryKey = <S extends Stream>(params: Params<S>): QueryKey<S> => [
   "strava-segments",
@@ -29,28 +20,19 @@ const createQueryKey = <S extends Stream>(params: Params<S>): QueryKey<S> => [
 
 const queryFn = <S extends Stream>({
   queryKey: [, stravaSegmentId, , stream],
-}: QueryFunctionContext<QueryKey<S>>) =>
-  getStravaSegmentStream<S>(stravaSegmentId!, stream as S);
+}: QueryFunctionContext<QueryKey<S>>) => getStravaSegmentStream<S>(stravaSegmentId!, stream as S);
 
-export function useStravaSegmentStream<
-  S extends Stream,
-  TData = StravaSegment[S],
->(
+export function useStravaSegmentStream<S extends Stream, TData = StravaSegment[S]>(
   params: Params<S>,
   options?: Omit<
     UseQueryOptions<StravaSegment[S], unknown, TData, QueryKey<S>>,
     "queryFn" | "queryKey" | "staleTime"
   >,
 ) {
-  return useQuery(
-    getStravaSegmentStreamQueryOptions<S, TData>(params, options),
-  );
+  return useQuery(getStravaSegmentStreamQueryOptions<S, TData>(params, options));
 }
 
-export function getStravaSegmentStreamQueryOptions<
-  S extends Stream,
-  TData = StravaSegment[S],
->(
+export function getStravaSegmentStreamQueryOptions<S extends Stream, TData = StravaSegment[S]>(
   params: Params<S>,
   options?: Omit<
     UseQueryOptions<StravaSegment[S], unknown, TData, QueryKey<S>>,

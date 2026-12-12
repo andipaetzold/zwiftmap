@@ -21,13 +21,7 @@ export function GenericElevationChartPreview({ data }: Props) {
         <ElevationGradient />
       </defs>
 
-      <XAxis
-        dataKey="distance"
-        type="number"
-        domain={[0, "dataMax"]}
-        unit="km"
-        hide={true}
-      />
+      <XAxis dataKey="distance" type="number" domain={[0, "dataMax"]} unit="km" hide={true} />
 
       <YAxis
         dataKey="elevation"

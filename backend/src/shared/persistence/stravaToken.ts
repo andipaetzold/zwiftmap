@@ -8,9 +8,7 @@ export async function writeStravaToken(stravaToken: StravaToken) {
   await collection.doc(stravaToken.athleteId.toString()).set(stravaToken);
 }
 
-export async function readStravaToken(
-  athleteId: number
-): Promise<StravaToken | undefined> {
+export async function readStravaToken(athleteId: number): Promise<StravaToken | undefined> {
   const doc = collection.doc(athleteId.toString());
   const snap = await doc.get();
 

@@ -9,7 +9,5 @@ export async function request<T = unknown>(url: string): Promise<T> {
 }
 
 function csrfToken() {
-  return document
-    .querySelector('meta[name="csrf-token"]')!
-    .getAttribute("content")!;
+  return document.querySelector('meta[name="csrf-token"]')!.getAttribute("content")!;
 }

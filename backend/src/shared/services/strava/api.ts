@@ -54,9 +54,7 @@ export class StravaUserAPI {
 
   async #refreshToken(stravaToken: StravaToken): Promise<StravaToken> {
     try {
-      const response = await this.#appApi.refreshToken(
-        stravaToken.refreshToken
-      );
+      const response = await this.#appApi.refreshToken(stravaToken.refreshToken);
 
       const refreshedStravaToken: StravaToken = {
         athleteId: stravaToken.athleteId,
@@ -77,33 +75,28 @@ export class StravaUserAPI {
 
   async getActivityById(activityId: number) {
     const api = await this.#axiosInstance;
-    const response = await api.get<DetailedActivity>(
-      `/activities/${activityId}`
-    );
+    const response = await api.get<DetailedActivity>(`/activities/${activityId}`);
     return response.data;
   }
 
   async getActivityStreams(activityId: number) {
     const api = await this.#axiosInstance;
-    const response = await api.get<Partial<StreamSet>>(
-      `/activities/${activityId}/streams`,
-      {
-        params: {
-          keys: [
-            "distance",
-            "latlng",
-            "time",
-            "altitude",
-            "watts",
-            "velocity_smooth",
-            "watts",
-            "cadence",
-            "heartrate",
-          ].join(","),
-          key_by_type: true,
-        },
-      }
-    );
+    const response = await api.get<Partial<StreamSet>>(`/activities/${activityId}/streams`, {
+      params: {
+        keys: [
+          "distance",
+          "latlng",
+          "time",
+          "altitude",
+          "watts",
+          "velocity_smooth",
+          "watts",
+          "cadence",
+          "heartrate",
+        ].join(","),
+        key_by_type: true,
+      },
+    });
     return response.data;
   }
 
@@ -117,13 +110,10 @@ export class StravaUserAPI {
 
   async updateActivity(
     activityId: number,
-    activity: Partial<Pick<DetailedActivity, "description">>
+    activity: Partial<Pick<DetailedActivity, "description">>,
   ): Promise<DetailedActivity> {
     const api = await this.#axiosInstance;
-    const response = await api.put<DetailedActivity>(
-      `/activities/${activityId}`,
-      activity
-    );
+    const response = await api.put<DetailedActivity>(`/activities/${activityId}`, activity);
     return response.data;
   }
 

@@ -7,9 +7,7 @@ import {
   updateStravaActivity,
 } from "./zwiftMapApi";
 
-export async function getStravaActivity(
-  activityId: number,
-): Promise<StravaActivity> {
+export async function getStravaActivity(activityId: number): Promise<StravaActivity> {
   const activity = await getStravaActivityById(activityId);
 
   const world = getWorld(activity.start_latlng as [number, number]);
@@ -36,9 +34,7 @@ export async function getStravaActivity(
   };
 }
 
-async function fetchStravaActivityStreams(
-  activityId: number,
-): Promise<StravaActivityStreams> {
+async function fetchStravaActivityStreams(activityId: number): Promise<StravaActivityStreams> {
   const streams = await getStravaActivityStreams(activityId);
 
   return {
@@ -53,16 +49,11 @@ async function fetchStravaActivityStreams(
   };
 }
 
-export async function appendStravaDescription(
-  activityId: number,
-  text: string,
-) {
+export async function appendStravaDescription(activityId: number, text: string) {
   const activity = await getStravaActivityById(activityId);
 
   const description =
-    (activity.description ?? "") === ""
-      ? text
-      : `${activity.description}\n\n${text}`;
+    (activity.description ?? "") === "" ? text : `${activity.description}\n\n${text}`;
 
   await updateStravaActivity(activityId, { description });
 }

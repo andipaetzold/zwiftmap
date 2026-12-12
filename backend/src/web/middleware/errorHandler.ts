@@ -3,12 +3,7 @@ import { NextFunction, Request, Response } from "express";
 import { config } from "../../shared/config.js";
 import { ErrorWithStatusCode } from "../../shared/ErrorWithStatusCode.js";
 
-export function errorHandler(
-  err: unknown,
-  req: Request,
-  res: Response,
-  _next: NextFunction
-) {
+export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction) {
   if (err instanceof ErrorWithStatusCode) {
     if (config.environment === "development") {
       req.log.error(err.message);

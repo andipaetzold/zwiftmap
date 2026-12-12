@@ -30,9 +30,7 @@ export function EventSchema({ name, event, subgroup }: Props) {
     },
     eventStatus: "EventScheduled",
     sport: event.sport === "RUNNING" ? "Virtual Cycling" : "Virtual Running",
-    disambiguatingDescription: event.shortDescription
-      ? event.shortDescription
-      : undefined,
+    disambiguatingDescription: event.shortDescription ? event.shortDescription : undefined,
     name,
     alternateName: event.shortName ?? undefined,
     description: subgroup?.description || event.description,
@@ -43,13 +41,11 @@ export function EventSchema({ name, event, subgroup }: Props) {
         eventId: event.id,
         subgroupLabel: subgroup?.subgroupLabel ?? null,
       }),
-      window.location.origin
+      window.location.origin,
     ).toString(),
     sameAs: `https://zwift.com/events/view/${event.id}`,
     eventAttendanceMode: "OnlineEventAttendanceMode",
-    startDate: formatISO(
-      parseISO(subgroup?.eventSubgroupStart ?? event.eventStart)
-    ),
+    startDate: formatISO(parseISO(subgroup?.eventSubgroupStart ?? event.eventStart)),
     duration:
       eventOrSubgroup.durationInSeconds > 0
         ? formatISODuration({
@@ -57,22 +53,17 @@ export function EventSchema({ name, event, subgroup }: Props) {
           })
         : undefined,
     maximumAttendeeCapacity: eventOrSubgroup.timeTrialOptions
-      ? eventOrSubgroup.timeTrialOptions.maxRidersPerRow *
-        eventOrSubgroup.timeTrialOptions.maxRows
+      ? eventOrSubgroup.timeTrialOptions.maxRidersPerRow * eventOrSubgroup.timeTrialOptions.maxRows
       : undefined,
     maximumVirtualAttendeeCapacity: eventOrSubgroup.timeTrialOptions
-      ? eventOrSubgroup.timeTrialOptions.maxRidersPerRow *
-        eventOrSubgroup.timeTrialOptions.maxRows
+      ? eventOrSubgroup.timeTrialOptions.maxRidersPerRow * eventOrSubgroup.timeTrialOptions.maxRows
       : undefined,
     image: event.imageUrl,
     isAccessibleForFree: true,
     location: {
       "@type": "VirtualLocation",
       name: world.name,
-      url: new URL(
-        createUrl({ type: "default", world }),
-        window.location.origin
-      ).toString(),
+      url: new URL(createUrl({ type: "default", world }), window.location.origin).toString(),
     },
   };
 

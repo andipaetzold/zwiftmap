@@ -6,10 +6,7 @@ import {
 import { Feature, MultiPolygon, Polygon } from "geojson";
 import lzString from "lz-string";
 import { WorldSlug } from "zwift-data";
-import {
-  STRAVA_ATHLETES_COLLECTION_NAME,
-  STRAVA_FOG_COLLECTION_NAME,
-} from "./constants.js";
+import { STRAVA_ATHLETES_COLLECTION_NAME, STRAVA_FOG_COLLECTION_NAME } from "./constants.js";
 import { firestore } from "./firestore.js";
 
 const { decompressFromBase64, compressToBase64 } = lzString;
@@ -55,9 +52,7 @@ function getDoc(athleteId: number, world: WorldSlug) {
         }
         return {
           stats: data.stats,
-          geoJSON: data.geoJSON
-            ? JSON.parse(decompressFromBase64(data.geoJSON)!)
-            : undefined,
+          geoJSON: data.geoJSON ? JSON.parse(decompressFromBase64(data.geoJSON)!) : undefined,
           version: data.version,
         };
       },
@@ -83,32 +78,32 @@ function getDoc(athleteId: number, world: WorldSlug) {
 export async function writeStravaFogStats(
   athleteId: number,
   world: WorldSlug,
-  stats: StravaFogStats
+  stats: StravaFogStats,
 ) {
   await getDoc(athleteId, world).set(
     { stats, version: VERSION },
     {
       mergeFields: ["stats", "version"],
-    }
+    },
   );
 }
 
 export async function writeStravaFogGeoJSON(
   athleteId: number,
   world: WorldSlug,
-  geoJSON: Feature<Polygon | MultiPolygon>
+  geoJSON: Feature<Polygon | MultiPolygon>,
 ) {
   await getDoc(athleteId, world).set(
     { geoJSON, version: VERSION },
     {
       mergeFields: ["geoJSON", "version"],
-    }
+    },
   );
 }
 
 export async function readStravaFog(
   athleteId: number,
-  world: WorldSlug
+  world: WorldSlug,
 ): Promise<StravaFog | undefined> {
   const doc = getDoc(athleteId, world);
   const snap = await doc.get();

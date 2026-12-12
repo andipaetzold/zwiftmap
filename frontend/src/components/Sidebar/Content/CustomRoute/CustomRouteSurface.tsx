@@ -27,8 +27,7 @@ export function CustomRouteSurface({ state, latLngStream }: Props) {
               ),
         )
         .reduce(
-          (prev, cur, index) =>
-            index === 0 ? [0] : [...prev, prev[prev.length - 1] + cur],
+          (prev, cur, index) => (index === 0 ? [0] : [...prev, prev[prev.length - 1] + cur]),
           [] as number[],
         ),
     [latLngStream],

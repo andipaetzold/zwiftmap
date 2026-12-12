@@ -19,11 +19,7 @@ interface Props {
   backButtonState: LocationState;
 }
 
-export default function SegmentDetails({
-  segment,
-  backButtonState,
-  backButtonText,
-}: Props) {
+export default function SegmentDetails({ segment, backButtonState, backButtonText }: Props) {
   return (
     <List>
       <Helmet>
@@ -33,9 +29,7 @@ export default function SegmentDetails({
 
       <SimpleListItem>
         <ButtonState themeType="outline" state={backButtonState}>
-          <TextIconSpacing icon={<ListSVGIcon />}>
-            {backButtonText}
-          </TextIconSpacing>
+          <TextIconSpacing icon={<ListSVGIcon />}>{backButtonText}</TextIconSpacing>
         </ButtonState>
       </SimpleListItem>
 

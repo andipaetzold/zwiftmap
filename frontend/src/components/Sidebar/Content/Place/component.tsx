@@ -27,9 +27,7 @@ export default function PlaceComponent({ place, state }: Props) {
         </Typography>
       </SimpleListItem>
 
-      {place.description.trim().length > 0 && (
-        <SimpleListItem>{place.description}</SimpleListItem>
-      )}
+      {place.description.trim().length > 0 && <SimpleListItem>{place.description}</SimpleListItem>}
 
       {!place.verified && (
         <SimpleListItem>

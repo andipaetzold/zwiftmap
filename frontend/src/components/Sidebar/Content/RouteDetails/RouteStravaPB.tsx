@@ -10,11 +10,7 @@ interface Props {
 }
 
 export function RouteStravaPB({ route }: Props) {
-  const {
-    data: segment,
-    isLoading,
-    isError,
-  } = useStravaSegment(route.stravaSegmentId);
+  const { data: segment, isLoading, isError } = useStravaSegment(route.stravaSegmentId);
 
   if (isLoading) {
     return (

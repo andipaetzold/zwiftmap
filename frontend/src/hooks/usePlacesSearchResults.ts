@@ -10,7 +10,7 @@ export function usePlacesSearchResults(): SearchResultPlace[] {
     (authStatus?.adminUser ?? false) || (authStatus?.moderatorUser ?? false);
 
   const { data: places } = usePlaces(
-    canViewUnverified ? (showUnverifiedPlaces ? undefined : true) : true
+    canViewUnverified ? (showUnverifiedPlaces ? undefined : true) : true,
   );
 
   return useMemo(() => {

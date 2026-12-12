@@ -10,20 +10,14 @@ import { getWorldImageTag } from "./world.js";
 export async function createFogImage(
   world: World,
   fog: Feature<Polygon | MultiPolygon, GeoJsonProperties>,
-  size: number
+  size: number,
 ) {
   const projectedWorldBounds = world.bounds.map((b) => project(b));
   const x = Math.min(...projectedWorldBounds.map(([x]) => x));
   const y = Math.min(...projectedWorldBounds.map(([, y]) => y));
   const topLeft: LatLng = [x, y];
-  const viewBoxWidth = diff(
-    projectedWorldBounds[0][0],
-    projectedWorldBounds[1][0]
-  );
-  const viewBoxHeight = diff(
-    projectedWorldBounds[0][1],
-    projectedWorldBounds[1][1]
-  );
+  const viewBoxWidth = diff(projectedWorldBounds[0][0], projectedWorldBounds[1][0]);
+  const viewBoxHeight = diff(projectedWorldBounds[0][1], projectedWorldBounds[1][1]);
   const viewBox = [...topLeft, viewBoxWidth, viewBoxHeight].join(" ");
 
   // Size
@@ -45,22 +39,16 @@ export async function createFogImage(
 }
 
 async function getPolygonTags(
-  fog: Feature<Polygon | MultiPolygon, GeoJsonProperties>
+  fog: Feature<Polygon | MultiPolygon, GeoJsonProperties>,
 ): Promise<string[]> {
   const multiPolygons = (
-    fog.geometry.type === "MultiPolygon"
-      ? fog.geometry.coordinates
-      : [fog.geometry.coordinates]
-  ).map((x) =>
-    x.map((stream) => stream.map((pos) => positionToLatLng(pos)).map(project))
-  );
+    fog.geometry.type === "MultiPolygon" ? fog.geometry.coordinates : [fog.geometry.coordinates]
+  ).map((x) => x.map((stream) => stream.map((pos) => positionToLatLng(pos)).map(project)));
 
   return multiPolygons.map(
     (polygons) =>
       `<path d="${polygons
-        .map((polygon) =>
-          polygon.map((pos, i) => (i === 0 ? `M ${pos} L` : `${pos}`)).join(" ")
-        )
-        .join(" Z ")} Z" fill-rule="evenodd" fill="black" fill-opacity="0.75" />`
+        .map((polygon) => polygon.map((pos, i) => (i === 0 ? `M ${pos} L` : `${pos}`)).join(" "))
+        .join(" Z ")} Z" fill-rule="evenodd" fill="black" fill-opacity="0.75" />`,
   );
 }

@@ -19,10 +19,7 @@ export function EventItem({ state, event }: Props) {
 
   if (!route) {
     return (
-      <ListItemLink
-        href={`https://zwift.com/events/view/${event.id}`}
-        target="_blank"
-      >
+      <ListItemLink href={`https://zwift.com/events/view/${event.id}`} target="_blank">
         {event.name}
       </ListItemLink>
     );
@@ -30,9 +27,7 @@ export function EventItem({ state, event }: Props) {
 
   return (
     <ListItemState
-      secondaryText={
-        <EventInfo event={event} showWorld={state.world.slug !== route?.slug} />
-      }
+      secondaryText={<EventInfo event={event} showWorld={state.world.slug !== route?.slug} />}
       threeLines
       state={{
         type: "event",

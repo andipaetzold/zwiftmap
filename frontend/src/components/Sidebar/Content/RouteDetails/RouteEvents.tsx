@@ -1,9 +1,4 @@
-import {
-  List,
-  ListItemText,
-  ListSubheader,
-  SimpleListItem,
-} from "@react-md/list";
+import { List, ListItemText, ListSubheader, SimpleListItem } from "@react-md/list";
 import { Typography } from "@react-md/typography";
 import { useMemo } from "react";
 import { Route } from "zwift-data";
@@ -31,9 +26,7 @@ export function RouteEvents({ route }: Props) {
     return events
       .filter((e) => e.sport.toLowerCase() === sport)
       .map((event) => {
-        const subgroup = event.eventSubgroups.find(
-          (esg) => esg.routeId === route.id,
-        );
+        const subgroup = event.eventSubgroups.find((esg) => esg.routeId === route.id);
         if (!subgroup) {
           return null;
         }
@@ -99,8 +92,8 @@ export function RouteEvents({ route }: Props) {
       {filteredEvents.length > 3 && (
         <SimpleListItem>
           <Typography type="body-2">
-            {filteredEvents.length - 3} more{" "}
-            {filteredEvents.length === 4 ? "event" : "events"} happening today
+            {filteredEvents.length - 3} more {filteredEvents.length === 4 ? "event" : "events"}{" "}
+            happening today
           </Typography>
         </SimpleListItem>
       )}

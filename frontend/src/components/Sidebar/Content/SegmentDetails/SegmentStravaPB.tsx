@@ -10,11 +10,7 @@ interface Props {
 }
 
 export function SegmentStravaPB({ segment }: Props) {
-  const {
-    data: stravaSegment,
-    isLoading,
-    isError,
-  } = useStravaSegment(segment.stravaSegmentId);
+  const { data: stravaSegment, isLoading, isError } = useStravaSegment(segment.stravaSegmentId);
 
   if (isLoading) {
     return (
@@ -46,9 +42,7 @@ export function SegmentStravaPB({ segment }: Props) {
         {stravaSegment.athlete_segment_stats.effort_count === 0 ? (
           <>No time set</>
         ) : (
-          <Time
-            seconds={stravaSegment.athlete_segment_stats.pr_elapsed_time!}
-          />
+          <Time seconds={stravaSegment.athlete_segment_stats.pr_elapsed_time!} />
         )}
       </ListItemText>
     </ListItemLink>

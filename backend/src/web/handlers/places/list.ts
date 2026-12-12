@@ -1,18 +1,14 @@
 import { Request, Response } from "express";
 import { Session } from "../../../web/types.js";
 import { readPlaces } from "../../../shared/persistence/index.js";
-import {
-  isStravaAdminUser,
-  isStravaModeratorUser,
-} from "../../../shared/services/strava/utils.js";
+import { isStravaAdminUser, isStravaModeratorUser } from "../../../shared/services/strava/utils.js";
 import { Literal, Record, Union } from "runtypes";
 
 export async function handleGETPlaces(req: Request, res: Response) {
   const session = req.session as Session | undefined;
   const canReadVerified =
     session?.stravaAthleteId !== undefined &&
-    (isStravaAdminUser(session.stravaAthleteId) ||
-      isStravaModeratorUser(session.stravaAthleteId));
+    (isStravaAdminUser(session.stravaAthleteId) || isStravaModeratorUser(session.stravaAthleteId));
   const queryRunType = createQueryRuntype(canReadVerified);
   if (!queryRunType.guard(req.query)) {
     res.sendStatus(400);
@@ -21,7 +17,7 @@ export async function handleGETPlaces(req: Request, res: Response) {
 
   const verifiedFilter = req.query.filter?.verified;
   const places = await readPlaces(
-    verifiedFilter === undefined ? undefined : verifiedFilter === "true"
+    verifiedFilter === undefined ? undefined : verifiedFilter === "true",
   );
 
   res.status(200).json(places);

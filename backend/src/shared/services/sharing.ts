@@ -2,32 +2,24 @@ import { pick } from "lodash-es";
 import { config } from "../config.js";
 import { ErrorWithStatusCode } from "../ErrorWithStatusCode.js";
 import { createShareImage } from "../image/share.js";
-import {
-  getShareUrl,
-  Share,
-  ShareStravaActivity,
-  writeShare,
-} from "../persistence/index.js";
+import { getShareUrl, Share, ShareStravaActivity, writeShare } from "../persistence/index.js";
 import { createToGoogleCloudStorageFileWriteStream } from "../services/gcs.js";
 import { Logger } from "../types.js";
 import { isZwiftActivity } from "../util.js";
-import {
-  CachedStravaUserAPI,
-  DetailedActivity,
-  StreamSet,
-} from "./strava/index.js";
+import { CachedStravaUserAPI, DetailedActivity, StreamSet } from "./strava/index.js";
 import { finished } from "node:stream/promises";
 
 export async function shareActivity(
   athleteId: number,
   activityId: number,
-  logger: Logger
+  logger: Logger,
 ): Promise<Share> {
   const api = new CachedStravaUserAPI(athleteId);
 
-  const [{ result: activity }, { result: activityStreams }] = await Promise.all(
-    [api.getActivityById(activityId), api.getActivityStreams(activityId)]
-  );
+  const [{ result: activity }, { result: activityStreams }] = await Promise.all([
+    api.getActivityById(activityId),
+    api.getActivityStreams(activityId),
+  ]);
 
   if (!isZwiftActivity(activity)) {
     throw new ErrorWithStatusCode("Activity is no Zwift activity", 404);
@@ -39,12 +31,13 @@ export async function shareActivity(
 export async function addLinkToActivity(
   athleteId: number,
   activityId: number,
-  logger: Logger
+  logger: Logger,
 ): Promise<void> {
   const api = new CachedStravaUserAPI(athleteId);
-  const [{ result: activity }, { result: activityStreams }] = await Promise.all(
-    [api.getActivityById(activityId), api.getActivityStreams(activityId)]
-  );
+  const [{ result: activity }, { result: activityStreams }] = await Promise.all([
+    api.getActivityById(activityId),
+    api.getActivityStreams(activityId),
+  ]);
 
   if (!isZwiftActivity(activity)) {
     throw new ErrorWithStatusCode("Activity is no Zwift activity", 404);
@@ -59,9 +52,7 @@ export async function addLinkToActivity(
   const url = getShareUrl(share.id);
   const text = `View on ZwiftMap:\n${url}`;
   const description =
-    (activity.description ?? "") === ""
-      ? text
-      : `${activity.description}\n\n${text}`;
+    (activity.description ?? "") === "" ? text : `${activity.description}\n\n${text}`;
 
   await api.updateActivity(activityId, { description });
 }
@@ -69,17 +60,10 @@ export async function addLinkToActivity(
 async function createShare(
   activity: DetailedActivity,
   activityStreams: Partial<StreamSet>,
-  _logger: Logger
+  _logger: Logger,
 ) {
-  if (
-    !activityStreams.altitude ||
-    !activityStreams.distance ||
-    !activityStreams.latlng
-  ) {
-    throw new ErrorWithStatusCode(
-      "Altitude, Distance, and LatLng streams must exist",
-      404
-    );
+  if (!activityStreams.altitude || !activityStreams.distance || !activityStreams.latlng) {
+    throw new ErrorWithStatusCode("Altitude, Distance, and LatLng streams must exist", 404);
   }
 
   const shareWithoutId: Omit<Share, "id"> = {
@@ -125,10 +109,7 @@ async function createShare(
     const imageStream = await createShareImage(share, task.resolution);
 
     const uploadStream = imageStream.pipe(
-      createToGoogleCloudStorageFileWriteStream(
-        "images.zwiftmap.com",
-        task.gcsFilename
-      )
+      createToGoogleCloudStorageFileWriteStream("images.zwiftmap.com", task.gcsFilename),
     );
 
     await finished(uploadStream);

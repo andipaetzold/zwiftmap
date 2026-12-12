@@ -2,13 +2,7 @@ import polyline from "@mapbox/polyline";
 import bboxPolygon from "@turf/bbox-polygon";
 import buffer from "@turf/buffer";
 import difference from "@turf/difference";
-import {
-  Feature,
-  lineString,
-  MultiPolygon,
-  point,
-  Polygon,
-} from "@turf/helpers";
+import { Feature, lineString, MultiPolygon, point, Polygon } from "@turf/helpers";
 import pointToLineDistance from "@turf/point-to-line-distance";
 import { World } from "zwift-data";
 import { latLngToPosition } from "../../browser/coordinates.js";
@@ -17,10 +11,7 @@ import { DetailedActivity } from "./api-types/index.js";
 
 const RADIUS = 50;
 
-export async function calcCoveredEdges(
-  world: World,
-  activities: DetailedActivity[]
-) {
+export async function calcCoveredEdges(world: World, activities: DetailedActivity[]) {
   const activityLines = activities
     .map((activity) => polyline.decode(activity.map.polyline))
     .map((stream) => stream.map(latLngToPosition))
@@ -36,9 +27,8 @@ export async function calcCoveredEdges(
   for (const edge of edges) {
     const edgeIsCovered = edge.map((p) =>
       activityLines.some(
-        (line) =>
-          pointToLineDistance(point(p), line, { units: "meters" }) <= RADIUS
-      )
+        (line) => pointToLineDistance(point(p), line, { units: "meters" }) <= RADIUS,
+      ),
     );
     for (let i = 0; i < edge.length; ++i) {
       if (edgeIsCovered[i]) {
@@ -53,10 +43,7 @@ export async function calcCoveredEdges(
   return coveredEdges.filter((ce) => ce.length >= 2);
 }
 
-export async function calcFogPolygon(
-  world: World,
-  activities: DetailedActivity[]
-) {
+export async function calcFogPolygon(world: World, activities: DetailedActivity[]) {
   const boundsPolygon = bboxPolygon([
     world.bounds[0][1] - 1,
     world.bounds[0][0] + 1,
@@ -69,12 +56,15 @@ export async function calcFogPolygon(
   return coveredEdges
     .map((stream) => lineString(stream))
     .map((line) => buffer(line, RADIUS, { units: "meters" }))
-    .reduce((prev, cur) => {
-      try {
-        // Activities can never cover the whole map
-        return difference(prev, cur)!;
-      } catch {
-        return prev;
-      }
-    }, boundsPolygon as Feature<Polygon | MultiPolygon>);
+    .reduce(
+      (prev, cur) => {
+        try {
+          // Activities can never cover the whole map
+          return difference(prev, cur)!;
+        } catch {
+          return prev;
+        }
+      },
+      boundsPolygon as Feature<Polygon | MultiPolygon>,
+    );
 }

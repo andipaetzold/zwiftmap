@@ -1,9 +1,4 @@
-import {
-  List,
-  ListItemLink,
-  ListItemText,
-  ListSubheader,
-} from "@react-md/list";
+import { List, ListItemLink, ListItemText, ListSubheader } from "@react-md/list";
 import { OpenInNewSVGIcon } from "@react-md/material-icons";
 import { Route } from "zwift-data";
 import {

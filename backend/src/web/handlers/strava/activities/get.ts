@@ -22,9 +22,7 @@ export async function handleGETActivity(req: Request, res: Response) {
   }
 
   const api = new CachedStravaUserAPI(session.stravaAthleteId);
-  const { result: activity } = await api.getActivityById(
-    +req.params.activityId
-  );
+  const { result: activity } = await api.getActivityById(+req.params.activityId);
 
   if (isZwiftActivity(activity)) {
     res.status(200).json(activity);

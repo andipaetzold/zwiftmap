@@ -16,12 +16,9 @@ export function EventTimeTrial({ event, subgroup }: Props) {
     <>
       <ListSubheader>Time Trial</ListSubheader>
 
+      <SimpleListItem>Row gap: {timeTrialOptions.timeGapBetweenRowsMs / 1_000}s</SimpleListItem>
       <SimpleListItem>
-        Row gap: {timeTrialOptions.timeGapBetweenRowsMs / 1_000}s
-      </SimpleListItem>
-      <SimpleListItem>
-        Rider Limit:{" "}
-        {timeTrialOptions.maxRidersPerRow * timeTrialOptions.maxRows}
+        Rider Limit: {timeTrialOptions.maxRidersPerRow * timeTrialOptions.maxRows}
       </SimpleListItem>
     </>
   );

@@ -1,11 +1,6 @@
 import { useAddMessage } from "@react-md/alert";
 import { Button } from "@react-md/button";
-import {
-  Dialog,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@react-md/dialog";
+import { Dialog, DialogFooter, DialogHeader, DialogTitle } from "@react-md/dialog";
 import { ListItem } from "@react-md/list";
 import { DeleteSVGIcon } from "@react-md/material-icons";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -76,11 +71,7 @@ export function DeleteListItem({ place, disabled }: Props) {
           </DialogTitle>
         </DialogHeader>
         <DialogFooter>
-          <Button
-            theme="primary"
-            onClick={() => handleDelete()}
-            disabled={isPending}
-          >
+          <Button theme="primary" onClick={() => handleDelete()} disabled={isPending}>
             Yes, delete
           </Button>
           <Button onClick={() => setDialogOpen(false)} disabled={isPending}>

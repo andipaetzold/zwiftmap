@@ -1,8 +1,4 @@
-import {
-  createCachedFn,
-  evictCacheWithPrefix,
-  nodeCache,
-} from "../cache/index.js";
+import { createCachedFn, evictCacheWithPrefix, nodeCache } from "../cache/index.js";
 import { DetailedActivity, SummaryActivity } from "./api-types/index.js";
 import { StravaUserAPI } from "./api.js";
 
@@ -35,17 +31,15 @@ export class CachedStravaUserAPI {
     (activityId) =>
       // strava:$athleteId:activities:$activityId
       [KEY, this.#api.athleteId, TYPE_ACTIVITY, activityId].join(":"),
-    TTL
+    TTL,
   );
 
   getActivityStreams = createCachedFn(
     (activityId: number) => this.#api.getActivityStreams(activityId),
     (activityId) =>
       // strava:$athleteId:activities:$activityId:streams
-      [KEY, this.#api.athleteId, TYPE_ACTIVITY, activityId, KEY_STREAMS].join(
-        ":"
-      ),
-    TTL
+      [KEY, this.#api.athleteId, TYPE_ACTIVITY, activityId, KEY_STREAMS].join(":"),
+    TTL,
   );
 
   async getActivities(params: GetActivitiesParams): Promise<SummaryActivity[]> {
@@ -54,7 +48,7 @@ export class CachedStravaUserAPI {
 
   async updateActivity(
     activityId: number,
-    activity: Partial<Pick<DetailedActivity, "description">>
+    activity: Partial<Pick<DetailedActivity, "description">>,
   ): Promise<DetailedActivity> {
     return await this.#api.updateActivity(activityId, activity);
   }
@@ -64,7 +58,7 @@ export class CachedStravaUserAPI {
     (segmentId) =>
       // strava:$athleteId:segments:$segmentId
       [KEY, this.#api.athleteId, TYPE_SEGMENT, segmentId].join(":"),
-    TTL
+    TTL,
   );
 
   static async evictCacheForAthlete(athleteId: number) {
@@ -76,13 +70,7 @@ export class CachedStravaUserAPI {
     const key = [KEY, athleteId, TYPE_ACTIVITY, activityId].join(":");
     nodeCache.del(key);
 
-    const streamsKey = [
-      KEY,
-      athleteId,
-      TYPE_ACTIVITY,
-      activityId,
-      "streams",
-    ].join(":");
+    const streamsKey = [KEY, athleteId, TYPE_ACTIVITY, activityId, "streams"].join(":");
     nodeCache.del(streamsKey);
   }
 }

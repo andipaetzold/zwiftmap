@@ -62,8 +62,7 @@ async function getConfig(): Promise<Config> {
       strava: {
         clientId: +process.env.STRAVA_CLIENT_ID!,
         clientSecret: process.env.STRAVA_CLIENT_SECRET!,
-        webhookHost:
-          process.env.STRAVA_WEBHOOK_HOST ?? process.env.BACKEND_URL!,
+        webhookHost: process.env.STRAVA_WEBHOOK_HOST ?? process.env.BACKEND_URL!,
         verifyToken: "token",
         betaUsers: getStravaUserIds("STRAVA_BETA_USERS"),
         adminUsers: getStravaUserIds("STRAVA_ADMIN_USERS"),
@@ -80,7 +79,7 @@ async function getConfig(): Promise<Config> {
       gCloudCredentials: JSON.parse(
         readFileSync("./google-credentials.json", {
           encoding: "utf-8",
-        })
+        }),
       ),
     };
   }

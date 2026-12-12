@@ -21,12 +21,7 @@ export async function handleGETSegment(req: Request, res: Response) {
   }
 
   const api = new CachedStravaUserAPI(session.stravaAthleteId);
-  const { result: activity, ttl } = await api.getSegmentById(
-    +req.params.segmentId
-  );
+  const { result: activity, ttl } = await api.getSegmentById(+req.params.segmentId);
 
-  res
-    .status(200)
-    .header("Cache-Control", `private, max-age=${ttl}`)
-    .json(activity);
+  res.status(200).header("Cache-Control", `private, max-age=${ttl}`).json(activity);
 }

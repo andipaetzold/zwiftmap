@@ -3,10 +3,7 @@ import { removeStravaActivity } from "../../../../shared/persistence/stravaActiv
 import { CachedStravaUserAPI } from "../../../../shared/services/strava/index.js";
 import { Logger, WebhookEventType } from "../../../../shared/types.js";
 
-export async function handleActivityDelete(
-  webhookEvent: WebhookEventType,
-  logger: Logger
-) {
+export async function handleActivityDelete(webhookEvent: WebhookEventType, logger: Logger) {
   const athleteId = webhookEvent.owner_id;
   const activityId = webhookEvent.object_id;
 

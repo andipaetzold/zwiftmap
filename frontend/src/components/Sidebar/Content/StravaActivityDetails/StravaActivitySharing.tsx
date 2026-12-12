@@ -49,10 +49,7 @@ function ShareActivity({ activity }: Props) {
         } catch (e) {
           if (e instanceof DOMException && e.name === "AbortError") {
             // ignore
-          } else if (
-            e instanceof DOMException &&
-            e.name === "NotAllowedError"
-          ) {
+          } else if (e instanceof DOMException && e.name === "NotAllowedError") {
             await copyToClipboard();
           } else {
             throw e;

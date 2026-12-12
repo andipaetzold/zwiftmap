@@ -22,11 +22,7 @@ export async function handleCreateShare(req: Request, res: Response) {
   let share: Share;
   switch (req.body.type) {
     case "strava-activity": {
-      share = await handleStravaActivity(
-        session,
-        req.body.stravaActivityId,
-        req.log
-      );
+      share = await handleStravaActivity(session, req.body.stravaActivityId, req.log);
       break;
     }
   }
@@ -37,7 +33,7 @@ export async function handleCreateShare(req: Request, res: Response) {
 async function handleStravaActivity(
   session: Session,
   stravaActivityId: number,
-  logger: Logger
+  logger: Logger,
 ): Promise<Share> {
   if (!session.stravaAthleteId) {
     throw new ErrorWithStatusCode("Not authenticated with Strava", 403);

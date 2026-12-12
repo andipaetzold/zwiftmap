@@ -1,8 +1,5 @@
 import { ListSubheader, SimpleListItem } from "@react-md/list";
-import {
-  AccessibilitySVGIcon,
-  DirectionsBikeSVGIcon,
-} from "@react-md/material-icons";
+import { AccessibilitySVGIcon, DirectionsBikeSVGIcon } from "@react-md/material-icons";
 import { bikeFrames, jerseys } from "zwift-data";
 import { EventSubgroup, ZwiftEvent } from "../../../../types";
 
@@ -13,9 +10,7 @@ interface Props {
 
 export function EventKit({ event, subgroup }: Props) {
   const jersey = jerseys.find((j) => (subgroup ?? event).jerseyHash === j.id);
-  const bikeFrame = bikeFrames.find(
-    (bf) => bf.id === (subgroup ?? event).bikeHash,
-  );
+  const bikeFrame = bikeFrames.find((bf) => bf.id === (subgroup ?? event).bikeHash);
 
   if (jersey === undefined && bikeFrame === undefined) {
     return null;
@@ -26,18 +21,12 @@ export function EventKit({ event, subgroup }: Props) {
       <ListSubheader>Kit</ListSubheader>
 
       {jersey && (
-        <SimpleListItem
-          leftAddon={<AccessibilitySVGIcon />}
-          leftAddonType="icon"
-        >
+        <SimpleListItem leftAddon={<AccessibilitySVGIcon />} leftAddonType="icon">
           {jersey.name}
         </SimpleListItem>
       )}
       {bikeFrame && (
-        <SimpleListItem
-          leftAddon={<DirectionsBikeSVGIcon />}
-          leftAddonType="icon"
-        >
+        <SimpleListItem leftAddon={<DirectionsBikeSVGIcon />} leftAddonType="icon">
           {bikeFrame.name}
         </SimpleListItem>
       )}

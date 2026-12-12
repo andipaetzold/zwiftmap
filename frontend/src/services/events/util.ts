@@ -1,25 +1,13 @@
 import range from "lodash-es/range";
 import { Route, routes, World, worlds } from "zwift-data";
-import {
-  DistanceStream,
-  EventSubgroup,
-  PaceType,
-  Units,
-  ZwiftEvent,
-} from "../../types";
+import { DistanceStream, EventSubgroup, PaceType, Units, ZwiftEvent } from "../../types";
 
-export function getWorldFromEvent(
-  eventOrGroup: ZwiftEvent | EventSubgroup,
-): World | undefined {
+export function getWorldFromEvent(eventOrGroup: ZwiftEvent | EventSubgroup): World | undefined {
   const route = routes.find((r) => r.id === eventOrGroup.routeId);
-  return worlds.find(
-    (w) => w.slug === route?.world || w.id === eventOrGroup.mapId,
-  );
+  return worlds.find((w) => w.slug === route?.world || w.id === eventOrGroup.mapId);
 }
 
-export function getRouteFromEvent(
-  eventOrGroup: ZwiftEvent | EventSubgroup,
-): Route | undefined {
+export function getRouteFromEvent(eventOrGroup: ZwiftEvent | EventSubgroup): Route | undefined {
   return routes.find((r) => r.id === eventOrGroup.routeId);
 }
 
@@ -50,17 +38,13 @@ export function adjustStreamForEvent<T>(
   }
 
   const remainingDistance = route.lap ? distance % route.distance : distance;
-  const finishIndex = distanceStream.findIndex(
-    (d) => d / 1_000 > remainingDistance,
-  );
+  const finishIndex = distanceStream.findIndex((d) => d / 1_000 > remainingDistance);
 
   adjustedStream.push(...stream.slice(0, finishIndex));
   return adjustedStream;
 }
 
-export function getEventDistance(
-  eventOrGroup: ZwiftEvent | EventSubgroup,
-): number | undefined {
+export function getEventDistance(eventOrGroup: ZwiftEvent | EventSubgroup): number | undefined {
   const route = getRouteFromEvent(eventOrGroup);
 
   if (eventOrGroup.distanceInMeters) {
@@ -70,9 +54,7 @@ export function getEventDistance(
   }
 }
 
-export function getEventElevation(
-  eventOrGroup: ZwiftEvent | EventSubgroup,
-): number | undefined {
+export function getEventElevation(eventOrGroup: ZwiftEvent | EventSubgroup): number | undefined {
   const route = getRouteFromEvent(eventOrGroup);
   if (route && eventOrGroup.laps > 0) {
     return eventOrGroup.laps * route.elevation + (route.leadInElevation ?? 0);
@@ -83,10 +65,7 @@ const PACE_NUMER_FORMAT = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
-export function getEventPaceRangeAsString(
-  event: ZwiftEvent,
-  units: Units,
-): string | undefined {
+export function getEventPaceRangeAsString(event: ZwiftEvent, units: Units): string | undefined {
   if (event.eventSubgroups.length === 0) {
     return;
   }
@@ -95,9 +74,7 @@ export function getEventPaceRangeAsString(
     return;
   }
 
-  const paceFrom = Math.min(
-    ...event.eventSubgroups.map((g) => g.fromPaceValue),
-  );
+  const paceFrom = Math.min(...event.eventSubgroups.map((g) => g.fromPaceValue));
   const paceTo = Math.max(...event.eventSubgroups.map((g) => g.toPaceValue));
 
   return formatEventPace(PaceType.WKG, paceFrom, paceTo, units);
@@ -113,8 +90,7 @@ export function formatEventPace(
     return undefined;
   }
 
-  const unit =
-    type === PaceType.WKG ? "W/kg" : units === "imperial" ? "mp/h" : "km/h";
+  const unit = type === PaceType.WKG ? "W/kg" : units === "imperial" ? "mp/h" : "km/h";
 
   const fromConverted = units === "imperial" ? from / 1.609 : from;
   const toConverted = units === "imperial" ? to / 1.609 : to;

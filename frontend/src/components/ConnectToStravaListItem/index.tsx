@@ -7,16 +7,8 @@ export function ConnectToStravaListItem() {
   const stravaAuthUrl = useStravaAuthUrl();
 
   return (
-    <ListItemLink
-      href={stravaAuthUrl}
-      rightAddon={<OpenInNewSVGIcon />}
-      rightAddonType="icon"
-    >
-      <img
-        src={ConnectToStrava}
-        alt="Connect to Strava"
-        className="rmd-list-item__text"
-      />
+    <ListItemLink href={stravaAuthUrl} rightAddon={<OpenInNewSVGIcon />} rightAddonType="icon">
+      <img src={ConnectToStrava} alt="Connect to Strava" className="rmd-list-item__text" />
     </ListItemLink>
   );
 }

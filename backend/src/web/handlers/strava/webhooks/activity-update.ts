@@ -3,17 +3,11 @@ import {
   removeStravaFogs,
   writeStravaActivity,
 } from "../../../../shared/persistence/index.js";
-import {
-  CachedStravaUserAPI,
-  DetailedActivity,
-} from "../../../../shared/services/strava/index.js";
+import { CachedStravaUserAPI, DetailedActivity } from "../../../../shared/services/strava/index.js";
 import { Logger, WebhookEventType } from "../../../../shared/types.js";
 import { isZwiftActivity } from "../../../../shared/util.js";
 
-export async function handleActivityUpdate(
-  webhookEvent: WebhookEventType,
-  logger: Logger
-) {
+export async function handleActivityUpdate(webhookEvent: WebhookEventType, logger: Logger) {
   const athleteId = webhookEvent.owner_id;
   const activityId = webhookEvent.object_id;
 

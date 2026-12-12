@@ -33,10 +33,7 @@ export default function UpcomingEvents({ state }: Props) {
     return (
       <List>
         <Header state={state} />
-        <SimpleListItem
-          secondaryText="Error fetching upcoming events."
-          threeLines
-        >
+        <SimpleListItem secondaryText="Error fetching upcoming events." threeLines>
           An error occurred
         </SimpleListItem>
       </List>
@@ -52,11 +49,7 @@ export default function UpcomingEvents({ state }: Props) {
       {events
         .filter((e) => e.sport.toLowerCase() === sport)
         .filter((e) => filterState.eventTypes.includes(e.eventType))
-        .filter(
-          (e) =>
-            filterState.requireCategoryEnforcement === false ||
-            e.categoryEnforcement,
-        )
+        .filter((e) => filterState.requireCategoryEnforcement === false || e.categoryEnforcement)
         .map((event) => (
           <EventItem key={event.id} state={state} event={event} />
         ))}

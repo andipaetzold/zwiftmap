@@ -15,13 +15,12 @@ export function EventFilterButton() {
   const { eventFilter: state } = sessionSettings;
 
   const [visible, setVisible] = useState(false);
-  const { menuRef, menuProps, toggleRef, toggleProps } =
-    useMenu<HTMLButtonElement>({
-      baseId: "filter-chip",
-      visible,
-      setVisible,
-      anchor: BELOW_INNER_LEFT_ANCHOR,
-    });
+  const { menuRef, menuProps, toggleRef, toggleProps } = useMenu<HTMLButtonElement>({
+    baseId: "filter-chip",
+    visible,
+    setVisible,
+    anchor: BELOW_INNER_LEFT_ANCHOR,
+  });
 
   const handleCheckedState = (
     checked: boolean,
@@ -63,11 +62,7 @@ export function EventFilterButton() {
   return (
     <>
       <SimpleListItem>
-        <Chip
-          rightIcon={<FilterListSVGIcon />}
-          ref={toggleRef}
-          {...toggleProps}
-        >
+        <Chip rightIcon={<FilterListSVGIcon />} ref={toggleRef} {...toggleProps}>
           Filter
         </Chip>
 

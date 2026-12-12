@@ -1,10 +1,7 @@
 import { TextIconSpacing } from "@react-md/icon";
 import { SimpleListItem } from "@react-md/list";
 import { ListSVGIcon } from "@react-md/material-icons";
-import {
-  DEFAULT_WORLD,
-  useLocationState,
-} from "../../../../services/location-state";
+import { DEFAULT_WORLD, useLocationState } from "../../../../services/location-state";
 import { ButtonState } from "../../../ButtonState";
 
 export function BackButton() {
@@ -19,9 +16,7 @@ export function BackButton() {
           world: state.world ?? DEFAULT_WORLD,
         }}
       >
-        <TextIconSpacing icon={<ListSVGIcon />}>
-          Upcoming Events
-        </TextIconSpacing>
+        <TextIconSpacing icon={<ListSVGIcon />}>Upcoming Events</TextIconSpacing>
       </ButtonState>
     </SimpleListItem>
   );

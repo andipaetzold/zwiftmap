@@ -19,11 +19,7 @@ import { World, worlds } from "zwift-data";
 import { queries, useAuthStatus } from "../../react-query";
 import { emitter } from "../../services/emitter";
 import { navigate } from "../../services/location-state";
-import {
-  createPlace,
-  updatePlace,
-  uploadFile,
-} from "../../services/zwiftMapApi";
+import { createPlace, updatePlace, uploadFile } from "../../services/zwiftMapApi";
 import { Place } from "../../types";
 import { DeleteListItem } from "./DeleteListItem";
 import { PlaceImageListItem } from "./ImageListItem";
@@ -55,8 +51,7 @@ export function PlaceEditForm({ place, world }: Props) {
   const linkIdPrefix = useId();
 
   useEffect(() => {
-    const listener = (pos: LatLngTuple) =>
-      setData((cur) => ({ ...cur, position: pos }));
+    const listener = (pos: LatLngTuple) => setData((cur) => ({ ...cur, position: pos }));
     emitter.on("placeMarkerMove", listener);
     return () => emitter.off("placeMarkerMove", listener);
   }, []);
@@ -160,11 +155,7 @@ export function PlaceEditForm({ place, world }: Props) {
             readOnly
             dense
             className={styles.Field}
-            value={
-              data.position
-                ? formatPosition(data.position)
-                : "Select point on map"
-            }
+            value={data.position ? formatPosition(data.position) : "Select point on map"}
             label="Position*"
             rightChildren={<PlaceSVGIcon />}
             aria-label="Position"
@@ -175,9 +166,7 @@ export function PlaceEditForm({ place, world }: Props) {
           <TextField
             id={useId()}
             value={data.name}
-            onChange={(e) =>
-              setData((cur) => ({ ...cur, name: e.target.value }))
-            }
+            onChange={(e) => setData((cur) => ({ ...cur, name: e.target.value }))}
             label="Name*"
             dense
             className={styles.Field}
@@ -190,9 +179,7 @@ export function PlaceEditForm({ place, world }: Props) {
           <TextArea
             id={useId()}
             value={data.description}
-            onChange={(e) =>
-              setData((cur) => ({ ...cur, description: e.target.value }))
-            }
+            onChange={(e) => setData((cur) => ({ ...cur, description: e.target.value }))}
             label="Description"
             dense
             rows={5}
@@ -209,9 +196,7 @@ export function PlaceEditForm({ place, world }: Props) {
             icon={<CheckBoxSVGIcon />}
             disabled={isPending}
             checked={data.verified}
-            onChange={(e) =>
-              setData((cur) => ({ ...cur, verified: e.target.checked }))
-            }
+            onChange={(e) => setData((cur) => ({ ...cur, verified: e.target.checked }))}
           />
         )}
 
@@ -220,9 +205,7 @@ export function PlaceEditForm({ place, world }: Props) {
         <UploadImage
           error={isError && data.image === null}
           image={data.image}
-          onChange={(newImage) =>
-            setData((cur) => ({ ...cur, image: newImage }))
-          }
+          onChange={(newImage) => setData((cur) => ({ ...cur, image: newImage }))}
         />
 
         <ListSubheader>Links</ListSubheader>
@@ -238,7 +221,7 @@ export function PlaceEditForm({ place, world }: Props) {
                 setData((cur) => ({
                   ...cur,
                   links: cur.links.map((url, curIndex) =>
-                    curIndex === index ? e.target.value : url
+                    curIndex === index ? e.target.value : url,
                   ),
                 }))
               }
@@ -266,9 +249,7 @@ export function PlaceEditForm({ place, world }: Props) {
         <SimpleListItem>
           <Button
             themeType="outline"
-            onClick={() =>
-              setData((cur) => ({ ...cur, links: [...cur.links, ""] }))
-            }
+            onClick={() => setData((cur) => ({ ...cur, links: [...cur.links, ""] }))}
             disabled={isPending}
           >
             <TextIconSpacing icon={<AddSVGIcon />}>Add link</TextIconSpacing>
@@ -291,10 +272,7 @@ export function PlaceEditForm({ place, world }: Props) {
         <SimpleListItem>* Required field</SimpleListItem>
         {!place && (
           <SimpleListItem>
-            <i>
-              The submitted place will be manually reviewed before it becomes
-              public.
-            </i>
+            <i>The submitted place will be manually reviewed before it becomes public.</i>
           </SimpleListItem>
         )}
       </>

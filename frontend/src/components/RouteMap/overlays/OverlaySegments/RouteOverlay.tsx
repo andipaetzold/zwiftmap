@@ -18,13 +18,9 @@ interface Props {
 
 export function RouteOverlay({ state, streams }: Props) {
   const unmatchedSegments = useMemo(() => {
-    const matchedSegmentSlugs = state.route.segmentsOnRoute.map(
-      (sor) => sor.segment,
-    );
+    const matchedSegmentSlugs = state.route.segmentsOnRoute.map((sor) => sor.segment);
 
-    return state.route.segments.filter(
-      (segmentSlug) => !matchedSegmentSlugs.includes(segmentSlug),
-    );
+    return state.route.segments.filter((segmentSlug) => !matchedSegmentSlugs.includes(segmentSlug));
   }, [state.route]);
 
   if (!streams) {

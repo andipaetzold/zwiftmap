@@ -36,11 +36,7 @@ export async function initFeed() {
 /**
  * Run `initFeed2` for each `.feed-ui` element.
  */
-function initFeed2(
-  props: FeedProps,
-  parent: HTMLElement,
-  incomingSignal: AbortSignal
-) {
+function initFeed2(props: FeedProps, parent: HTMLElement, incomingSignal: AbortSignal) {
   let controller = createAbortControllerFromSignal(incomingSignal);
 
   subscribeToElement(".feed-ui", {
@@ -61,11 +57,7 @@ function initFeed2(
 /**
  * Subscribe to children of `.feed-ui` and replace images.
  */
-function initFeed3(
-  props: FeedProps,
-  feedUI: HTMLElement,
-  incomingSignal: AbortSignal
-) {
+function initFeed3(props: FeedProps, feedUI: HTMLElement, incomingSignal: AbortSignal) {
   const fetchEntry = createFeedEntriesFetcher(props);
 
   let controller = createAbortControllerFromSignal(incomingSignal);
@@ -111,7 +103,7 @@ function getFeedProps(container: HTMLElement): FeedProps | null {
 async function replaceEntries(
   container: HTMLElement,
   fetchEntry: ReturnType<typeof createFeedEntriesFetcher>,
-  signal: AbortSignal
+  signal: AbortSignal,
 ) {
   for (const entryElement of container.children) {
     if (!(entryElement instanceof HTMLElement)) {
@@ -124,7 +116,7 @@ async function replaceEntries(
 async function replaceEntry(
   node: HTMLElement,
   fetchEntry: ReturnType<typeof createFeedEntriesFetcher>,
-  signal: AbortSignal
+  signal: AbortSignal,
 ) {
   const entryNode = await waitForElement('[data-testid="web-feed-entry"]', {
     parent: node,
@@ -153,7 +145,7 @@ async function replaceEntry(
 async function replaceActivityImage(
   contentNode: HTMLElement,
   entry: ActivityEntry,
-  signal: AbortSignal
+  signal: AbortSignal,
 ) {
   if (!hasSharedLink(entry.activity.description ?? "")) {
     return;
@@ -171,25 +163,19 @@ async function replaceActivityImage(
   const ratio = rect.width / rect.height;
 
   if (Math.abs(ratio - 1) < 0.1) {
-    replaceImage(
-      mapImage,
-      `/strava-activities/${entry.activity.id}/feed-square.png`
-    );
+    replaceImage(mapImage, `/strava-activities/${entry.activity.id}/feed-square.png`);
   } else {
-    replaceImage(
-      mapImage,
-      `/strava-activities/${entry.activity.id}/feed-wide.png`
-    );
+    replaceImage(mapImage, `/strava-activities/${entry.activity.id}/feed-wide.png`);
   }
 }
 
 async function replaceGroupActivityImage(
   contentNode: HTMLElement,
   entry: GroupActivityEntry,
-  signal: AbortSignal
+  signal: AbortSignal,
 ) {
   const activity = entry.rowData.activities.find((activity) =>
-    hasSharedLink(activity.description ?? "")
+    hasSharedLink(activity.description ?? ""),
   );
 
   if (!activity) {
@@ -204,8 +190,5 @@ async function replaceGroupActivityImage(
     return;
   }
 
-  replaceImage(
-    mapImage,
-    `/strava-activities/${activity.activity_id}/feed-group.png`
-  );
+  replaceImage(mapImage, `/strava-activities/${activity.activity_id}/feed-group.png`);
 }

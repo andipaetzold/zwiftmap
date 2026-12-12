@@ -29,12 +29,7 @@ export function RouteElevationChart({ route }: Props) {
     return <LoadingSpinnerListItem />;
   }
 
-  if (
-    isErrorAltitude ||
-    isErrorDistance ||
-    !altitudeStream ||
-    !distanceStream
-  ) {
+  if (isErrorAltitude || isErrorDistance || !altitudeStream || !distanceStream) {
     return null;
   }
 

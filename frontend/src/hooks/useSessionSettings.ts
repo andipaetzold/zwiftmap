@@ -37,10 +37,7 @@ function saveSettings(settings: SessionSettings) {
   sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(settings));
 }
 
-export function useSessionSettings(): [
-  SessionSettings,
-  (settings: SessionSettings) => void,
-] {
+export function useSessionSettings(): [SessionSettings, (settings: SessionSettings) => void] {
   const [settings, setSettings] = useState(loadSettings);
 
   useEffect(() => {

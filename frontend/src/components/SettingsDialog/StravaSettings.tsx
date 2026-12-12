@@ -56,10 +56,7 @@ export function StravaSettings() {
           </>
         }
         aria-label="Allow ZwiftMap to save and process activities"
-        checked={
-          settings?.persistActivities ??
-          DEFAULT_STRAVA_SETTINGS.persistActivities
-        }
+        checked={settings?.persistActivities ?? DEFAULT_STRAVA_SETTINGS.persistActivities}
         disabled={settings === null}
         loading={isPending2}
         onChange={(e) => {
@@ -75,9 +72,7 @@ export function StravaSettings() {
       />
 
       {settings === null && (
-        <Typography type="body-2">
-          Some options require you to be logged in via Strava.
-        </Typography>
+        <Typography type="body-2">Some options require you to be logged in via Strava.</Typography>
       )}
 
       <Divider />
@@ -102,10 +97,9 @@ export function StravaSettings() {
               link in your Strava activity description.
             </li> */}
             <li>
-              New activities are stored on ZwiftMap servers. They will be
-              deleted automatically when you revoke ZwiftMap&apos;s access to
-              your Strava account. The persisted data is not accessible by any
-              other person.
+              New activities are stored on ZwiftMap servers. They will be deleted automatically when
+              you revoke ZwiftMap&apos;s access to your Strava account. The persisted data is not
+              accessible by any other person.
             </li>
           </ol>
         </Typography>

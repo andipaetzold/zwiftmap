@@ -1,9 +1,5 @@
 import { Request, Response } from "express";
-import {
-  Logger,
-  WebhookEvent,
-  WebhookEventType,
-} from "../../../../shared/types.js";
+import { Logger, WebhookEvent, WebhookEventType } from "../../../../shared/types.js";
 import { handleActivityCreate } from "./activity-create.js";
 import { handleActivityDelete } from "./activity-delete.js";
 import { handleActivityUpdate } from "./activity-update.js";
@@ -21,10 +17,7 @@ export async function handleWebhook(req: Request, res: Response) {
   res.sendStatus(204);
 }
 
-async function handleStravaWebhookEvent(
-  webhookEvent: WebhookEventType,
-  logger: Logger
-) {
+async function handleStravaWebhookEvent(webhookEvent: WebhookEventType, logger: Logger) {
   logger.info("WebhookEvent", webhookEvent);
 
   switch (webhookEvent.object_type) {

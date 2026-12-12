@@ -22,7 +22,7 @@ declare module "@turf/bbox-polygon" {
     options?: {
       properties?: P;
       id?: Id;
-    }
+    },
   ): Feature<Polygon, P>;
 }
 
@@ -52,39 +52,32 @@ declare module "@turf/buffer" {
   function buffer<Geom extends Point | LineString | Polygon>(
     feature: Feature<Geom> | Geom,
     radius?: number,
-    options?: Options
+    options?: Options,
   ): Feature<Polygon>;
-  function buffer<
-    Geom extends MultiPoint | MultiLineString | MultiPolygon
-  >(
+  function buffer<Geom extends MultiPoint | MultiLineString | MultiPolygon>(
     feature: Feature<Geom> | Geom,
     radius?: number,
-    options?: Options
+    options?: Options,
   ): Feature<MultiPolygon>;
   function buffer<Geom extends Point | LineString | Polygon>(
     feature: FeatureCollection<Geom>,
     radius?: number,
-    options?: Options
+    options?: Options,
   ): FeatureCollection<Polygon>;
-  function buffer<
-    Geom extends MultiPoint | MultiLineString | MultiPolygon
-  >(
+  function buffer<Geom extends MultiPoint | MultiLineString | MultiPolygon>(
     feature: FeatureCollection<Geom>,
     radius?: number,
-    options?: Options
+    options?: Options,
   ): FeatureCollection<MultiPolygon>;
   function buffer(
-    feature:
-      | FeatureCollection<any>
-      | Feature<GeometryCollection>
-      | GeometryCollection,
+    feature: FeatureCollection<any> | Feature<GeometryCollection> | GeometryCollection,
     radius?: number,
-    options?: Options
+    options?: Options,
   ): FeatureCollection<Polygon | MultiPolygon>;
   function buffer(
     feature: Feature<any> | GeometryObject,
     radius?: number,
-    options?: Options
+    options?: Options,
   ): Feature<Polygon | MultiPolygon>;
 
   export default buffer;
@@ -98,7 +91,7 @@ declare module "@turf/difference" {
    */
   export default function difference(
     polygon1: Feature<Polygon | MultiPolygon> | Polygon | MultiPolygon,
-    polygon2: Feature<Polygon | MultiPolygon> | Polygon | MultiPolygon
+    polygon2: Feature<Polygon | MultiPolygon> | Polygon | MultiPolygon,
   ): Feature<Polygon | MultiPolygon> | null;
 }
 
@@ -163,23 +156,9 @@ declare module "@turf/helpers" {
     | "degrees"
     | "hectares";
   export declare type Grid = "point" | "square" | "hex" | "triangle";
-  export declare type Corners =
-    | "sw"
-    | "se"
-    | "nw"
-    | "ne"
-    | "center"
-    | "centroid";
-  export declare type Lines =
-    | LineString
-    | MultiLineString
-    | Polygon
-    | MultiPolygon;
-  export declare type AllGeoJSON =
-    | Feature
-    | FeatureCollection
-    | Geometry
-    | GeometryCollection;
+  export declare type Corners = "sw" | "se" | "nw" | "ne" | "center" | "centroid";
+  export declare type Lines = LineString | MultiLineString | Polygon | MultiPolygon;
+  export declare type AllGeoJSON = Feature | FeatureCollection | Geometry | GeometryCollection;
   /**
    * @module helpers
    */
@@ -241,7 +220,7 @@ declare module "@turf/helpers" {
     options?: {
       bbox?: BBox;
       id?: Id;
-    }
+    },
   ): Feature<G, P>;
   /**
    * Creates a GeoJSON {@link Geometry} from a Geometry string type & coordinates.
@@ -259,15 +238,9 @@ declare module "@turf/helpers" {
    * // => geometry
    */
   export declare function geometry(
-    type:
-      | "Point"
-      | "LineString"
-      | "Polygon"
-      | "MultiPoint"
-      | "MultiLineString"
-      | "MultiPolygon",
+    type: "Point" | "LineString" | "Polygon" | "MultiPoint" | "MultiLineString" | "MultiPolygon",
     coordinates: any[],
-    _options?: Record<string, never>
+    _options?: Record<string, never>,
   ): Point | LineString | Polygon | MultiPoint | MultiLineString | MultiPolygon;
   /**
    * Creates a {@link Point} {@link Feature} from a Position.
@@ -290,7 +263,7 @@ declare module "@turf/helpers" {
     options?: {
       bbox?: BBox;
       id?: Id;
-    }
+    },
   ): Feature<Point, P>;
   /**
    * Creates a {@link Point} {@link FeatureCollection} from an Array of Point coordinates.
@@ -318,7 +291,7 @@ declare module "@turf/helpers" {
     options?: {
       bbox?: BBox;
       id?: Id;
-    }
+    },
   ): FeatureCollection<Point, P>;
   /**
    * Creates a {@link Polygon} {@link Feature} from an Array of LinearRings.
@@ -341,7 +314,7 @@ declare module "@turf/helpers" {
     options?: {
       bbox?: BBox;
       id?: Id;
-    }
+    },
   ): Feature<Polygon, P>;
   /**
    * Creates a {@link Polygon} {@link FeatureCollection} from an Array of Polygon coordinates.
@@ -367,7 +340,7 @@ declare module "@turf/helpers" {
     options?: {
       bbox?: BBox;
       id?: Id;
-    }
+    },
   ): FeatureCollection<Polygon, P>;
   /**
    * Creates a {@link LineString} {@link Feature} from an Array of Positions.
@@ -392,7 +365,7 @@ declare module "@turf/helpers" {
     options?: {
       bbox?: BBox;
       id?: Id;
-    }
+    },
   ): Feature<LineString, P>;
   /**
    * Creates a {@link LineString} {@link FeatureCollection} from an Array of LineString coordinates.
@@ -419,7 +392,7 @@ declare module "@turf/helpers" {
     options?: {
       bbox?: BBox;
       id?: Id;
-    }
+    },
   ): FeatureCollection<LineString, P>;
   /**
    * Takes one or more {@link Feature|Features} and creates a {@link FeatureCollection}.
@@ -448,7 +421,7 @@ declare module "@turf/helpers" {
     options?: {
       bbox?: BBox;
       id?: Id;
-    }
+    },
   ): FeatureCollection<G, P>;
   /**
    * Creates a {@link Feature<MultiLineString>} based on a
@@ -473,7 +446,7 @@ declare module "@turf/helpers" {
     options?: {
       bbox?: BBox;
       id?: Id;
-    }
+    },
   ): Feature<MultiLineString, P>;
   /**
    * Creates a {@link Feature<MultiPoint>} based on a
@@ -498,7 +471,7 @@ declare module "@turf/helpers" {
     options?: {
       bbox?: BBox;
       id?: Id;
-    }
+    },
   ): Feature<MultiPoint, P>;
   /**
    * Creates a {@link Feature<MultiPolygon>} based on a
@@ -524,7 +497,7 @@ declare module "@turf/helpers" {
     options?: {
       bbox?: BBox;
       id?: Id;
-    }
+    },
   ): Feature<MultiPolygon, P>;
   /**
    * Creates a {@link Feature<GeometryCollection>} based on a
@@ -545,14 +518,12 @@ declare module "@turf/helpers" {
    * // => collection
    */
   export declare function geometryCollection<P = Properties>(
-    geometries: Array<
-      Point | LineString | Polygon | MultiPoint | MultiLineString | MultiPolygon
-    >,
+    geometries: Array<Point | LineString | Polygon | MultiPoint | MultiLineString | MultiPolygon>,
     properties?: P,
     options?: {
       bbox?: BBox;
       id?: Id;
-    }
+    },
   ): Feature<GeometryCollection, P>;
   /**
    * Round number to precision
@@ -578,10 +549,7 @@ declare module "@turf/helpers" {
    * meters, kilometres, kilometers.
    * @returns {number} distance
    */
-  export declare function radiansToLength(
-    radians: number,
-    units?: Units
-  ): number;
+  export declare function radiansToLength(radians: number, units?: Units): number;
   /**
    * Convert a distance measurement (assuming a spherical Earth) from a real-world unit into radians
    * Valid units: miles, nauticalmiles, inches, yards, meters, metres, kilometers, centimeters, feet
@@ -592,10 +560,7 @@ declare module "@turf/helpers" {
    * meters, kilometres, kilometers.
    * @returns {number} radians
    */
-  export declare function lengthToRadians(
-    distance: number,
-    units?: Units
-  ): number;
+  export declare function lengthToRadians(distance: number, units?: Units): number;
   /**
    * Convert a distance measurement (assuming a spherical Earth) from a real-world unit into degrees
    * Valid units: miles, nauticalmiles, inches, yards, meters, metres, centimeters, kilometres, feet
@@ -606,10 +571,7 @@ declare module "@turf/helpers" {
    * meters, kilometres, kilometers.
    * @returns {number} degrees
    */
-  export declare function lengthToDegrees(
-    distance: number,
-    units?: Units
-  ): number;
+  export declare function lengthToDegrees(distance: number, units?: Units): number;
   /**
    * Converts any bearing angle from the north line direction (positive clockwise)
    * and returns an angle between 0-360 degrees (positive clockwise), 0 being the north line
@@ -647,7 +609,7 @@ declare module "@turf/helpers" {
   export declare function convertLength(
     length: number,
     originalUnit?: Units,
-    finalUnit?: Units
+    finalUnit?: Units,
   ): number;
   /**
    * Converts a area to the requested unit.
@@ -660,7 +622,7 @@ declare module "@turf/helpers" {
   export declare function convertArea(
     area: number,
     originalUnit?: Units,
-    finalUnit?: Units
+    finalUnit?: Units,
   ): number;
   /**
    * isNumber
@@ -733,14 +695,7 @@ declare module "@turf/helpers" {
 }
 
 declare module "@turf/nearest-point-on-line" {
-  import {
-    Feature,
-    Point,
-    LineString,
-    MultiLineString,
-    Coord,
-    Units,
-  } from "@turf/helpers";
+  import { Feature, Point, LineString, MultiLineString, Coord, Units } from "@turf/helpers";
   export interface NearestPointOnLine extends Feature<Point> {
     properties: {
       index?: number;
@@ -780,19 +735,13 @@ declare module "@turf/nearest-point-on-line" {
     pt: Coord,
     options?: {
       units?: Units;
-    }
+    },
   ): NearestPointOnLine;
   export default nearestPointOnLine;
 }
 
 declare module "@turf/boolean-point-in-polygon" {
-  import {
-    Coord,
-    Feature,
-    MultiPolygon,
-    Polygon,
-    Properties,
-  } from "@turf/helpers";
+  import { Coord, Feature, MultiPolygon, Polygon, Properties } from "@turf/helpers";
   /**
    * Takes a {@link Point} and a {@link Polygon} or {@link MultiPolygon} and determines if the point
    * resides inside the polygon. The polygon can be convex or concave. The function accounts for holes.
@@ -817,25 +766,17 @@ declare module "@turf/boolean-point-in-polygon" {
    * turf.booleanPointInPolygon(pt, poly);
    * //= true
    */
-  export default function booleanPointInPolygon<
-    G extends Polygon | MultiPolygon,
-    P = Properties
-  >(
+  export default function booleanPointInPolygon<G extends Polygon | MultiPolygon, P = Properties>(
     point: Coord,
     polygon: Feature<G, P> | G,
     options?: {
       ignoreBoundary?: boolean;
-    }
+    },
   ): boolean;
 }
 
 declare module "@turf/length" {
-  import {
-    Feature,
-    FeatureCollection,
-    GeometryCollection,
-    Units,
-  } from "@turf/helpers";
+  import { Feature, FeatureCollection, GeometryCollection, Units } from "@turf/helpers";
   /**
    * Takes a {@link GeoJSON} and measures its length in the specified units, {@link (Multi)Point}'s distance are ignored.
    *
@@ -856,7 +797,7 @@ declare module "@turf/length" {
     geojson: Feature<any> | FeatureCollection<any> | GeometryCollection,
     options?: {
       units?: Units;
-    }
+    },
   ): number;
 }
 
@@ -889,7 +830,7 @@ declare module "@turf/distance" {
     to: Coord | Point,
     options?: {
       units?: Units;
-    }
+    },
   ): number;
   export default distance;
 }
@@ -922,7 +863,7 @@ declare module "@turf/point-to-line-distance" {
     options?: {
       units?: Units;
       method?: "geodesic" | "planar";
-    }
+    },
   ): number;
   export default pointToLineDistance;
 }

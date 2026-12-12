@@ -1,9 +1,5 @@
 import { SimpleListItem } from "@react-md/list";
-import {
-  LandscapeSVGIcon,
-  MapSVGIcon,
-  SpaceBarSVGIcon,
-} from "@react-md/material-icons";
+import { LandscapeSVGIcon, MapSVGIcon, SpaceBarSVGIcon } from "@react-md/material-icons";
 import { Segment } from "zwift-data";
 import { WORLDS_BY_SLUG } from "../../../../constants";
 import { Distance } from "../../../Distance";

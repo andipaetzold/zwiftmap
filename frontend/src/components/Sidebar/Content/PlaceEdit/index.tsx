@@ -21,10 +21,7 @@ export function PlaceEdit(props: Props) {
 }
 
 function PlaceEditContent({ state }: Props) {
-  const { data: place, isLoading } = useWorldPlace(
-    state.world.slug,
-    state.placeId,
-  );
+  const { data: place, isLoading } = useWorldPlace(state.world.slug, state.placeId);
 
   if (isLoading) {
     return (
@@ -45,9 +42,7 @@ function PlaceEditContent({ state }: Props) {
           <title>Edit Place</title>
           <meta property="og:title" content="Place - ZwiftMap" />
         </Helmet>
-        <SimpleListItem secondaryText="Error loading place">
-          An error occurred
-        </SimpleListItem>
+        <SimpleListItem secondaryText="Error loading place">An error occurred</SimpleListItem>
       </>
     );
   }

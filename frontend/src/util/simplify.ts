@@ -102,11 +102,7 @@ function simplifyDouglasPeucker(points: Point[], sqTolerance: number) {
 }
 
 // both algorithms combined for awesome performance
-export function simplify(
-  points: Point[],
-  tolerance = 1,
-  highestQuality = false,
-) {
+export function simplify(points: Point[], tolerance = 1, highestQuality = false) {
   if (points.length <= 2) {
     return points;
   }

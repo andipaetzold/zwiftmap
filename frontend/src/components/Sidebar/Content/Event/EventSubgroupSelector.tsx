@@ -4,14 +4,8 @@ import { ArrowDropDownSVGIcon } from "@react-md/material-icons";
 import round from "lodash-es/round";
 import { useId } from "react";
 import { useSettings } from "../../../../hooks/useSettings";
-import {
-  formatEventPace,
-  getRouteFromEvent,
-} from "../../../../services/events";
-import {
-  LocationStateUpcomingEvent,
-  navigate,
-} from "../../../../services/location-state";
+import { formatEventPace, getRouteFromEvent } from "../../../../services/events";
+import { LocationStateUpcomingEvent, navigate } from "../../../../services/location-state";
 import { EventSubgroup, PaceType, Units, ZwiftEvent } from "../../../../types";
 import { formatDistance } from "../../../Distance";
 import styles from "./EventSubgroupSelector.module.scss";
@@ -30,20 +24,13 @@ export function EventSubgroupSelector({ event, state }: Props) {
   }
 
   const differentPace =
-    new Set(
-      event.eventSubgroups.map((g) =>
-        [g.fromPaceValue, g.toPaceValue].toString(),
-      ),
-    ).size > 1;
+    new Set(event.eventSubgroups.map((g) => [g.fromPaceValue, g.toPaceValue].toString())).size > 1;
   const differentRoute =
     new Set(event.eventSubgroups.map((g) => g.routeId)).size > 1 &&
     event.eventSubgroups.every((g) => g.paceType === PaceType.WKG);
-  const differentDistance =
-    new Set(event.eventSubgroups.map((g) => g.distanceInMeters)).size > 1;
-  const differentDuration =
-    new Set(event.eventSubgroups.map((g) => g.durationInSeconds)).size > 1;
-  const differentLaps =
-    new Set(event.eventSubgroups.map((g) => g.laps)).size > 1;
+  const differentDistance = new Set(event.eventSubgroups.map((g) => g.distanceInMeters)).size > 1;
+  const differentDuration = new Set(event.eventSubgroups.map((g) => g.durationInSeconds)).size > 1;
+  const differentLaps = new Set(event.eventSubgroups.map((g) => g.laps)).size > 1;
 
   return (
     <SimpleListItem>
@@ -89,11 +76,7 @@ interface LabelOptions {
   differentLaps: boolean;
 }
 
-function getLabel(
-  group: EventSubgroup,
-  options: LabelOptions,
-  units: Units,
-): string {
+function getLabel(group: EventSubgroup, options: LabelOptions, units: Units): string {
   const difference = getDifference(group, options, units);
   if (difference) {
     return `${group.subgroupLabel}: ${difference}`;
@@ -114,12 +97,7 @@ function getDifference(
   units: Units,
 ) {
   if (differentPace) {
-    return formatEventPace(
-      group.paceType,
-      group.fromPaceValue,
-      group.toPaceValue,
-      units,
-    );
+    return formatEventPace(group.paceType, group.fromPaceValue, group.toPaceValue, units);
   } else if (differentRoute) {
     return getRouteFromEvent(group)?.name ?? null;
   } else if (differentDistance) {

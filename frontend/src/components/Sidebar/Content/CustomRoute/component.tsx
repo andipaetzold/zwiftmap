@@ -25,7 +25,7 @@ export default function CustomRoute({ state }: Props) {
       world: state.world.slug,
       points: state.points.filter((p): p is LatLngTuple => p !== null),
     },
-    { placeholderData: keepPreviousData }
+    { placeholderData: keepPreviousData },
   );
 
   return (

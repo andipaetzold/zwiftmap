@@ -45,9 +45,7 @@ export function createFeedEntriesFetcher({
     }
 
     url = url.concat(`?feed_type=${feedType}`);
-    url = currentAthleteId
-      ? url.concat(`&athlete_id=${currentAthleteId}`)
-      : url;
+    url = currentAthleteId ? url.concat(`&athlete_id=${currentAthleteId}`) : url;
     url = clubId ? url.concat(`&club_id=${clubId}`) : url;
     url = updated_at ? url.concat(`&before=${updated_at}`) : url; // See README for how before and rank cursor works
     url = rank ? url.concat(`&cursor=${rank}`) : url;

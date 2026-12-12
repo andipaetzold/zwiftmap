@@ -15,8 +15,7 @@ function addOverlays(map: Map) {
   const layers = worlds.map((world) => {
     const url = getURL(`../assets/worlds/${world.slug}.png`);
     return L.imageOverlay(url, world.bounds, {
-      attribution:
-        '© <a href="https://zwift.com" rel="noreferrer noopener">Zwift</a>',
+      attribution: '© <a href="https://zwift.com" rel="noreferrer noopener">Zwift</a>',
     });
   });
   const layerGroup = L.layerGroup(layers);
@@ -40,7 +39,6 @@ export async function initLeaflet() {
 }
 
 function isVirtual() {
-  const activityType: string =
-    globalThis.pageView?._activity.attributes.detailedType ?? "virtual";
+  const activityType: string = globalThis.pageView?._activity.attributes.detailedType ?? "virtual";
   return activityType.toLocaleLowerCase().includes("virtual");
 }

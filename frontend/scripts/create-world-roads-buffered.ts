@@ -36,9 +36,7 @@ for (const world of worlds) {
   ) as Feature<Polygon>;
 
   const data = linePolygon.geometry.coordinates.map((polygon) =>
-    polygon
-      .map(positionToLatLng)
-      .map(([lat, lng]) => [round(lat, 6), round(lng, 6)]),
+    polygon.map(positionToLatLng).map(([lat, lng]) => [round(lat, 6), round(lng, 6)]),
   );
 
   const dir = `${BASE_DIR}/${world.slug}`;

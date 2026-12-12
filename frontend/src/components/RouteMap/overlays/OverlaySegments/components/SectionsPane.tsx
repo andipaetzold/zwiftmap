@@ -16,10 +16,7 @@ export function SectionsPane({ id, sections }: Props) {
           key={sectionIndex}
           positions={section.latlng}
           pathOptions={{
-            color:
-              section.type === "regular"
-                ? COLORS.route
-                : getSegmentColor(section.type),
+            color: section.type === "regular" ? COLORS.route : getSegmentColor(section.type),
             weight: POLYLINE_WIDTH,
             lineCap: "square",
           }}

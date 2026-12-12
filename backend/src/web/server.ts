@@ -37,7 +37,7 @@ app.use(
     },
     name: config.auth.cookieName,
     unset: "destroy",
-  })
+  }),
 );
 
 if (config.environment === "production") {

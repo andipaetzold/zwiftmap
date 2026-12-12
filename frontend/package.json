@@ -2,6 +2,21 @@
   "name": "@zwiftmap/frontend",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npm run dev",
+    "dev": "VITE_GIT_SHA=`git rev-parse --short HEAD` vite --host",
+    "prebuild": "npm run prebuild:segment-streams && npm run prebuild:sitemap && npm run prebuild:world-roads-buffered",
+    "prebuild:segment-streams": "tsx ./scripts/create-segment-streams.ts",
+    "prebuild:sitemap": "tsx ./scripts/create-sitemap.ts",
+    "prebuild:world-roads-buffered": "tsx ./scripts/create-world-roads-buffered.ts",
+    "pwa-assets": "pwa-asset-generator ./public/assets/logo.svg ./public/assets -v /assets -i ./index.html -m ./public/manifest.webmanifest -o true -t png",
+    "build": "npm run build:tsc && npm run build:react",
+    "build:tsc": "tsc",
+    "build:react": "VITE_GIT_SHA=`git rev-parse --short HEAD` vite build",
+    "test": "vitest",
+    "deploy": "netlify deploy"
+  },
   "dependencies": {
     "@mapbox/polyline": "1.2.1",
     "@react-md/alert": "5.1.6",
@@ -56,21 +71,6 @@
     "zustand": "4.5.5",
     "zwift-data": "2.1.0"
   },
-  "scripts": {
-    "start": "npm run dev",
-    "dev": "VITE_GIT_SHA=`git rev-parse --short HEAD` vite --host",
-    "prebuild": "npm run prebuild:segment-streams && npm run prebuild:sitemap && npm run prebuild:world-roads-buffered",
-    "prebuild:segment-streams": "tsx ./scripts/create-segment-streams.ts",
-    "prebuild:sitemap": "tsx ./scripts/create-sitemap.ts",
-    "prebuild:world-roads-buffered": "tsx ./scripts/create-world-roads-buffered.ts",
-    "pwa-assets": "pwa-asset-generator ./public/assets/logo.svg ./public/assets -v /assets -i ./index.html -m ./public/manifest.webmanifest -o true -t png",
-    "build": "npm run build:tsc && npm run build:react",
-    "build:tsc": "tsc",
-    "build:react": "VITE_GIT_SHA=`git rev-parse --short HEAD` vite build",
-    "test": "vitest",
-    "deploy": "netlify deploy"
-  },
-  "type": "module",
   "devDependencies": {
     "@types/cli-progress": "3.11.6",
     "@types/file-saver": "2.0.7",

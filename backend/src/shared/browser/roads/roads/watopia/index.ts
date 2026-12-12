@@ -167,11 +167,7 @@ const EPIC_KOM_WEST_JUNCTION_3 = createNode([-11.665264, 166.950886, 77.5]);
 createEdge(EPIC_KOM_WEST_JUNCTION_1, EPIC_KOM_WEST_JUNCTION_2, []);
 createEdge(EPIC_KOM_WEST_JUNCTION_1, EPIC_KOM_WEST_JUNCTION_3, []);
 createEdge(EPIC_KOM_WEST_JUNCTION_2, EPIC_KOM_WEST_JUNCTION_3, []);
-createEdge(
-  EPIC_KOM_WEST_JUNCTION_2,
-  JUNGLE_PADDOCK_EXIT,
-  edgeJunglePaddockEast
-);
+createEdge(EPIC_KOM_WEST_JUNCTION_2, JUNGLE_PADDOCK_EXIT, edgeJunglePaddockEast);
 
 const EPIC_KOM_BYPASS_EAST = createNode([-11.67363, 166.969279, 99.2]);
 const EPIC_KOM_BYPASS_WEST = createNode([-11.665455, 166.951225, 78.4]);
@@ -206,19 +202,11 @@ const TITANS_REPACK_RIDGE_NORTH = createNode([-11.646597, 166.974335, 42.4]);
 const TITANS_REPACK_RIDGE_SOUTH = createNode([-11.650538, 166.973723, 65.2]);
 const TITANS_SOUTH = createNode([-11.659446, 166.976759, 28]);
 createEdge(TITANS_REPACK_RIDGE_NORTH, TITANS_NORTH, edgeTitansGroveNorth);
-createEdge(
-  TITANS_REPACK_RIDGE_SOUTH,
-  TITANS_REPACK_RIDGE_NORTH,
-  edgeTitansGroveMiddle
-);
+createEdge(TITANS_REPACK_RIDGE_SOUTH, TITANS_REPACK_RIDGE_NORTH, edgeTitansGroveMiddle);
 createEdge(TITANS_SOUTH, TITANS_REPACK_RIDGE_SOUTH, edgeTitansGroveSouth);
 createEdge(OCEAN_NORTH, TITANS_NORTH, edgeMainTitansNorth);
 createEdge(TITANS_SOUTH, OCEAN_EAST, edgeOceanTitansSouth);
-createEdge(
-  TITANS_REPACK_RIDGE_NORTH,
-  TITANS_REPACK_RIDGE_SOUTH,
-  edgeTitansRepackRidge
-);
+createEdge(TITANS_REPACK_RIDGE_NORTH, TITANS_REPACK_RIDGE_SOUTH, edgeTitansRepackRidge);
 
 // Main Paddock
 const MAIN_PADDOCK_1 = createNode([-11.635633, 166.95485, 5]);
@@ -238,23 +226,9 @@ createEdge(MAIN_PADDOCK_2, MAIN_PADDOCK_ROW_FRONT, [], false);
 createEdge(MAIN_PADDOCK_3, MAIN_PADDOCK_ROW_BACK, [], false);
 createEdge(MAIN_PADDOCK_4, MAIN_PADDOCK_ROW_BACK, [], false);
 createEdge(MAIN_PADDOCK_ROW_FRONT, MAIN_PADDOCK_SPLIT, [], false);
-createEdge(
-  MAIN_PADDOCK_SPLIT,
-  MAIN_PADDOCK_EXIT_WEST,
-  edgeMainPaddockWest,
-  false
-);
-createEdge(
-  MAIN_PADDOCK_SPLIT,
-  MAIN_PADDOCK_EXIT_EAST,
-  edgeMainPaddockEast,
-  false
-);
-createEdge(
-  MAIN_PADDOCK_EXIT_WEST,
-  MAIN_PADDOCK_EXIT_EAST,
-  edgeMainBetweenExits
-);
+createEdge(MAIN_PADDOCK_SPLIT, MAIN_PADDOCK_EXIT_WEST, edgeMainPaddockWest, false);
+createEdge(MAIN_PADDOCK_SPLIT, MAIN_PADDOCK_EXIT_EAST, edgeMainPaddockEast, false);
+createEdge(MAIN_PADDOCK_EXIT_WEST, MAIN_PADDOCK_EXIT_EAST, edgeMainBetweenExits);
 
 // Main
 const MAIN_KOM_BOTTOM = createNode([-11.637252, 166.955531, 4.8]);
@@ -282,26 +256,10 @@ createEdge(MAIN_PADDOCK_EXIT_WEST, MAIN_NORTH_WEST, edgeMainWest1);
 createEdge(MAIN_JWB_CLIFF_WEST, MAIN_NORTH_WEST, edgeMainWest2);
 createEdge(MAIN_SOUTH_WEST_JUNCTION_1, MAIN_JWB_CLIFF_WEST, edgeMainWest3);
 createEdge(MAIN_JWB_CLIFF_WEST, MAIN_JWB_CLIFF_EAST, edgeJWBCliff);
-createEdge(
-  MAIN_SOUTH_JUNCTION_2,
-  MAIN_SOUTH_WEST_JUNCTION_2,
-  edgeMainSouthWest
-);
-createEdge(
-  MAIN_SOUTH_WEST_JUNCTION_1,
-  MAIN_SOUTH_WEST_JUNCTION_2,
-  edgeMainSouthWestJunction1
-);
-createEdge(
-  MAIN_SOUTH_WEST_JUNCTION_3,
-  MAIN_SOUTH_WEST_JUNCTION_2,
-  edgeMainSouthWestJunction2
-);
-createEdge(
-  MAIN_SOUTH_WEST_JUNCTION_3,
-  MAIN_SOUTH_WEST_JUNCTION_1,
-  edgeMainSouthWestJunction3
-);
+createEdge(MAIN_SOUTH_JUNCTION_2, MAIN_SOUTH_WEST_JUNCTION_2, edgeMainSouthWest);
+createEdge(MAIN_SOUTH_WEST_JUNCTION_1, MAIN_SOUTH_WEST_JUNCTION_2, edgeMainSouthWestJunction1);
+createEdge(MAIN_SOUTH_WEST_JUNCTION_3, MAIN_SOUTH_WEST_JUNCTION_2, edgeMainSouthWestJunction2);
+createEdge(MAIN_SOUTH_WEST_JUNCTION_3, MAIN_SOUTH_WEST_JUNCTION_1, edgeMainSouthWestJunction3);
 createEdge(MAIN_SOUTH_JUNCTION_1, MAIN_SOUTH_JUNCTION_2, edgeMainJunction1);
 createEdge(MAIN_SOUTH_JUNCTION_1, MAIN_SOUTH_JUNCTION_3, edgeMainJunction3);
 createEdge(MAIN_SOUTH_JUNCTION_2, MAIN_SOUTH_JUNCTION_3, edgeMainJunction2);

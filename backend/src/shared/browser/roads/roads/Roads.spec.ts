@@ -34,7 +34,7 @@ describe("splitEdge", () => {
           [0, 0, 0],
           [2, 0, 0],
         ],
-      })
+      }),
     );
     expect(roads.edges).toContainEqual(
       expect.objectContaining({
@@ -45,7 +45,7 @@ describe("splitEdge", () => {
           [3, 0, 0],
           [5, 0, 0],
         ],
-      })
+      }),
     );
   });
 
@@ -82,7 +82,7 @@ describe("splitEdge", () => {
           [2, 0, 0],
           [4, 0, 0],
         ],
-      })
+      }),
     );
     expect(roads.edges).toContainEqual(
       expect.objectContaining({
@@ -92,7 +92,7 @@ describe("splitEdge", () => {
           [4, 0, 0],
           [5, 0, 0],
         ],
-      })
+      }),
     );
   });
 
@@ -128,7 +128,7 @@ describe("splitEdge", () => {
           [0, 0, 0],
           [2, 0, 0],
         ],
-      })
+      }),
     );
     expect(roads.edges).toContainEqual(
       expect.objectContaining({
@@ -139,7 +139,7 @@ describe("splitEdge", () => {
           [4, 0, 0],
           [5, 0, 0],
         ],
-      })
+      }),
     );
   });
 
@@ -176,7 +176,7 @@ describe("splitEdge", () => {
           [2, 0, 0],
           [4, 0, 0],
         ],
-      })
+      }),
     );
     expect(roads.edges).toContainEqual(
       expect.objectContaining({
@@ -186,7 +186,7 @@ describe("splitEdge", () => {
           [4, 0, 0],
           [5, 0, 0],
         ],
-      })
+      }),
     );
   });
 });

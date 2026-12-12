@@ -9,9 +9,7 @@ function getStravaAuthUrl() {
     "state",
     JSON.stringify({
       path: window.location.pathname,
-      search: urlSearchParamsToObject(
-        new URLSearchParams(window.location.search),
-      ),
+      search: urlSearchParamsToObject(new URLSearchParams(window.location.search)),
     }),
   );
 

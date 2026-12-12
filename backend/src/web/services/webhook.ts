@@ -1,8 +1,4 @@
-import {
-  STRAVA_CLIENT_ID,
-  STRAVA_VERIFY_TOKEN,
-  STRAVA_WEBHOOK_HOST,
-} from "../../shared/config.js";
+import { STRAVA_CLIENT_ID, STRAVA_VERIFY_TOKEN, STRAVA_WEBHOOK_HOST } from "../../shared/config.js";
 import { stravaAppAPI } from "../../shared/services/strava/index.js";
 import { setWebhookSubscriptionId } from "../state.js";
 import * as Sentry from "@sentry/node";
@@ -42,13 +38,10 @@ async function createWebhookSubscription() {
   console.log("Creating Webhook Subscription");
 
   try {
-    const response = await stravaAppAPI.post<{ id: number }>(
-      "/api/v3/push_subscriptions",
-      {
-        callback_url: `${STRAVA_WEBHOOK_HOST}/strava/webhook`,
-        verify_token: STRAVA_VERIFY_TOKEN,
-      }
-    );
+    const response = await stravaAppAPI.post<{ id: number }>("/api/v3/push_subscriptions", {
+      callback_url: `${STRAVA_WEBHOOK_HOST}/strava/webhook`,
+      verify_token: STRAVA_VERIFY_TOKEN,
+    });
     const data = response.data;
     setWebhookSubscriptionId(data.id);
   } catch (e) {
@@ -57,15 +50,11 @@ async function createWebhookSubscription() {
   }
 }
 
-async function getWebhookSubscription(): Promise<
-  WebhookSubscription | undefined
-> {
+async function getWebhookSubscription(): Promise<WebhookSubscription | undefined> {
   console.log("Fetching Webhook Subscription");
 
   try {
-    const response = await stravaAppAPI.get<WebhookSubscription[]>(
-      "/api/v3/push_subscriptions"
-    );
+    const response = await stravaAppAPI.get<WebhookSubscription[]>("/api/v3/push_subscriptions");
     const subscription = response.data[0];
     if (subscription) {
       setWebhookSubscriptionId(subscription.id);

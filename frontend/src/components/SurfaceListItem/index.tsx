@@ -24,16 +24,9 @@ interface Props {
   surfaces: WorldConfigSurface[];
 }
 
-export function SurfaceListItem({
-  latLngStream,
-  distancStream,
-  surfaces,
-}: Props) {
+export function SurfaceListItem({ latLngStream, distancStream, surfaces }: Props) {
   const surfaceStream = getSurfaceStream(latLngStream, surfaces);
-  const surfaceTypesWithDistance = getSurfaceStats(
-    distancStream,
-    surfaceStream,
-  );
+  const surfaceTypesWithDistance = getSurfaceStats(distancStream, surfaceStream);
 
   return (
     <List style={{ marginTop: 0, marginBottom: 0 }}>
@@ -77,8 +70,8 @@ function Legend({ data }: LegendProps) {
             >
               <path fill={SURFACE_CONSTANTS[type].color} d="M0,4h32v24h-32z" />
             </svg>
-            {SURFACE_CONSTANTS[type].label}: <Distance distance={data[type]} />{" "}
-            ({FORMAT_PERCENT.format(data[type] / distance)})
+            {SURFACE_CONSTANTS[type].label}: <Distance distance={data[type]} /> (
+            {FORMAT_PERCENT.format(data[type] / distance)})
           </li>
         ))}
       </ul>

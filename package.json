@@ -15,7 +15,10 @@
     "oxlint": "1.97.0"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx,cjs,mjs,cts,mts}": ["oxfmt --write", "oxlint"],
+    "*.{js,jsx,ts,tsx,cjs,mjs,cts,mts}": [
+      "oxfmt --write",
+      "oxlint"
+    ],
     "*.{html,json,jsonc,md,scss,toml,webmanifest,yaml,yml}": "oxfmt --write --no-error-on-unmatched-pattern"
   }
 }

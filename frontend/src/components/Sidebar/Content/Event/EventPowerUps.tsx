@@ -1,13 +1,6 @@
 import { ListSubheader, SimpleListItem } from "@react-md/list";
 import chunk from "lodash-es/chunk";
-import {
-  Bar,
-  BarChart,
-  Legend,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, Legend, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { EventSubgroup, ZwiftEvent } from "../../../../types";
 
 interface PowerUp {

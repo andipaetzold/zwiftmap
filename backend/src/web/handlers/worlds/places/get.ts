@@ -10,9 +10,7 @@ import {
 
 const slugs = worlds.map((w) => w.slug as string);
 const paramsRunType = Record({
-  worldSlug: String.withConstraint<WorldSlug>((worldSlug) =>
-    slugs.includes(worldSlug)
-  ),
+  worldSlug: String.withConstraint<WorldSlug>((worldSlug) => slugs.includes(worldSlug)),
   placeId: String,
 });
 
@@ -31,8 +29,7 @@ export async function handleGETPlace(req: Request, res: Response) {
   const session = req.session as Session | undefined;
   const canReadUnverified =
     session?.stravaAthleteId !== undefined &&
-    (isStravaAdminUser(session.stravaAthleteId) ||
-      isStravaModeratorUser(session.stravaAthleteId));
+    (isStravaAdminUser(session.stravaAthleteId) || isStravaModeratorUser(session.stravaAthleteId));
 
   if (!place.verified && !canReadUnverified) {
     res.sendStatus(404);

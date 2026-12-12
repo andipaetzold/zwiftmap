@@ -25,12 +25,7 @@ export class Roads {
     return newNode;
   }
 
-  createEdge(
-    from: RoadsNode,
-    to: RoadsNode,
-    stream: LatLngAlt[],
-    fog = true
-  ): RoadsEdge {
+  createEdge(from: RoadsNode, to: RoadsNode, stream: LatLngAlt[], fog = true): RoadsEdge {
     if (!this.#nodes.has(from)) {
       throw new Error("`from` must be added to `node` first");
     }
@@ -71,11 +66,7 @@ export class Roads {
     return newRoads;
   }
 
-  splitEdge({
-    edge,
-    edgeStreamIndex,
-    position: positionLatLng,
-  }: SnappedPoint): RoadsNode {
+  splitEdge({ edge, edgeStreamIndex, position: positionLatLng }: SnappedPoint): RoadsNode {
     this.#edges.delete(edge);
     edge.from.edges.delete(edge);
     edge.to.edges.delete(edge);
@@ -97,19 +88,15 @@ export class Roads {
     } else if (
       turfNearestPointOnLine(
         lineString(
-          [fromStream[fromStream.length - 1], nearestExistingPoint].map(
-            (latlng) => latLngToPosition(latlng)
+          [fromStream[fromStream.length - 1], nearestExistingPoint].map((latlng) =>
+            latLngToPosition(latlng),
           ),
         ),
-        latLngToPosition(positionLatLng)
+        latLngToPosition(positionLatLng),
       ).properties.dist! <
       turfNearestPointOnLine(
-        lineString(
-          [nearestExistingPoint, toStream[0]].map((latlng) =>
-            latLngToPosition(latlng),
-          )
-        ),
-        latLngToPosition(positionLatLng)
+        lineString([nearestExistingPoint, toStream[0]].map((latlng) => latLngToPosition(latlng))),
+        latLngToPosition(positionLatLng),
       ).properties.dist!
     ) {
       toStream.unshift(nearestExistingPoint);
@@ -131,13 +118,10 @@ export class Roads {
     const nearestPositions = this.edges.map((edge) =>
       turfNearestPointOnLine(
         turfLineString(edge.stream.map(([lat, lng, alt]) => [lng, lat, alt])),
-        latLngToPosition(point)
+        latLngToPosition(point),
       ),
     );
-    const nearestPosition = minBy(
-      nearestPositions,
-      (pos) => pos.properties.dist
-    );
+    const nearestPosition = minBy(nearestPositions, (pos) => pos.properties.dist);
 
     const coordinates = nearestPosition!.geometry.coordinates;
     const position = [
@@ -149,9 +133,7 @@ export class Roads {
     return {
       position,
       sourcePosition: point,
-      edge: this.edges[
-        nearestPositions.findIndex((np) => np === nearestPosition)
-      ],
+      edge: this.edges[nearestPositions.findIndex((np) => np === nearestPosition)],
       edgeStreamIndex: nearestPosition!.properties.index!,
     };
   }

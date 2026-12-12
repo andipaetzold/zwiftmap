@@ -21,9 +21,7 @@ export function StravaActivitySegments({ activity }: Props) {
   const routesInActivity = activity.segmentEfforts
     .map((segmentEffort) => ({
       segment: segments.find(
-        (segment) =>
-          (segmentEffort as SegmentEffort).segment.id ===
-          segment.stravaSegmentId,
+        (segment) => (segmentEffort as SegmentEffort).segment.id === segment.stravaSegmentId,
       ),
       segmentEffort,
     }))

@@ -1,9 +1,5 @@
 import { useStore } from "../../../hooks/useStore";
-import {
-  DEFAULT_WORLD,
-  LocationState,
-  useLocationState,
-} from "../../../services/location-state";
+import { DEFAULT_WORLD, LocationState, useLocationState } from "../../../services/location-state";
 import { CustomRoute } from "./CustomRoute";
 import { Event } from "./Event";
 import { Fog } from "./Fog";

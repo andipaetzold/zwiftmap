@@ -80,9 +80,7 @@ export function StravaActivitiesListComponent({ state }: Props) {
                 <Distance distance={activity.distance / 1_000} /> |{" "}
                 <Elevation elevation={activity.total_elevation_gain} />
                 <br />
-                {activity.average_watts && (
-                  <>{Math.round(activity.average_watts)}W | </>
-                )}
+                {activity.average_watts && <>{Math.round(activity.average_watts)}W | </>}
                 <Time seconds={activity.moving_time} />
               </>
             }

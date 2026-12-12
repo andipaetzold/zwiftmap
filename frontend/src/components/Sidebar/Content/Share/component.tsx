@@ -21,9 +21,7 @@ export default function Share(props: Props) {
     <List>
       <SimpleListItem>
         <ButtonState themeType="outline" state={backButtonState}>
-          <TextIconSpacing icon={<ListSVGIcon />}>
-            {backButtonText}
-          </TextIconSpacing>
+          <TextIconSpacing icon={<ListSVGIcon />}>{backButtonText}</TextIconSpacing>
         </ButtonState>
       </SimpleListItem>
 

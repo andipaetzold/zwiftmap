@@ -43,10 +43,7 @@ export async function handleGETStravaFogImage(req: Request, res: Response) {
   const stravaFog = await readStravaFog(stravaAthleteId, world.slug);
   let geoJSON = stravaFog?.geoJSON;
   if (!geoJSON) {
-    const activities = await readStravaActivitiesByWorld(
-      stravaAthleteId,
-      world.slug
-    );
+    const activities = await readStravaActivitiesByWorld(stravaAthleteId, world.slug);
     geoJSON = await calcFogPolygon(world, activities);
     await writeStravaFogGeoJSON(stravaAthleteId, world.slug, geoJSON);
   }

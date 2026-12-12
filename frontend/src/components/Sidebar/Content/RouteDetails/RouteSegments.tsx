@@ -87,9 +87,7 @@ function SecondaryText({ segment }: SecondaryTextProps) {
   return (
     <>
       <Distance distance={segment.distance} />
-      {segment.avgIncline && (
-        <> | {FORMAT_INCLINE.format(segment.avgIncline / 100)}</>
-      )}
+      {segment.avgIncline && <> | {FORMAT_INCLINE.format(segment.avgIncline / 100)}</>}
       <br />
       {segmentPB ? (
         <>

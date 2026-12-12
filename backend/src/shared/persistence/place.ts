@@ -76,10 +76,7 @@ export async function writePlace(place: Place) {
   return place;
 }
 
-export async function readPlace(
-  world: WorldSlug,
-  placeId: string
-): Promise<Place | undefined> {
+export async function readPlace(world: WorldSlug, placeId: string): Promise<Place | undefined> {
   const snap = await getDoc(world, placeId).get();
   return snap.data();
 }
@@ -96,10 +93,7 @@ export async function readPlaces(verified?: boolean): Promise<Place[]> {
   return snap.docs.map((doc) => doc.data());
 }
 
-export async function readPlacesByWorld(
-  world: WorldSlug,
-  verified?: boolean
-): Promise<Place[]> {
+export async function readPlacesByWorld(world: WorldSlug, verified?: boolean): Promise<Place[]> {
   let query: Query<Place> = getCollection(world);
   if (verified !== undefined) {
     query = query.where("verified", "==", verified);
@@ -109,9 +103,6 @@ export async function readPlacesByWorld(
   return snap.docs.map((doc) => doc.data());
 }
 
-export async function removePlace(
-  world: WorldSlug,
-  placeId: string
-): Promise<void> {
+export async function removePlace(world: WorldSlug, placeId: string): Promise<void> {
   await getDoc(world, placeId).delete();
 }

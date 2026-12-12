@@ -22,9 +22,7 @@ export function ListItemStravaActivity({ activity }: Props) {
   return <SearchResultCardStravaActivityLoggedIn activity={activity} />;
 }
 
-function SearchResultCardStravaActivityLoggedIn({
-  activity: { activityId },
-}: Props) {
+function SearchResultCardStravaActivityLoggedIn({ activity: { activityId } }: Props) {
   const { data: activity, isLoading, isError } = useStravaActivity(activityId);
 
   if (isLoading) {
@@ -34,8 +32,7 @@ function SearchResultCardStravaActivityLoggedIn({
   if (isError || !activity) {
     return (
       <SimpleListItem threeLines>
-        An error occurred. Make sure you can access the activity and it was
-        recorded in Zwift.
+        An error occurred. Make sure you can access the activity and it was recorded in Zwift.
       </SimpleListItem>
     );
   }
@@ -50,8 +47,7 @@ function SearchResultCardStravaActivityLoggedIn({
       }}
       secondaryText={
         <>
-          <Distance distance={activity.distance} /> |{" "}
-          <Elevation elevation={activity.elevation} />
+          <Distance distance={activity.distance} /> | <Elevation elevation={activity.elevation} />
           <br />
           {activity.avgWatts && <>{Math.round(activity.avgWatts)}W | </>}
           <Time seconds={activity.time} />
@@ -60,9 +56,7 @@ function SearchResultCardStravaActivityLoggedIn({
       threeLines
       rightAddonType={activity.photoUrl ? "large-media" : undefined}
       rightAddon={
-        activity.photoUrl ? (
-          <img src={activity.photoUrl} alt="" width="100" />
-        ) : undefined
+        activity.photoUrl ? <img src={activity.photoUrl} alt="" width="100" /> : undefined
       }
     >
       {activity.name}

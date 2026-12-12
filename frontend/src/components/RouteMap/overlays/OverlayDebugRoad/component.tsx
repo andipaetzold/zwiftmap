@@ -1,10 +1,4 @@
-import {
-  CircleMarker,
-  LayerGroup,
-  LayersControl,
-  Polyline,
-  Popup,
-} from "react-leaflet";
+import { CircleMarker, LayerGroup, LayersControl, Polyline, Popup } from "react-leaflet";
 import { World } from "zwift-data";
 import { useWorldRoads } from "../../../../react-query";
 import { dropAltitude } from "../../../../util/drop-altitude";
@@ -44,15 +38,9 @@ function Lines({ world }: Props) {
         />
       ))}
       {roads.nodes.map(({ position }, nodeIndex) => (
-        <CircleMarker
-          key={nodeIndex}
-          center={[position[0], position[1]]}
-          radius={5}
-        >
+        <CircleMarker key={nodeIndex} center={[position[0], position[1]]} radius={5}>
           <Popup>
-            <pre>
-              {JSON.stringify({ index: nodeIndex, position }, undefined, 2)}
-            </pre>
+            <pre>{JSON.stringify({ index: nodeIndex, position }, undefined, 2)}</pre>
           </Popup>
         </CircleMarker>
       ))}

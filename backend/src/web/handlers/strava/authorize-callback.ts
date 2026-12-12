@@ -19,10 +19,7 @@ const ErrorQuery = Record({
 
 const Query = Union(SuccessQuery, ErrorQuery);
 
-export async function handleStravaAuthorizeCallback(
-  req: Request,
-  res: Response
-) {
+export async function handleStravaAuthorizeCallback(req: Request, res: Response) {
   const query = req.query;
   if (!Query.guard(query)) {
     res.sendStatus(400);
@@ -51,8 +48,7 @@ export async function handleStravaAuthorizeCallback(
 
   let path = "/";
   try {
-    const state: { path: string; search: { [key: string]: string } } =
-      JSON.parse(query.state);
+    const state: { path: string; search: { [key: string]: string } } = JSON.parse(query.state);
 
     path = state.path;
     Object.entries(state.search).forEach(([key, value]) => {

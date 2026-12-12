@@ -8,7 +8,7 @@ const storage = new Storage({
 export async function uploadBufferToGoogleCloudStorage(
   bucket: string,
   filename: string,
-  buffer: Buffer
+  buffer: Buffer,
 ) {
   console.log("Uploading to GCS", { bucket, filename });
   await storage
@@ -24,10 +24,7 @@ export async function uploadBufferToGoogleCloudStorage(
     });
 }
 
-export function createToGoogleCloudStorageFileWriteStream(
-  bucket: string,
-  filename: string
-) {
+export function createToGoogleCloudStorageFileWriteStream(bucket: string, filename: string) {
   console.log("Creating file write stream to GCS", { bucket, filename });
   return storage
     .bucket(bucket)
@@ -69,16 +66,12 @@ const EXT_MAP: Record<string, string> = {
 };
 
 export async function savePlaceImage(sourceObjectId: string, placeId: string) {
-  const sourceFile = storage
-    .bucket("uploads.zwiftmap.com")
-    .file(sourceObjectId);
+  const sourceFile = storage.bucket("uploads.zwiftmap.com").file(sourceObjectId);
   const [metadata] = await sourceFile.getMetadata();
   const contentType = metadata.contentType ?? "image/png";
   const ext = EXT_MAP[contentType];
 
-  const targetFile = storage
-    .bucket("images.zwiftmap.com")
-    .file(`places/${placeId}${ext}`);
+  const targetFile = storage.bucket("images.zwiftmap.com").file(`places/${placeId}${ext}`);
 
   await sourceFile.move(targetFile);
 
