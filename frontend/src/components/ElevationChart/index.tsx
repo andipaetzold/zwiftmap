@@ -1,7 +1,7 @@
 import { SimpleListItem } from "@react-md/list";
 import { Typography } from "@react-md/typography";
 import { withErrorBoundary } from "@sentry/react";
-import { useCallback, useMemo, useState } from "react";
+import { type SyntheticEvent, useCallback, useMemo, useState } from "react";
 import {
   Area,
   AreaChart,
@@ -110,7 +110,7 @@ function ElevationChartComponent({
   const handleChartMove = useCallback(
     (
       { isTooltipActive, activeTooltipIndex }: MouseHandlerDataParam,
-      event: React.SyntheticEvent,
+      event: SyntheticEvent,
     ) => {
       if (event.type === "mousemove") {
         event.stopPropagation();
