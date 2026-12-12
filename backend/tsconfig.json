@@ -2,7 +2,7 @@
   "extends": "@tsconfig/node20/tsconfig.json",
   "compilerOptions": {
     "outDir": "build",
-    "baseUrl": "src",
+    "rootDir": "src",
     "sourceMap": true,
     "module": "Node16",
     "moduleResolution": "Node16"
