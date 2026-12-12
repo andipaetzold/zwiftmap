@@ -1,11 +1,12 @@
 import { SimpleListItem } from "@react-md/list";
 import { Typography } from "@react-md/typography";
 import { withErrorBoundary } from "@sentry/react";
-import { useCallback, useMemo, useState } from "react";
+import { type SyntheticEvent, useCallback, useMemo, useState } from "react";
 import {
   Area,
   AreaChart,
   CartesianGrid,
+  type MouseHandlerDataParam,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -28,32 +29,11 @@ interface Props {
   }[];
 }
 
-interface OnMouseMoveProps {
-  isTooltipActive?: boolean;
-  activeCoordinate?: { x: number; y: number };
-  activeLabel?: string;
-  activePayload?: {
-    chartType: unknown;
-    color: string;
-    dataKey: string;
-    fill: string;
-    fillOpacity: number;
-    formatter: unknown;
-    name: string;
-    payload: Data;
-    points: unknown[];
-    stroke: string;
-    type: unknown;
-    unit: string;
-    value: number;
-  }[];
-  activeTooltipIndex?: number;
-  chartX?: number;
-  chartY?: number;
-}
-
 // max width the chart will be rendered
 const TARGET_RESOLUTION = 750;
+
+// Process touch movement immediately so it cannot restore hover after touchend.
+const THROTTLED_EVENTS = ["mousemove"] as const;
 
 function thinStream<T>(stream: T[]): T[] {
   const n = Math.max(1, Math.floor(stream.length / TARGET_RESOLUTION));
@@ -82,44 +62,13 @@ function ElevationChartComponent({
     undefined
   );
 
-  const handleMouseMove = useCallback(
-    (
-      data: OnMouseMoveProps,
-      event: React.MouseEvent<SVGElement> | React.Touch
-    ) => {
-      if ("stopPropagation" in event) {
-        event.stopPropagation();
-      }
-
-      if (!data.isTooltipActive) {
-        setHoverState(undefined);
-        setCurrentDistance(undefined);
-        setCurrentAltitude(undefined);
-        return;
-      }
-
-      const distance = data.activePayload?.[0]?.payload.distance;
-      const elevation =
-        data.activePayload?.[0]?.payload.elevationRegular ??
-        data.activePayload?.[0]?.payload.elevationSegmentSprint ??
-        data.activePayload?.[0]?.payload.elevationSegmentKOM;
-
-      setHoverState(
-        distance ? { type: HoverStateType.Distance, distance } : undefined
-      );
-      setCurrentDistance(distance);
-      setCurrentAltitude(elevation);
-    },
-    [setHoverState]
-  );
-
-  const handleMouseLeave = useCallback(() => {
+  const clearHover = useCallback(() => {
     setHoverState(undefined);
     setCurrentDistance(undefined);
     setCurrentAltitude(undefined);
   }, [setHoverState]);
 
-  const data: Data[] | undefined = useMemo(() => {
+  const data = useMemo(() => {
     const thinnedDistanceStream = thinStream(distanceStream);
     const thinnedAltitudeStream = thinStream(altitudeStream);
 
@@ -158,21 +107,56 @@ function ElevationChartComponent({
     return result;
   }, [distanceStream, altitudeStream, segments]);
 
-  if (data === undefined) {
-    return null;
-  }
+  const handleChartMove = useCallback(
+    (
+      { isTooltipActive, activeTooltipIndex }: MouseHandlerDataParam,
+      event: SyntheticEvent,
+    ) => {
+      if (event.type === "mousemove") {
+        event.stopPropagation();
+      }
+
+      const point =
+        isTooltipActive && activeTooltipIndex != null
+          ? data[Number(activeTooltipIndex)]
+          : undefined;
+
+      if (!point) {
+        clearHover();
+        return;
+      }
+
+      setHoverState({
+        type: HoverStateType.Distance,
+        distance: point.distance,
+      });
+      setCurrentDistance(point.distance);
+      setCurrentAltitude(
+        point.elevationRegular ??
+          point.elevationSegmentSprint ??
+          point.elevationSegmentKOM,
+      );
+    },
+    [clearHover, data, setHoverState],
+  );
 
   return (
     <SimpleListItem aria-hidden="true">
-      <div style={{ width: "100%", height: 100, marginBottom: "2em" }}>
+      <div
+        style={{ width: "100%", height: 100, marginBottom: "2em" }}
+        onTouchCancel={clearHover}
+      >
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
             data={data}
             margin={{ top: 25, bottom: 15 }}
-            // @ts-expect-error Prop is missing in types
             baseValue="dataMin"
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
+            accessibilityLayer={false}
+            throttledEvents={THROTTLED_EVENTS}
+            onMouseMove={handleChartMove}
+            onMouseLeave={clearHover}
+            onTouchMove={handleChartMove}
+            onTouchEnd={clearHover}
           >
             <defs>
               <ElevationGradient />

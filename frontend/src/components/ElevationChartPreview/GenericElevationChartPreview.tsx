@@ -13,8 +13,8 @@ export function GenericElevationChartPreview({ data }: Props) {
       height={50}
       width={100}
       data={data}
-      // @ts-expect-error Prop is missing in types
       baseValue="dataMin"
+      accessibilityLayer={false}
       aria-hidden="true"
     >
       <defs>
