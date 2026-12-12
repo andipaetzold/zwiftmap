@@ -80,10 +80,11 @@ export function EventPowerUps({ event, subgroup }: Props) {
               height={300}
               data={[distribution]}
               layout="vertical"
+              accessibilityLayer={false}
             >
               <XAxis type="number" hide />
               <YAxis type="category" dataKey="name" hide />
-              <Legend />
+              <Legend itemSorter="dataKey" />
               {Object.entries(POWER_UPS)
                 .filter(([key]) => distribution[key])
                 .map(([key, { name, color }]) => (
