@@ -55,16 +55,17 @@ function ElevationChartComponent({
   segments = [],
 }: Props) {
   const setHoverState = useStore((store) => store.setHoverState);
-  const [currentPoint, setCurrentPoint] = useState<Data>();
-  const currentDistance = currentPoint?.distance;
-  const currentAltitude =
-    currentPoint?.elevationRegular ??
-    currentPoint?.elevationSegmentSprint ??
-    currentPoint?.elevationSegmentKOM;
+  const [currentDistance, setCurrentDistance] = useState<number | undefined>(
+    undefined
+  );
+  const [currentAltitude, setCurrentAltitude] = useState<number | undefined>(
+    undefined
+  );
 
   const clearHover = useCallback(() => {
     setHoverState(undefined);
-    setCurrentPoint(undefined);
+    setCurrentDistance(undefined);
+    setCurrentAltitude(undefined);
   }, [setHoverState]);
 
   const data = useMemo(() => {
@@ -129,7 +130,12 @@ function ElevationChartComponent({
         type: HoverStateType.Distance,
         distance: point.distance,
       });
-      setCurrentPoint(point);
+      setCurrentDistance(point.distance);
+      setCurrentAltitude(
+        point.elevationRegular ??
+          point.elevationSegmentSprint ??
+          point.elevationSegmentKOM,
+      );
     },
     [clearHover, data, setHoverState],
   );
