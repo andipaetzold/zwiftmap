@@ -1,6 +1,4 @@
-const BASE_URL =
-  (document.currentScript as HTMLScriptElement).src.match("^[a-z-]+://.*/") ??
-  "";
+const BASE_URL = (document.currentScript as HTMLScriptElement).src.match("^[a-z-]+://.*/") ?? "";
 export const getURL = (path: string) => BASE_URL + path;
 
 export async function replaceImage(element: HTMLImageElement, path: string) {
@@ -22,10 +20,7 @@ export function hasSharedLink(description: string): boolean {
 
 export function waitForElement<T extends HTMLElement>(
   selector: string,
-  {
-    parent = document,
-    signal,
-  }: { parent?: ParentNode; signal?: AbortSignal } = {}
+  { parent = document, signal }: { parent?: ParentNode; signal?: AbortSignal } = {},
 ): Promise<T> {
   return new Promise((resolve) => {
     const element = parent.querySelector<T>(selector);
@@ -61,7 +56,7 @@ export function subscribeToElement<T extends HTMLElement>(
     parent?: ParentNode;
     signal?: AbortSignal;
     callback: (element: T | null) => void;
-  }
+  },
 ): void {
   let prev = parent.querySelector<T>(selector);
   if (prev) {

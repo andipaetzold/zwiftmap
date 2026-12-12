@@ -23,52 +23,41 @@ export function getSectionsFromIntervals<T, Interval>(
   );
 
   // sections not covered by intervals
-  const nonIntervalSections: Section<T, Interval | undefined>[] =
-    sortedIntervals
-      .map(
-        (
-          interval,
-          intervalIndex,
-        ): Section<T, Interval | undefined> | undefined => {
-          const [start] = getRangeFromInterval(interval);
+  const nonIntervalSections: Section<T, Interval | undefined>[] = sortedIntervals
+    .map((interval, intervalIndex): Section<T, Interval | undefined> | undefined => {
+      const [start] = getRangeFromInterval(interval);
 
-          if (start === 0) {
-            return undefined;
-          }
+      if (start === 0) {
+        return undefined;
+      }
 
-          if (intervalIndex === 0) {
-            return {
-              stream: stream.slice(0, start + 1),
-              start: 0,
-              end: start,
-              ref: undefined,
-            };
-          }
+      if (intervalIndex === 0) {
+        return {
+          stream: stream.slice(0, start + 1),
+          start: 0,
+          end: start,
+          ref: undefined,
+        };
+      }
 
-          const prevInterval = sortedIntervals[intervalIndex - 1];
-          const [, prevEnd] = getRangeFromInterval(prevInterval);
-          if (start <= prevEnd) {
-            return undefined;
-          }
+      const prevInterval = sortedIntervals[intervalIndex - 1];
+      const [, prevEnd] = getRangeFromInterval(prevInterval);
+      if (start <= prevEnd) {
+        return undefined;
+      }
 
-          return {
-            stream: stream.slice(prevEnd, start + 1),
-            start: prevEnd,
-            end: start,
-            ref: undefined,
-          };
-        },
-      )
-      .filter(
-        (section): section is Section<T, Interval | undefined> =>
-          section !== undefined,
-      );
+      return {
+        stream: stream.slice(prevEnd, start + 1),
+        start: prevEnd,
+        end: start,
+        ref: undefined,
+      };
+    })
+    .filter((section): section is Section<T, Interval | undefined> => section !== undefined);
 
   // last section
   {
-    const [, lastIntervalEnd] = getRangeFromInterval(
-      sortedIntervals[sortedIntervals.length - 1],
-    );
+    const [, lastIntervalEnd] = getRangeFromInterval(sortedIntervals[sortedIntervals.length - 1]);
 
     if (lastIntervalEnd < stream.length - 1) {
       nonIntervalSections.push({
@@ -81,21 +70,18 @@ export function getSectionsFromIntervals<T, Interval>(
   }
 
   // sections coverd by intervals
-  const intervalSections: Section<T, Interval | undefined>[] =
-    sortedIntervals.map((interval) => {
-      const [start, end] = getRangeFromInterval(interval);
+  const intervalSections: Section<T, Interval | undefined>[] = sortedIntervals.map((interval) => {
+    const [start, end] = getRangeFromInterval(interval);
 
-      return {
-        stream: stream.slice(start, end + 1),
-        start,
-        end: end,
-        ref: interval,
-      };
-    });
+    return {
+      stream: stream.slice(start, end + 1),
+      start,
+      end: end,
+      ref: interval,
+    };
+  });
 
-  return [...nonIntervalSections, ...intervalSections].sort(
-    (a, b) => a.start - b.start,
-  );
+  return [...nonIntervalSections, ...intervalSections].sort((a, b) => a.start - b.start);
 }
 
 export function streamToSections<T, Ref>(

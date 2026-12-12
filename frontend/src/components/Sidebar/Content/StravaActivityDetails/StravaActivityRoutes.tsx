@@ -21,8 +21,7 @@ export function StravaActivityRoutes({ activity }: Props) {
   const routesInActivity = activity.segmentEfforts
     .map((segmentEffort) => ({
       route: routes.find(
-        (route) =>
-          (segmentEffort as SegmentEffort).segment.id === route.stravaSegmentId,
+        (route) => (segmentEffort as SegmentEffort).segment.id === route.stravaSegmentId,
       ),
       segmentEffort,
     }))
@@ -48,9 +47,7 @@ export function StravaActivityRoutes({ activity }: Props) {
             route: route,
           }}
           threeLines
-          secondaryText={
-            <SecondaryText route={route} segmentEffort={segmentEffort} />
-          }
+          secondaryText={<SecondaryText route={route} segmentEffort={segmentEffort} />}
         >
           {route.name}
         </ListItemState>

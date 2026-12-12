@@ -21,12 +21,7 @@ export async function handleGETActivityStreams(req: Request, res: Response) {
   }
 
   const api = new CachedStravaUserAPI(session.stravaAthleteId);
-  const { result: activity, ttl } = await api.getActivityStreams(
-    +req.params.activityId
-  );
+  const { result: activity, ttl } = await api.getActivityStreams(+req.params.activityId);
 
-  res
-    .status(200)
-    .header("Cache-Control", `private, max-age=${ttl}`)
-    .json(activity);
+  res.status(200).header("Cache-Control", `private, max-age=${ttl}`).json(activity);
 }

@@ -27,11 +27,7 @@ export function RouteFacts({ route }: Props) {
             &nbsp;
             <small>
               (<span role="presentation">+</span>
-              <Distance
-                distance={route.leadInDistance}
-                label="Lead-in distance"
-              />
-              )
+              <Distance distance={route.leadInDistance} label="Lead-in distance" />)
             </small>
           </>
         )}
@@ -44,11 +40,7 @@ export function RouteFacts({ route }: Props) {
             &nbsp;
             <small>
               (<span role="presentation">+</span>
-              <Elevation
-                elevation={route.leadInElevation}
-                label="Lead-in elevation"
-              />
-              )
+              <Elevation elevation={route.leadInElevation} label="Lead-in elevation" />)
             </small>
           </>
         )}
@@ -70,10 +62,7 @@ export function RouteFacts({ route }: Props) {
         </SimpleListItem>
       )}
 
-      <SimpleListItem
-        leftAddon={<MapSVGIcon />}
-        aria-label={`World: ${world.name}`}
-      >
+      <SimpleListItem leftAddon={<MapSVGIcon />} aria-label={`World: ${world.name}`}>
         {world.name}
       </SimpleListItem>
     </>

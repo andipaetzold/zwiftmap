@@ -46,18 +46,13 @@ function generateSegment(segmentId: number, stream: StreamData) {
     stream.latlng.length !== stream.altitude.length ||
     stream.latlng.length !== stream.distance.length
   ) {
-    throw new Error(
-      `Empty or misaligned stream for Strava segment ${segmentId}`,
-    );
+    throw new Error(`Empty or misaligned stream for Strava segment ${segmentId}`);
   }
 
   // Coordinates already have six decimal places. Keep the first point in each
   // consecutive run and use its index for all three arrays.
   const retainedIndices = stream.latlng.flatMap(([lat, lng], index) =>
-    stream.latlng[index - 1]?.[0] !== lat ||
-    stream.latlng[index - 1]?.[1] !== lng
-      ? [index]
-      : [],
+    stream.latlng[index - 1]?.[0] !== lat || stream.latlng[index - 1]?.[1] !== lng ? [index] : [],
   );
   const latlng = retainedIndices.map((index) => stream.latlng[index]);
   const altitude = fixMakuriIslandsAltitude(
@@ -70,29 +65,19 @@ function generateSegment(segmentId: number, stream: StreamData) {
 
   const segmentDir = path.join(OUTPUT_DIR, String(segmentId));
   mkdirSync(segmentDir, { recursive: true });
-  writeFileSync(
-    path.join(segmentDir, "altitude.json"),
-    JSON.stringify(altitude),
-  );
-  writeFileSync(
-    path.join(segmentDir, "distance.json"),
-    JSON.stringify(distance),
-  );
+  writeFileSync(path.join(segmentDir, "altitude.json"), JSON.stringify(altitude));
+  writeFileSync(path.join(segmentDir, "distance.json"), JSON.stringify(distance));
   writeFileSync(path.join(segmentDir, "latlng.json"), JSON.stringify(latlng));
 }
 
 /**
  * With the Urukazi update, Zwift lowered the altitude of all existing roads by 60m
  */
-function fixMakuriIslandsAltitude(
-  segmentId: number,
-  altitudeStream: number[],
-): number[] {
+function fixMakuriIslandsAltitude(segmentId: number, altitudeStream: number[]): number[] {
   const segments = [
-    30407802, 28431416, 30987848, 30480835, 30407658, 29009500, 30629791,
-    28432243, 29559312, 28433439, 30988311, 30408107, 29534888, 28432116,
-    30407957, 30412485, 29009511, 28433076, 30414842, 28432455, 30407898,
-    28432204, 28430973, 30629803, 30408380,
+    30407802, 28431416, 30987848, 30480835, 30407658, 29009500, 30629791, 28432243, 29559312,
+    28433439, 30988311, 30408107, 29534888, 28432116, 30407957, 30412485, 29009511, 28433076,
+    30414842, 28432455, 30407898, 28432204, 28430973, 30629803, 30408380,
   ];
 
   if (!segments.includes(segmentId)) {

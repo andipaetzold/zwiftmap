@@ -1,0 +1,24 @@
+{
+  "ignorePatterns": ["frontend/src/shared"],
+  "rules": {
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "no-restricted-imports": ["error", { "paths": ["lodash"] }]
+  },
+  "overrides": [
+    {
+      "files": ["frontend/**/*.{js,jsx,ts,tsx,cjs,mjs,cts,mts}"],
+      "plugins": ["typescript", "unicorn", "oxc", "react"],
+      "rules": {
+        "react/rules-of-hooks": "error",
+        "react/exhaustive-deps": "error"
+      }
+    }
+  ]
+}

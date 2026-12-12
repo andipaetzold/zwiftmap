@@ -1,11 +1,6 @@
 import { LatLngBounds, LatLngBoundsExpression, Map as MapType } from "leaflet";
 import { RefObject, useCallback, useEffect, useRef } from "react";
-import {
-  LayerGroup,
-  LayersControl,
-  MapContainer,
-  ZoomControl,
-} from "react-leaflet";
+import { LayerGroup, LayersControl, MapContainer, ZoomControl } from "react-leaflet";
 import { World } from "zwift-data";
 import { worldConfigs } from "../../constants/worldConfigs";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
@@ -39,10 +34,7 @@ interface Props {
 
 export function Map({ state, world, routeStreams, place }: Props) {
   usePrefetchRoads(state);
-  const [overlay, setOverlay] = useSettings((state) => [
-    state.overlay,
-    state.setOverlay,
-  ]);
+  const [overlay, setOverlay] = useSettings((state) => [state.overlay, state.setOverlay]);
 
   const mapRef = useRef<MapType>(null);
 
@@ -54,7 +46,7 @@ export function Map({ state, world, routeStreams, place }: Props) {
     const minZoom = mapRef.current.getBoundsZoom(world.bounds, false);
     mapRef.current.setMinZoom(minZoom);
     // TODO: do not depend on ref
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [mapRef.current, world.bounds]);
 
   const flyToBounds = useFlyToBounds(mapRef);
@@ -99,7 +91,7 @@ export function Map({ state, world, routeStreams, place }: Props) {
       }
     }
     // TODO: do not depend on ref
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [mapRef.current, routeStreams, place, world, state.type, flyToBounds]);
 
   const worldConfig = worldConfigs[world.slug];
@@ -128,18 +120,12 @@ export function Map({ state, world, routeStreams, place }: Props) {
                 <OverlayNone state={state} streams={routeStreams} />
               </LayerGroup>
             </LayersControl.BaseLayer>
-            <LayersControl.BaseLayer
-              name="Segments"
-              checked={overlay === "segments"}
-            >
+            <LayersControl.BaseLayer name="Segments" checked={overlay === "segments"}>
               <LayerGroup eventHandlers={{ add: () => setOverlay("segments") }}>
                 <OverlaySegments state={state} streams={routeStreams} />
               </LayerGroup>
             </LayersControl.BaseLayer>
-            <LayersControl.BaseLayer
-              name="Surfaces"
-              checked={overlay === "surfaces"}
-            >
+            <LayersControl.BaseLayer name="Surfaces" checked={overlay === "surfaces"}>
               <LayerGroup eventHandlers={{ add: () => setOverlay("surfaces") }}>
                 <OverlaySurfaces state={state} streams={routeStreams} />
               </LayerGroup>

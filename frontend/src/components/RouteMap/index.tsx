@@ -82,31 +82,24 @@ interface RouteStreams {
 
 function useRouteStreams(state: LocationState): RouteStreams | undefined {
   const routeResults = useStravaSegmentStreams({
-    stravaSegmentId:
-      state.type === "route" ? state.route.stravaSegmentId : undefined,
+    stravaSegmentId: state.type === "route" ? state.route.stravaSegmentId : undefined,
     streams: ["distance", "latlng"] as const,
   });
   const segmentResults = useStravaSegmentStreams({
-    stravaSegmentId:
-      state.type === "segment" ? state.segment.stravaSegmentId : undefined,
+    stravaSegmentId: state.type === "segment" ? state.segment.stravaSegmentId : undefined,
     streams: ["distance", "latlng"] as const,
   });
   const stravaActivityResult = useStravaActivity(
     state.type === "strava-activity" ? state.stravaActivityId : undefined,
   );
-  const shareResult = useShare(
-    state.type === "share" ? state.shareId : undefined,
-  );
+  const shareResult = useShare(state.type === "share" ? state.shareId : undefined);
 
-  const eventResult = useEvent(
-    state.type === "event" ? state.eventId : undefined,
-  );
+  const eventResult = useEvent(state.type === "event" ? state.eventId : undefined);
   const eventStreamsResult = useStravaSegmentStreams({
     stravaSegmentId:
       state.type === "event" && eventResult.data
         ? getRouteFromEvent(
-            getSubgroupFromEvent(eventResult.data, state.subgroupLabel) ??
-              eventResult.data,
+            getSubgroupFromEvent(eventResult.data, state.subgroupLabel) ?? eventResult.data,
           )?.stravaSegmentId
         : undefined,
     streams: ["distance", "latlng"] as const,
@@ -185,8 +178,7 @@ function useRouteStreams(state: LocationState): RouteStreams | undefined {
               ),
         )
         .reduce(
-          (prev, cur, index) =>
-            index === 0 ? [0] : [...prev, prev[prev.length - 1] + cur],
+          (prev, cur, index) => (index === 0 ? [0] : [...prev, prev[prev.length - 1] + cur]),
           [] as number[],
         );
 
@@ -206,10 +198,7 @@ function useRouteStreams(state: LocationState): RouteStreams | undefined {
 }
 
 function usePlace(state: LocationState) {
-  const { data } = useWorldPlace(
-    state.world?.slug,
-    "placeId" in state ? state.placeId : undefined,
-  );
+  const { data } = useWorldPlace(state.world?.slug, "placeId" in state ? state.placeId : undefined);
 
   return state.type === "place" ? data : undefined;
 }

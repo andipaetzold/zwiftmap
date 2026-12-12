@@ -1,9 +1,5 @@
 import { List, SimpleListItem } from "@react-md/list";
-import {
-  CloudQueueSVGIcon,
-  MapSVGIcon,
-  SpaceBarSVGIcon,
-} from "@react-md/material-icons";
+import { CloudQueueSVGIcon, MapSVGIcon, SpaceBarSVGIcon } from "@react-md/material-icons";
 import { useStravaFogStats } from "../../../../react-query";
 import { LocationStateFog } from "../../../../services/location-state";
 import { Distance } from "../../../Distance";
@@ -30,10 +26,7 @@ export function FogComponent({ state }: Props) {
       <SimpleListItem leftAddon={<CloudQueueSVGIcon />}>
         {data !== undefined ? (
           <>
-            <Distance
-              label="Distance unlocked"
-              distance={data.unlockedDistance / 1_000}
-            />
+            <Distance label="Distance unlocked" distance={data.unlockedDistance / 1_000} />
             &nbsp;(
             {percentFormat.format(data.unlockedDistance / data.worldDistance)})
           </>
@@ -44,24 +37,15 @@ export function FogComponent({ state }: Props) {
       <SimpleListItem leftAddon={<SpaceBarSVGIcon />}>
         {data !== undefined ? (
           <>
-            <Distance
-              label="Distance of all activities"
-              distance={data.activityDistance / 1_000}
-            />
+            <Distance label="Distance of all activities" distance={data.activityDistance / 1_000} />
             &nbsp;(
-            {data.activityCount === 1
-              ? "1 activity"
-              : `${data.activityCount} activities`}
-            )
+            {data.activityCount === 1 ? "1 activity" : `${data.activityCount} activities`})
           </>
         ) : (
           <LoadingSpinner small />
         )}
       </SimpleListItem>
-      <SimpleListItem
-        leftAddon={<MapSVGIcon />}
-        aria-label={`World: ${state.world.name}`}
-      >
+      <SimpleListItem leftAddon={<MapSVGIcon />} aria-label={`World: ${state.world.name}`}>
         {state.world.name}
         {data !== undefined && (
           <>

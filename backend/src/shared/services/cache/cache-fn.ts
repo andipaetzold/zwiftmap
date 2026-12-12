@@ -3,7 +3,7 @@ import { nodeCache } from "./node-cache.js";
 export function createCachedFn<Args extends any[], R>(
   fn: (...args: Args) => Promise<R>,
   getKey: ((...args: Args) => string) | string,
-  ttl: number
+  ttl: number,
 ): (...args: Args) => Promise<{ result: R; ttl: number }> {
   return async (...args: Args): Promise<{ result: R; ttl: number }> => {
     const key = typeof getKey === "string" ? getKey : getKey(...args);

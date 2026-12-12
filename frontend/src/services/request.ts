@@ -1,19 +1,12 @@
-export type RequestFn = <T = unknown>(
-  input: RequestInfo,
-  init?: RequestInit,
-) => Promise<T>;
+export type RequestFn = <T = unknown>(input: RequestInfo, init?: RequestInit) => Promise<T>;
 
-export const request: RequestFn = async (
-  input: RequestInfo,
-  init?: RequestInit,
-) => {
+export const request: RequestFn = async (input: RequestInfo, init?: RequestInit) => {
   const response = await fetch(input, init);
   if (response.ok) {
     if (response.status === 204) {
       return undefined;
     } else {
-      const contentType =
-        response.headers.get("content-type")?.split(";")[0] ?? "";
+      const contentType = response.headers.get("content-type")?.split(";")[0] ?? "";
       if (["application/json", "application/geo+json"].includes(contentType)) {
         return await response.json();
       } else if (contentType?.startsWith("text/")) {

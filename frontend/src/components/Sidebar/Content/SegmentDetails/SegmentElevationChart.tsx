@@ -29,19 +29,9 @@ export function SegmentElevationChart({ segment }: Props) {
     return <LoadingSpinnerListItem />;
   }
 
-  if (
-    isErrorAltitude ||
-    isErrorDistance ||
-    !altitudeStream ||
-    !distanceStream
-  ) {
+  if (isErrorAltitude || isErrorDistance || !altitudeStream || !distanceStream) {
     return null;
   }
 
-  return (
-    <ElevationChart
-      altitudeStream={altitudeStream}
-      distanceStream={distanceStream}
-    />
-  );
+  return <ElevationChart altitudeStream={altitudeStream} distanceStream={distanceStream} />;
 }

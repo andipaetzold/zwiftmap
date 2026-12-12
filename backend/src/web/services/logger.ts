@@ -18,7 +18,7 @@ export const logger = createLogger({
           new transports.Console({
             format: format.combine(
               format.colorize(),
-              format.printf(({ level, message }) => `${level}: ${message}`)
+              format.printf(({ level, message }) => `${level}: ${message}`),
             ),
           }),
         ],

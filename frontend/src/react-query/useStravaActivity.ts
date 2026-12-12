@@ -1,21 +1,13 @@
-import {
-  QueryFunctionContext,
-  useQuery,
-  UseQueryOptions,
-} from "@tanstack/react-query";
+import { QueryFunctionContext, useQuery, UseQueryOptions } from "@tanstack/react-query";
 import { useIsLoggedInStrava } from "../hooks/useIsLoggedInStrava";
-import {
-  getStravaActivity,
-  StravaActivity,
-} from "../services/StravaActivityRepository";
+import { getStravaActivity, StravaActivity } from "../services/StravaActivityRepository";
 
 const createQueryKey = (activityId: number | undefined) =>
   ["strava-activities", activityId] as const;
 type QueryKey = ReturnType<typeof createQueryKey>;
 
-const queryFn = ({
-  queryKey: [, activityId],
-}: QueryFunctionContext<QueryKey>) => getStravaActivity(activityId!);
+const queryFn = ({ queryKey: [, activityId] }: QueryFunctionContext<QueryKey>) =>
+  getStravaActivity(activityId!);
 
 export function useStravaActivity<TData = StravaActivity>(
   activityId: number | undefined,

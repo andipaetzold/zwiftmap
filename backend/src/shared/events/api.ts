@@ -10,9 +10,7 @@ export async function fetchEvents(): Promise<ZwiftEvent[]> {
   return response.data;
 }
 
-export async function fetchEvent(
-  eventId: number
-): Promise<ZwiftEvent | undefined> {
+export async function fetchEvent(eventId: number): Promise<ZwiftEvent | undefined> {
   try {
     const response = await api.get<ZwiftEvent>(`/public/events/${eventId}`);
     return response.data;

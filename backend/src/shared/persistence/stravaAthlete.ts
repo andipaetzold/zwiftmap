@@ -16,25 +16,18 @@ const collection = firestore
       const data = snap.data() as Partial<StravaAthlete>;
       return {
         addLinkToActivityDescription:
-          data.addLinkToActivityDescription ??
-          DEFAULT_STRAVA_ATHLETE.addLinkToActivityDescription,
-        persistActivities:
-          data.persistActivities ?? DEFAULT_STRAVA_ATHLETE.persistActivities,
+          data.addLinkToActivityDescription ?? DEFAULT_STRAVA_ATHLETE.addLinkToActivityDescription,
+        persistActivities: data.persistActivities ?? DEFAULT_STRAVA_ATHLETE.persistActivities,
       };
     },
     toFirestore: identity,
   });
 
-export async function writeStravaAthlete(
-  athleteId: number,
-  settings: StravaAthlete
-) {
+export async function writeStravaAthlete(athleteId: number, settings: StravaAthlete) {
   await collection.doc(athleteId.toString()).set(settings);
 }
 
-export async function readStravaAthlete(
-  athleteId: number
-): Promise<StravaAthlete> {
+export async function readStravaAthlete(athleteId: number): Promise<StravaAthlete> {
   const doc = collection.doc(athleteId.toString());
   const snap = await doc.get();
 

@@ -43,9 +43,7 @@ function EventContent({ state }: Props) {
           <title>Event</title>
           <meta property="og:title" content="Event - ZwiftMap" />
         </Helmet>
-        <SimpleListItem secondaryText="Error loading event">
-          An error occurred
-        </SimpleListItem>
+        <SimpleListItem secondaryText="Error loading event">An error occurred</SimpleListItem>
       </>
     );
   }

@@ -9,9 +9,7 @@ export interface Props {
 export function ListItemWorld({ world }: Props) {
   const sport = useSettings((state) => state.sport);
   const secondaryText = `${
-    routes
-      .filter((r) => r.sports.includes(sport))
-      .filter((r) => r.world === world.slug).length
+    routes.filter((r) => r.sports.includes(sport)).filter((r) => r.world === world.slug).length
   } routes | ${segments.filter((s) => s.world === world.slug).length} segments`;
 
   return (

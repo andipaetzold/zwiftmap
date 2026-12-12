@@ -3,18 +3,10 @@ import { Pane, Polyline } from "react-leaflet";
 import { SURFACE_CONSTANTS, worldConfigs } from "../../../../constants";
 import { useStore } from "../../../../hooks/useStore";
 import { LocationState } from "../../../../services/location-state";
-import {
-  DistanceStream,
-  HoverStateType,
-  LatLngStream,
-} from "../../../../types";
+import { DistanceStream, HoverStateType, LatLngStream } from "../../../../types";
 import { streamToSections } from "../../../../util/sections";
 import { getSurfaceStream } from "../../../../util/surface";
-import {
-  POLYLINE_WIDTH,
-  POLYLINE_WIDTH_HIGHLIGHTED,
-  Z_INDEX,
-} from "../../constants";
+import { POLYLINE_WIDTH, POLYLINE_WIDTH_HIGHLIGHTED, Z_INDEX } from "../../constants";
 
 const ID = "OverlaySurfaces";
 
@@ -38,14 +30,10 @@ export function OverlaySurfaces({ state, streams }: Props) {
     streams.latlng,
     worldConfigs[state.world.slug].surfaces,
   );
-  const zippedStream = zipWith(
-    streams.latlng,
-    surfaceTypeStream,
-    (latLng, surface) => ({
-      latLng,
-      surface,
-    }),
-  );
+  const zippedStream = zipWith(streams.latlng, surfaceTypeStream, (latLng, surface) => ({
+    latLng,
+    surface,
+  }));
 
   const sections = streamToSections(
     zippedStream,

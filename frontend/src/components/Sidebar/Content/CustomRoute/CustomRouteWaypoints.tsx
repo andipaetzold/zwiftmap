@@ -5,10 +5,7 @@ import { SimpleListItem } from "@react-md/list";
 import { AddSVGIcon, ClearSVGIcon } from "@react-md/material-icons";
 import { LatLngTuple } from "leaflet";
 import { useId } from "react";
-import {
-  LocationStateCustomRoute,
-  navigate,
-} from "../../../../services/location-state";
+import { LocationStateCustomRoute, navigate } from "../../../../services/location-state";
 import { MarkerIcon } from "../../../MarkerIcon";
 import styles from "./CustomRouteWaypoints.module.scss";
 
@@ -45,9 +42,7 @@ export function CustomRouteWaypoints({ state }: Props) {
                     } else {
                       navigate({
                         ...state,
-                        points: state.points.map((p, i) =>
-                          i === index ? null : p,
-                        ),
+                        points: state.points.map((p, i) => (i === index ? null : p)),
                       });
                     }
                   }}
@@ -72,9 +67,7 @@ export function CustomRouteWaypoints({ state }: Props) {
                 })
               }
             >
-              <TextIconSpacing icon={<AddSVGIcon />}>
-                Add waypoint
-              </TextIconSpacing>
+              <TextIconSpacing icon={<AddSVGIcon />}>Add waypoint</TextIconSpacing>
             </Button>
           </SimpleListItem>
         )}

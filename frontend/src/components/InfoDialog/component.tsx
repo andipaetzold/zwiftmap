@@ -1,11 +1,5 @@
 import { Button } from "@react-md/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@react-md/dialog";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@react-md/dialog";
 import { Link } from "@react-md/link";
 import { Typography } from "@react-md/typography";
 import styles from "./component.module.scss";
@@ -27,9 +21,7 @@ export default function InfoDialog({ onClose }: Props) {
         <DialogTitle id="info-dialog-title">ZwiftMap</DialogTitle>
       </DialogHeader>
       <DialogContent>
-        <Typography>
-          ZwiftMap is a fan project created by Andi Pätzold.
-        </Typography>
+        <Typography>ZwiftMap is a fan project created by Andi Pätzold.</Typography>
 
         <Typography>
           All code is open source and available on{" "}
@@ -43,52 +35,30 @@ export default function InfoDialog({ onClose }: Props) {
           .
         </Typography>
 
-        <Typography>
-          Route and Segment Information is collected and combined from:{" "}
-        </Typography>
+        <Typography>Route and Segment Information is collected and combined from: </Typography>
         <ul>
           <li>
-            <Link
-              href="https://strava.com"
-              rel="noreferrer noopener"
-              target="_blank"
-            >
+            <Link href="https://strava.com" rel="noreferrer noopener" target="_blank">
               Strava
             </Link>
           </li>
           <li>
-            <Link
-              href="https://whatsonzwift.com"
-              rel="noreferrer noopener"
-              target="_blank"
-            >
+            <Link href="https://whatsonzwift.com" rel="noreferrer noopener" target="_blank">
               What&apos;s on Zwift
             </Link>
           </li>
           <li>
-            <Link
-              href="https://zwift.com"
-              rel="noreferrer noopener"
-              target="_blank"
-            >
+            <Link href="https://zwift.com" rel="noreferrer noopener" target="_blank">
               Zwift
             </Link>
           </li>
           <li>
-            <Link
-              href="https://zwifthub.com"
-              rel="noreferrer noopener"
-              target="_blank"
-            >
+            <Link href="https://zwifthub.com" rel="noreferrer noopener" target="_blank">
               ZwiftHub
             </Link>
           </li>
           <li>
-            <Link
-              href="https://zwiftpower.com"
-              rel="noreferrer noopener"
-              target="_blank"
-            >
+            <Link href="https://zwiftpower.com" rel="noreferrer noopener" target="_blank">
               Zwift Power
             </Link>
           </li>
@@ -96,19 +66,15 @@ export default function InfoDialog({ onClose }: Props) {
 
         <Typography>
           World maps were created by{" "}
-          <Link
-            href="https://zwift.com"
-            rel="noreferrer noopener"
-            target="_blank"
-          >
+          <Link href="https://zwift.com" rel="noreferrer noopener" target="_blank">
             Zwift
           </Link>
           .
         </Typography>
 
         <Typography>
-          ZwiftMap does not collect, analyze or store any sensitive information.
-          The app only uses data required for the operation and monitoring.
+          ZwiftMap does not collect, analyze or store any sensitive information. The app only uses
+          data required for the operation and monitoring.
         </Typography>
 
         <Typography type="headline-6" style={{ margin: 0 }}>
@@ -117,19 +83,11 @@ export default function InfoDialog({ onClose }: Props) {
         <Typography>
           Andi Pätzold
           <br />
-          <Link
-            href="mailto:info@zwiftmap.com"
-            rel="noreferrer noopener"
-            target="_blank"
-          >
+          <Link href="mailto:info@zwiftmap.com" rel="noreferrer noopener" target="_blank">
             info@zwiftmap.com
           </Link>{" "}
           or{" "}
-          <Link
-            href="https://twitter.com/andipaetzold"
-            rel="noreferrer noopener"
-            target="_blank"
-          >
+          <Link href="https://twitter.com/andipaetzold" rel="noreferrer noopener" target="_blank">
             Twitter
           </Link>
           <br />

@@ -1,17 +1,11 @@
-import {
-  QueryFunctionContext,
-  useQuery,
-  UseQueryOptions,
-} from "@tanstack/react-query";
+import { QueryFunctionContext, useQuery, UseQueryOptions } from "@tanstack/react-query";
 import { getShare } from "../services/zwiftMapApi";
 import { Share } from "../types";
 
-const createQueryKey = (shareId: string | undefined) =>
-  ["shares", shareId] as const;
+const createQueryKey = (shareId: string | undefined) => ["shares", shareId] as const;
 type QueryKey = ReturnType<typeof createQueryKey>;
 
-const queryFn = ({ queryKey: [, shareId] }: QueryFunctionContext<QueryKey>) =>
-  getShare(shareId!);
+const queryFn = ({ queryKey: [, shareId] }: QueryFunctionContext<QueryKey>) => getShare(shareId!);
 
 export function useShare<TData = Share>(
   shareId: string | undefined,

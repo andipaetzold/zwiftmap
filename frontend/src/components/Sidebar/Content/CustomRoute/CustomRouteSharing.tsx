@@ -3,10 +3,7 @@ import { InsertDriveFileSVGIcon } from "@react-md/material-icons";
 import { saveAs } from "file-saver";
 import { LatLngTuple } from "leaflet";
 import { createGPX } from "../../../../services/gpx";
-import {
-  createUrl,
-  LocationStateCustomRoute,
-} from "../../../../services/location-state";
+import { createUrl, LocationStateCustomRoute } from "../../../../services/location-state";
 import { LatLngAlt } from "../../../../types";
 import { getCustomRouteImageUrl } from "../../../../util/image";
 import { ShareImageListItem } from "../../../ShareImageListItem";
@@ -39,11 +36,7 @@ function Export({ state, latLngStream }: Props) {
   };
 
   return (
-    <ListItem
-      onClick={onClick}
-      rightAddonType="icon"
-      rightAddon={<InsertDriveFileSVGIcon />}
-    >
+    <ListItem onClick={onClick} rightAddonType="icon" rightAddon={<InsertDriveFileSVGIcon />}>
       Export as GPX
     </ListItem>
   );

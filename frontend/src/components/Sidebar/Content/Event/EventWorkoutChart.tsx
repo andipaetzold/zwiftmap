@@ -25,12 +25,7 @@ export function EventWorkoutChart({ event, subgroup }: Props) {
   const url = new URL(path, BACKEND_HOST);
   return (
     <SimpleListItem>
-      <img
-        src={url.toString()}
-        alt="Workout Chart"
-        width="100%"
-        onError={() => setError(true)}
-      />
+      <img src={url.toString()} alt="Workout Chart" width="100%" onError={() => setError(true)} />
     </SimpleListItem>
   );
 }

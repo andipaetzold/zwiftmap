@@ -25,9 +25,7 @@ export function ListItemSegment({ segment, showWorldName }: Props) {
         type: "segment",
       }}
       onClick={() => setHoverState(undefined)}
-      secondaryText={
-        <SegmentInfo segment={segment} showWorldName={showWorldName} />
-      }
+      secondaryText={<SegmentInfo segment={segment} showWorldName={showWorldName} />}
       threeLines={showWorldName}
       rightAddonType="large-media"
       rightAddon={<ChartContainer segment={segment} />}

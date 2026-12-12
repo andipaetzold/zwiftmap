@@ -2,11 +2,14 @@
   "name": "@zwiftmap/browser-extension",
   "version": "1.6.0",
   "description": "Replace real-world maps with Zwift maps when visiting Strava",
-  "author": "Andi Pätzold",
   "license": "MIT",
+  "author": "Andi Pätzold",
   "scripts": {
     "build": "esbuild src/inject.ts src/script.ts --bundle --outdir=dist && node ./scripts/pack.mjs",
     "dev": "esbuild src/inject.ts src/script.ts --bundle --outdir=dist --watch"
+  },
+  "dependencies": {
+    "zwift-data": "1.51.0"
   },
   "devDependencies": {
     "@types/adm-zip": "0.6.0",
@@ -14,8 +17,5 @@
     "@types/leaflet": "1.9.5",
     "adm-zip": "0.6.1",
     "esbuild": "0.28.2"
-  },
-  "dependencies": {
-    "zwift-data": "1.51.0"
   }
 }

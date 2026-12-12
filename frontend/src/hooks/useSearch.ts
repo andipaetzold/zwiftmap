@@ -1,13 +1,5 @@
 import { useMemo } from "react";
-import {
-  Route,
-  routes,
-  Segment,
-  segments,
-  Sport,
-  World,
-  worlds,
-} from "zwift-data";
+import { Route, routes, Segment, segments, Sport, World, worlds } from "zwift-data";
 import { WORLDS_BY_SLUG } from "../constants";
 import { Place } from "../types";
 
@@ -63,24 +55,20 @@ const searchResultsRoute = routes
   .filter((route) => route.stravaSegmentId !== undefined)
   .map((route) => ({
     type: "route" as const,
-    terms: [WORLDS_BY_SLUG[route.world].name, route.name].map((t) =>
-      t.toLocaleLowerCase()
-    ),
+    terms: [WORLDS_BY_SLUG[route.world].name, route.name].map((t) => t.toLocaleLowerCase()),
     data: route,
   }));
 const searchResultsSegment = segments
   .filter((segment) => segment.stravaSegmentId !== undefined)
   .map((segment) => ({
     type: "segment" as const,
-    terms: [WORLDS_BY_SLUG[segment.world].name, segment.name].map((t) =>
-      t.toLocaleLowerCase()
-    ),
+    terms: [WORLDS_BY_SLUG[segment.world].name, segment.name].map((t) => t.toLocaleLowerCase()),
     data: segment,
   }));
 
 export function useSearch(
   term: string,
-  _sport: Sport
+  _sport: Sport,
 ): {
   "strava-activity": SearchResultStravaActivity[];
   route: SearchResultRoute[];
@@ -90,7 +78,6 @@ export function useSearch(
 } {
   return useMemo(() => {
     if (REGEX_STRAVA_ACTIVITY.test(term)) {
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       const [, stravaActivityId] = REGEX_STRAVA_ACTIVITY.exec(term)!;
       return {
         "strava-activity": [
@@ -116,19 +103,13 @@ export function useSearch(
 
     return {
       world: searchResultsWorld.filter((world) =>
-        terms.every((t) =>
-          world.terms.some((worldTerm) => worldTerm.includes(t))
-        )
+        terms.every((t) => world.terms.some((worldTerm) => worldTerm.includes(t))),
       ),
       route: searchResultsRoute.filter((route) =>
-        terms.every((t) =>
-          route.terms.some((routeTerm) => routeTerm.includes(t))
-        )
+        terms.every((t) => route.terms.some((routeTerm) => routeTerm.includes(t))),
       ),
       segment: searchResultsSegment.filter((segment) =>
-        terms.every((t) =>
-          segment.terms.some((segmentTerm) => segmentTerm.includes(t))
-        )
+        terms.every((t) => segment.terms.some((segmentTerm) => segmentTerm.includes(t))),
       ),
       place: [],
       "strava-activity": [],

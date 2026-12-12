@@ -10,10 +10,7 @@ interface Props {
 }
 
 export function CustomRouteElevationChart({ stream }: Props) {
-  const altitudeStream = useMemo(
-    () => stream.map(([, , alt]) => alt),
-    [stream],
-  );
+  const altitudeStream = useMemo(() => stream.map(([, , alt]) => alt), [stream]);
   const distanceStream = useMemo(
     () =>
       stream
@@ -27,18 +24,13 @@ export function CustomRouteElevationChart({ stream }: Props) {
               ),
         )
         .reduce(
-          (prev, cur, index) =>
-            index === 0 ? [0] : [...prev, prev[prev.length - 1] + cur],
+          (prev, cur, index) => (index === 0 ? [0] : [...prev, prev[prev.length - 1] + cur]),
           [] as number[],
         ),
     [stream],
   );
 
   return (
-    <ElevationChart
-      altitudeStream={altitudeStream}
-      distanceStream={distanceStream}
-      segments={[]}
-    />
+    <ElevationChart altitudeStream={altitudeStream} distanceStream={distanceStream} segments={[]} />
   );
 }

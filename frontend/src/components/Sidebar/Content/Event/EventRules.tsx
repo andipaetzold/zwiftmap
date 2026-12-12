@@ -8,9 +8,7 @@ interface Props {
 }
 
 export function EventRules({ event, subgroup }: Props) {
-  const rulesSet = (subgroup ?? event).rulesSet.filter(
-    (rule) => EVENT_RULES[rule],
-  );
+  const rulesSet = (subgroup ?? event).rulesSet.filter((rule) => EVENT_RULES[rule]);
   if (rulesSet.length === 0 && !event.categoryEnforcement) {
     return null;
   }
@@ -19,9 +17,7 @@ export function EventRules({ event, subgroup }: Props) {
     <>
       <ListSubheader>Rules</ListSubheader>
 
-      {event.categoryEnforcement && (
-        <SimpleListItem>Category enforced</SimpleListItem>
-      )}
+      {event.categoryEnforcement && <SimpleListItem>Category enforced</SimpleListItem>}
       {rulesSet.map((rule) => (
         <SimpleListItem key={rule}>{EVENT_RULES[rule]}</SimpleListItem>
       ))}

@@ -22,9 +22,7 @@ export function RoutePosition({ streams }: Props) {
       return;
     }
 
-    const pointIndex = streams.distance.findIndex(
-      (d) => d > hoverState.distance * 1_000,
-    );
+    const pointIndex = streams.distance.findIndex((d) => d > hoverState.distance * 1_000);
     if (!pointIndex) {
       return;
     }

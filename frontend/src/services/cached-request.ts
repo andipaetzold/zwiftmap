@@ -24,7 +24,7 @@ export async function cachedRequest<T = unknown>(
   }
 
   try {
-    return await store.get(cacheKey) as T;
+    return (await store.get(cacheKey)) as T;
   } catch (e) {
     store.delete(cacheKey);
     throw e;

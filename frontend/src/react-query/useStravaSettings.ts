@@ -5,10 +5,7 @@ import { StravaSettings } from "../types";
 import { queries } from "./queryKeys";
 import { useUpdateStravaSettings } from "./useUpdateStravaSettings";
 
-export function useStravaSettings(): [
-  StravaSettings | null,
-  (settings: StravaSettings) => void,
-] {
+export function useStravaSettings(): [StravaSettings | null, (settings: StravaSettings) => void] {
   const isLoggedInStrava = useIsLoggedInStrava();
   const { data: stravaSettings } = useQuery({
     queryKey: queries.authStravaSettings,

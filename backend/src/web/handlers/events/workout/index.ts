@@ -6,12 +6,7 @@ import { create } from "xmlbuilder2";
 import { getEvent } from "../../../../shared/events/index.js";
 import { NumberString } from "../../../../shared/runtypes.js";
 import { COLORS, ZONES } from "./constants.js";
-import {
-  BarInterval,
-  FreeRideInterval,
-  Interval,
-  RampInterval,
-} from "./types.js";
+import { BarInterval, FreeRideInterval, Interval, RampInterval } from "./types.js";
 import { getColorForPower, getPowerForZone } from "./util.js";
 
 const HEIGHT = 250;
@@ -49,8 +44,7 @@ export async function handleGetEventWorkout(req: Request, res: Response) {
   }
 
   const workoutUrl =
-    event.eventSubgroups.find((g) => g.subgroupLabel === req.params.subgroupId)
-      ?.customUrl ??
+    event.eventSubgroups.find((g) => g.subgroupLabel === req.params.subgroupId)?.customUrl ??
     event.eventSubgroups[0]?.customUrl ??
     event.customUrl;
 
@@ -70,11 +64,7 @@ export async function handleGetEventWorkout(req: Request, res: Response) {
     return;
   }
 
-  res
-    .status(200)
-    .contentType("svg")
-    .header("Cache-Control", `public, max-age=${ttl}`)
-    .send(image);
+  res.status(200).contentType("svg").header("Cache-Control", `public, max-age=${ttl}`).send(image);
 }
 
 function createImage(parsedXML: any) {
@@ -164,9 +154,7 @@ function createImage(parsedXML: any) {
       }
     }, []);
 
-  const totalDuration = intervals
-    .map((i) => i.duration)
-    .reduce((prev, cur) => prev + cur, 0);
+  const totalDuration = intervals.map((i) => i.duration).reduce((prev, cur) => prev + cur, 0);
   const maxPower = Math.max(
     ...intervals.flatMap((interval) => {
       switch (interval.type) {
@@ -177,12 +165,13 @@ function createImage(parsedXML: any) {
         case "bar":
           return [interval.power];
       }
-    })
+    }),
   );
 
-  const intervalsWithRelativeDuration: Interval[] = intervals.map(
-    (interval) => ({ ...interval, duration: interval.duration / totalDuration })
-  );
+  const intervalsWithRelativeDuration: Interval[] = intervals.map((interval) => ({
+    ...interval,
+    duration: interval.duration / totalDuration,
+  }));
 
   const svgNodes: any[] = [];
   let currentTime = 0;
@@ -215,11 +204,7 @@ function createImage(parsedXML: any) {
   return doc.end({ prettyPrint: true });
 }
 
-function createRamp(
-  start: number,
-  interval: RampInterval,
-  maxPower: number
-): any[] {
+function createRamp(start: number, interval: RampInterval, maxPower: number): any[] {
   const lowPower = Math.min(interval.from, interval.to);
   const highPower = Math.max(interval.from, interval.to);
   const powerAmplitude = highPower - lowPower;
@@ -234,12 +219,10 @@ function createRamp(
       const from = i === 0 ? interval.from : zone.min;
       const to = i === zonesInInterval.length - 1 ? interval.to : zone.max;
 
-      const duration =
-        (interval.duration / powerAmplitude) * Math.abs(from - to);
+      const duration = (interval.duration / powerAmplitude) * Math.abs(from - to);
 
       const newStart =
-        start +
-        (interval.duration / powerAmplitude) * Math.abs(interval.from - from);
+        start + (interval.duration / powerAmplitude) * Math.abs(interval.from - from);
 
       return createRamp(
         newStart,
@@ -249,7 +232,7 @@ function createRamp(
           from,
           to,
         },
-        maxPower
+        maxPower,
       );
     });
   }
@@ -265,9 +248,7 @@ function createRamp(
         "@d": [
           `M ${start * WIDTH},${HEIGHT}`,
           `L ${start * WIDTH},${(1 - relativePowerFrom) * HEIGHT}`,
-          `L ${(start + interval.duration) * WIDTH},${
-            (1 - relativePowerTo) * HEIGHT
-          }`,
+          `L ${(start + interval.duration) * WIDTH},${(1 - relativePowerTo) * HEIGHT}`,
           `L ${(start + interval.duration) * WIDTH},${HEIGHT}`,
         ].join("\n"),
         "@stroke-width": 0,

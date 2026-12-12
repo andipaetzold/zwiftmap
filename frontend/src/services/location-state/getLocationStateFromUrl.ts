@@ -151,12 +151,8 @@ const PATTERNS: {
     pattern: PATTERN_ROUTE_OR_SEGMENT,
     toState: (result, searchParams) => {
       const worldSlug = result.groups!.worldSlug;
-      const route = routes.find(
-        (r) => r.slug === result.groups!.routeOrSegmentSlug,
-      );
-      const segment = segments.find(
-        (s) => s.slug === result.groups!.routeOrSegmentSlug,
-      );
+      const route = routes.find((r) => r.slug === result.groups!.routeOrSegmentSlug);
+      const segment = segments.find((s) => s.slug === result.groups!.routeOrSegmentSlug);
 
       if (segment) {
         const world = WORLDS_BY_SLUG[segment.world];
@@ -202,10 +198,7 @@ const PATTERNS: {
           case "events":
             return [{ type: "events", world }, world.slug !== worldSlug];
           case "strava-activities":
-            return [
-              { type: "strava-activities", world },
-              world.slug !== worldSlug,
-            ];
+            return [{ type: "strava-activities", world }, world.slug !== worldSlug];
           default:
             return [fallbackState, world.slug !== worldSlug];
         }
@@ -231,19 +224,14 @@ const PATTERNS: {
   },
 ];
 
-function getLegacyStateWithoutWorld(
-  searchParams: URLSearchParams,
-): LocationState {
+function getLegacyStateWithoutWorld(searchParams: URLSearchParams): LocationState {
   const worldSlug = searchParams.get("world");
   const world = worlds.find((w) => w.slug === worldSlug) ?? DEFAULT_WORLD;
 
   return getLegacyStateWithWorld(searchParams, world);
 }
 
-function getLegacyStateWithWorld(
-  searchParams: URLSearchParams,
-  world: World,
-): LocationState {
+function getLegacyStateWithWorld(searchParams: URLSearchParams, world: World): LocationState {
   if (searchParams.has("route")) {
     const route = routes.find((r) => r.slug === searchParams.get("route"));
 

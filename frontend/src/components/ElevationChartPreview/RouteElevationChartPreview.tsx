@@ -40,12 +40,7 @@ export default function RouteElevationChartPreview({ route }: RouteProps) {
       }))
       .filter(
         (_d, index) =>
-          index %
-            Math.max(
-              1,
-              Math.floor(distanceStream.length / TARGET_RESOLUTION),
-            ) ===
-          0,
+          index % Math.max(1, Math.floor(distanceStream.length / TARGET_RESOLUTION)) === 0,
       );
     // remove negative elevation
     const lowestElevation = Math.min(...filteredData.map((d) => d.elevation));

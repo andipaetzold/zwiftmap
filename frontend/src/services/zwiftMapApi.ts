@@ -1,10 +1,5 @@
 import type { Feature, MultiPolygon, Polygon } from "geojson";
-import {
-  DetailedActivity,
-  DetailedSegment,
-  StreamSet,
-  SummaryActivity,
-} from "strava";
+import { DetailedActivity, DetailedSegment, StreamSet, SummaryActivity } from "strava";
 import { WorldSlug } from "zwift-data";
 import { BACKEND_HOST } from "../config";
 import { AuthStatus, Place, Share, StravaSettings, ZwiftEvent } from "../types";
@@ -44,9 +39,7 @@ export async function getStravaActivities(): Promise<SummaryActivity[]> {
   });
 }
 
-export async function getStravaActivityById(
-  activityId: number,
-): Promise<DetailedActivity> {
+export async function getStravaActivityById(activityId: number): Promise<DetailedActivity> {
   return await request(`${BACKEND_HOST}/strava/activities/${activityId}`, {
     ...DEFAULT_INIT,
   });
@@ -66,26 +59,19 @@ export async function updateStravaActivity(
   });
 }
 
-export async function getStravaSegmentById(
-  segmentId: number,
-): Promise<DetailedSegment> {
+export async function getStravaSegmentById(segmentId: number): Promise<DetailedSegment> {
   return await request(`${BACKEND_HOST}/strava/segments/${segmentId}`, {
     ...DEFAULT_INIT,
   });
 }
 
-export async function getStravaActivityStreams(
-  activityId: number,
-): Promise<Partial<StreamSet>> {
-  return await cachedRequest(
-    `${BACKEND_HOST}/strava/activities/${activityId}/streams`,
-    { ...DEFAULT_INIT },
-  );
+export async function getStravaActivityStreams(activityId: number): Promise<Partial<StreamSet>> {
+  return await cachedRequest(`${BACKEND_HOST}/strava/activities/${activityId}/streams`, {
+    ...DEFAULT_INIT,
+  });
 }
 
-export async function shareStravaActivity(
-  activityId: number,
-): Promise<{ id: string }> {
+export async function shareStravaActivity(activityId: number): Promise<{ id: string }> {
   return await request(`${BACKEND_HOST}/share`, {
     ...DEFAULT_INIT,
     method: "POST",
@@ -139,9 +125,7 @@ export async function getStravaFogGeoJSON(
   });
 }
 
-export async function getPlaces(
-  verified: boolean | undefined,
-): Promise<Place[]> {
+export async function getPlaces(verified: boolean | undefined): Promise<Place[]> {
   const params = new URLSearchParams();
   if (verified !== undefined) {
     params.set("filter[verified]", String(verified));
@@ -190,20 +174,15 @@ export async function createPlace(
 export async function updatePlace(
   place: Omit<Place, "image"> & { imageObjectId?: string },
 ): Promise<Place> {
-  return await request<Place>(
-    `${BACKEND_HOST}/worlds/${place.world}/places/${place.id}`,
-    {
-      ...DEFAULT_INIT,
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(place),
-    },
-  );
+  return await request<Place>(`${BACKEND_HOST}/worlds/${place.world}/places/${place.id}`, {
+    ...DEFAULT_INIT,
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(place),
+  });
 }
 
-export async function deletePlace(
-  place: Pick<Place, "id" | "world">,
-): Promise<void> {
+export async function deletePlace(place: Pick<Place, "id" | "world">): Promise<void> {
   await request(`${BACKEND_HOST}/worlds/${place.world}/places/${place.id}`, {
     method: "DELETE",
     ...DEFAULT_INIT,

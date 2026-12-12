@@ -2,10 +2,7 @@ import { Request, Response } from "express";
 import { Array, Number, Record, Boolean, String, Literal } from "runtypes";
 import { savePlaceImage } from "../../../../shared/services/gcs.js";
 import { worlds, WorldSlug } from "zwift-data";
-import {
-  createPlace,
-  writePlace,
-} from "../../../../shared/persistence/place.js";
+import { createPlace, writePlace } from "../../../../shared/persistence/place.js";
 import { LatLng } from "../../../../shared/types.js";
 import { Session } from "../../../../web/types.js";
 import {
@@ -15,9 +12,7 @@ import {
 
 const slugs = worlds.map((w) => w.slug as string);
 const paramsRunType = Record({
-  worldSlug: String.withConstraint<WorldSlug>((worldSlug) =>
-    slugs.includes(worldSlug)
-  ),
+  worldSlug: String.withConstraint<WorldSlug>((worldSlug) => slugs.includes(worldSlug)),
 });
 
 export async function handlePOSTPlace(req: Request, res: Response) {
@@ -29,8 +24,7 @@ export async function handlePOSTPlace(req: Request, res: Response) {
   const session = req.session as Session | undefined;
   const canVerify =
     session?.stravaAthleteId !== undefined &&
-    (isStravaAdminUser(session.stravaAthleteId) ||
-      isStravaModeratorUser(session.stravaAthleteId));
+    (isStravaAdminUser(session.stravaAthleteId) || isStravaModeratorUser(session.stravaAthleteId));
 
   const bodyRuntype = createBodyRuntype(canVerify);
   if (!bodyRuntype.guard(req.body)) {

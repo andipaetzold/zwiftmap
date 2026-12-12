@@ -52,40 +52,28 @@ describe("default", () => {
 describe("route", () => {
   describe("current", () => {
     it("correct world", () => {
-      const r1 = getLocationStateFromUrl(
-        "/london/london-classique",
-        "",
-      ) as LocationStateRoute;
+      const r1 = getLocationStateFromUrl("/london/london-classique", "") as LocationStateRoute;
       expect(r1.type).toBe("route");
       expect(r1.world).toBe(LONDON);
       expect(r1.route).toBe(LONDON_CLASSIQUE);
     });
 
     it("wrong world", () => {
-      const r = getLocationStateFromUrl(
-        "/watopia/london-classique",
-        "",
-      ) as LocationStateRoute;
+      const r = getLocationStateFromUrl("/watopia/london-classique", "") as LocationStateRoute;
       expect(r.type).toBe("route");
       expect(r.world).toBe(LONDON);
       expect(r.route).toBe(LONDON_CLASSIQUE);
     });
 
     it("invalid world", () => {
-      const r = getLocationStateFromUrl(
-        "/test/london-classique",
-        "",
-      ) as LocationStateRoute;
+      const r = getLocationStateFromUrl("/test/london-classique", "") as LocationStateRoute;
       expect(r.type).toBe("route");
       expect(r.world).toBe(LONDON);
       expect(r.route).toBe(LONDON_CLASSIQUE);
     });
 
     it("invalid route", () => {
-      const r = getLocationStateFromUrl(
-        "/london/test",
-        "",
-      ) as LocationStateRoute;
+      const r = getLocationStateFromUrl("/london/test", "") as LocationStateRoute;
       expect(r.type).toBe("default");
       expect(r.world).toBe(LONDON);
     });
@@ -99,10 +87,7 @@ describe("route", () => {
 
   describe("legacy", () => {
     it("correct world", () => {
-      const r1 = getLocationStateFromUrl(
-        "/london",
-        "route=london-classique",
-      ) as LocationStateRoute;
+      const r1 = getLocationStateFromUrl("/london", "route=london-classique") as LocationStateRoute;
       expect(r1.type).toBe("route");
       expect(r1.world).toBe(LONDON);
       expect(r1.route).toBe(LONDON_CLASSIQUE);
@@ -117,20 +102,14 @@ describe("route", () => {
     });
 
     it("wrong world", () => {
-      const r = getLocationStateFromUrl(
-        "/watopia",
-        "route=london-classique",
-      ) as LocationStateRoute;
+      const r = getLocationStateFromUrl("/watopia", "route=london-classique") as LocationStateRoute;
       expect(r.type).toBe("route");
       expect(r.world).toBe(LONDON);
       expect(r.route).toBe(LONDON_CLASSIQUE);
     });
 
     it("invalid world", () => {
-      const r = getLocationStateFromUrl(
-        "/test",
-        "route=london-classique",
-      ) as LocationStateRoute;
+      const r = getLocationStateFromUrl("/test", "route=london-classique") as LocationStateRoute;
       expect(r.type).toBe("route");
       expect(r.world).toBe(LONDON);
       expect(r.route).toBe(LONDON_CLASSIQUE);
@@ -143,10 +122,7 @@ describe("route", () => {
     });
 
     it("invalid route & world", () => {
-      const r = getLocationStateFromUrl(
-        "/test",
-        "route=test",
-      ) as LocationStateRoute;
+      const r = getLocationStateFromUrl("/test", "route=test") as LocationStateRoute;
       expect(r.type).toBe("default");
       expect(r.world).toBe(WATOPIA);
     });
@@ -155,28 +131,19 @@ describe("route", () => {
 
 describe("event", () => {
   it("current", () => {
-    const r = getLocationStateFromUrl(
-      "/events/42",
-      "",
-    ) as LocationStateUpcomingEvent;
+    const r = getLocationStateFromUrl("/events/42", "") as LocationStateUpcomingEvent;
     expect(r.type).toBe("event");
     expect(r.world).toBeNull();
     expect(r.eventId).toBe(42);
   });
 
   it("legacy", () => {
-    const r1 = getLocationStateFromUrl(
-      "/",
-      "event=42",
-    ) as LocationStateUpcomingEvent;
+    const r1 = getLocationStateFromUrl("/", "event=42") as LocationStateUpcomingEvent;
     expect(r1.type).toBe("event");
     expect(r1.world).toBeNull();
     expect(r1.eventId).toBe(42);
 
-    const r2 = getLocationStateFromUrl(
-      "/london",
-      "event=42",
-    ) as LocationStateUpcomingEvent;
+    const r2 = getLocationStateFromUrl("/london", "event=42") as LocationStateUpcomingEvent;
     expect(r2.type).toBe("event");
     expect(r2.world).toBeNull();
     expect(r2.eventId).toBe(42);
@@ -185,27 +152,18 @@ describe("event", () => {
 
 describe("events", () => {
   it("current", () => {
-    const r1 = getLocationStateFromUrl(
-      "/",
-      "list=events",
-    ) as LocationStateUpcomingEvents;
+    const r1 = getLocationStateFromUrl("/", "list=events") as LocationStateUpcomingEvents;
     expect(r1.type).toBe("events");
     expect(r1.world).toBe(WATOPIA);
 
-    const r2 = getLocationStateFromUrl(
-      "/london",
-      "list=events",
-    ) as LocationStateUpcomingEvents;
+    const r2 = getLocationStateFromUrl("/london", "list=events") as LocationStateUpcomingEvents;
     expect(r2.type).toBe("events");
     expect(r2.world).toBe(LONDON);
   });
 
   describe("legacy", () => {
     it("valid world", () => {
-      const r1 = getLocationStateFromUrl(
-        "/",
-        "events=",
-      ) as LocationStateUpcomingEvents;
+      const r1 = getLocationStateFromUrl("/", "events=") as LocationStateUpcomingEvents;
       expect(r1.type).toBe("events");
       expect(r1.world).toBe(WATOPIA);
 
@@ -218,10 +176,7 @@ describe("events", () => {
     });
 
     it("invalid world", () => {
-      const r = getLocationStateFromUrl(
-        "/",
-        "world=test&events=",
-      ) as LocationStateUpcomingEvents;
+      const r = getLocationStateFromUrl("/", "world=test&events=") as LocationStateUpcomingEvents;
       expect(r.type).toBe("events");
       expect(r.world).toBe(WATOPIA);
     });
@@ -230,20 +185,14 @@ describe("events", () => {
 
 describe("strava-activity", () => {
   it("current", () => {
-    const r = getLocationStateFromUrl(
-      "/strava-activities/42",
-      "",
-    ) as LocationStateStravaActivity;
+    const r = getLocationStateFromUrl("/strava-activities/42", "") as LocationStateStravaActivity;
     expect(r.type).toBe("strava-activity");
     expect(r.world).toBeNull();
     expect(r.stravaActivityId).toBe(42);
   });
 
   it("legacy", () => {
-    const r1 = getLocationStateFromUrl(
-      "/",
-      "strava-activity=42",
-    ) as LocationStateStravaActivity;
+    const r1 = getLocationStateFromUrl("/", "strava-activity=42") as LocationStateStravaActivity;
     expect(r1.type).toBe("strava-activity");
     expect(r1.world).toBeNull();
     expect(r1.stravaActivityId).toBe(42);

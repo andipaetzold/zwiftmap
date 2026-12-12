@@ -10,12 +10,7 @@ import {
 import { useSessionSettings } from "../../../../hooks/useSessionSettings";
 import { useSettings } from "../../../../hooks/useSettings";
 import { Place, SortState } from "../../../../types";
-import {
-  sortPlace,
-  sortRoute,
-  sortSegment,
-  sortWorld,
-} from "../../../../util/sort";
+import { sortPlace, sortRoute, sortSegment, sortWorld } from "../../../../util/sort";
 import { ListItemRoute } from "../../../ListItemRoute";
 import { SortButton } from "../../../SortButton";
 import { ListItemPlace } from "./Items/ListItemPlace";
@@ -63,21 +58,13 @@ interface SearchResultsTypeListProps {
   type: SearchResult["type"];
   sortState: SortState;
 }
-function SearchResultsTypeList({
-  results,
-  type,
-  sortState,
-}: SearchResultsTypeListProps) {
+function SearchResultsTypeList({ results, type, sortState }: SearchResultsTypeListProps) {
   if (results.length === 0) {
     return null;
   }
 
   return (
-    <List
-      style={{ marginTop: 0, marginBottom: 0 }}
-      role="list"
-      aria-labelledby={`${type}-header`}
-    >
+    <List style={{ marginTop: 0, marginBottom: 0 }} role="list" aria-labelledby={`${type}-header`}>
       <ListSubheader id={`${type}-header`} role="none">
         {SEARCH_RESULTS_TYPES[type].title}
       </ListSubheader>
@@ -90,11 +77,7 @@ function SearchResultsTypeList({
             case "route":
               return sortRoute(sortState, a.data as Route, b.data as Route);
             case "segment":
-              return sortSegment(
-                sortState,
-                a.data as Segment,
-                b.data as Segment,
-              );
+              return sortSegment(sortState, a.data as Segment, b.data as Segment);
             case "place":
               return sortPlace(sortState, a.data as Place, b.data as Place);
             default:
@@ -119,9 +102,7 @@ function SearchResultCard({ searchResult }: SearchResultCardProps) {
     case "route":
       return <ListItemRoute route={searchResult.data} showWorldName={true} />;
     case "segment":
-      return (
-        <ListItemSegment segment={searchResult.data} showWorldName={true} />
-      );
+      return <ListItemSegment segment={searchResult.data} showWorldName={true} />;
     case "place":
       return <ListItemPlace place={searchResult.data} />;
     case "strava-activity":

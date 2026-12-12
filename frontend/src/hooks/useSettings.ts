@@ -29,8 +29,7 @@ export const useSettings = create<SettingStore>()(
       setUnits: (units) => set(() => ({ units })),
       setTheme: (theme) => set(() => ({ theme })),
       setOverlay: (overlay) => set(() => ({ overlay })),
-      setShowUnverifiedPlaces: (showUnverifiedPlaces) =>
-        set(() => ({ showUnverifiedPlaces })),
+      setShowUnverifiedPlaces: (showUnverifiedPlaces) => set(() => ({ showUnverifiedPlaces })),
     }),
     { name: LOCAL_STORAGE_KEY },
   ),

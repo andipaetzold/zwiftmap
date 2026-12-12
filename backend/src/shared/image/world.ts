@@ -33,6 +33,6 @@ export async function getWorldImageTag(world: World) {
 
   const buffer = await getWorldImage(world);
   return `<image x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none" xlink:href="${bufferToDataUrl(
-    buffer
+    buffer,
   )}" />`;
 }

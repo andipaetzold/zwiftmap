@@ -5,11 +5,7 @@ import { getSegmentColor } from "../../../../../constants";
 import { useStore } from "../../../../../hooks/useStore";
 import { getStravaSegmentStreamQueryOptions } from "../../../../../react-query";
 import { HoverStateType, LatLngStream } from "../../../../../types";
-import {
-  POLYLINE_WIDTH,
-  POLYLINE_WIDTH_HIGHLIGHTED,
-  Z_INDEX,
-} from "../../../constants";
+import { POLYLINE_WIDTH, POLYLINE_WIDTH_HIGHLIGHTED, Z_INDEX } from "../../../constants";
 
 const SEGMENTS_TO_DISPLAY: SegmentType[] = ["sprint", "climb"];
 

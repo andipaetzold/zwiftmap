@@ -10,14 +10,9 @@ export function handleGETAuthStatus(req: Request, res: Response) {
   const session = req.session as Session;
   res.status(200).json({
     strava: session.stravaAthleteId !== undefined,
-    betaUser:
-      session.stravaAthleteId !== undefined &&
-      isStravaBetaUser(session.stravaAthleteId),
-    adminUser:
-      session.stravaAthleteId !== undefined &&
-      isStravaAdminUser(session.stravaAthleteId),
+    betaUser: session.stravaAthleteId !== undefined && isStravaBetaUser(session.stravaAthleteId),
+    adminUser: session.stravaAthleteId !== undefined && isStravaAdminUser(session.stravaAthleteId),
     moderatorUser:
-      session.stravaAthleteId !== undefined &&
-      isStravaModeratorUser(session.stravaAthleteId),
+      session.stravaAthleteId !== undefined && isStravaModeratorUser(session.stravaAthleteId),
   });
 }

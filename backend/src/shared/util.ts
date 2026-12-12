@@ -2,9 +2,7 @@ import { World, worlds } from "zwift-data";
 import { DetailedActivity, SummaryActivity } from "./services/strava/index.js";
 import { LatLng } from "./types.js";
 
-export function isZwiftActivity(
-  activity: DetailedActivity | SummaryActivity
-): boolean {
+export function isZwiftActivity(activity: DetailedActivity | SummaryActivity): boolean {
   if (!["VirtualRun", "VirtualRide"].includes(activity.type)) {
     return false;
   }
@@ -23,9 +21,7 @@ export function isZwiftActivity(
   return true;
 }
 
-export function getWorldFromActivity(activity: {
-  start_latlng: LatLng;
-}): World | undefined {
+export function getWorldFromActivity(activity: { start_latlng: LatLng }): World | undefined {
   if (!activity.start_latlng) {
     return undefined;
   }

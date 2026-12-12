@@ -29,9 +29,7 @@ export function SharedStravaActivityFacts({ share }: Props) {
       <SimpleListItem leftAddon={<LandscapeSVGIcon />} leftAddonType="icon">
         <Elevation elevation={share.activity.total_elevation_gain} />
       </SimpleListItem>
-      {world && (
-        <SimpleListItem leftAddon={<MapSVGIcon />}>{world.name}</SimpleListItem>
-      )}
+      {world && <SimpleListItem leftAddon={<MapSVGIcon />}>{world.name}</SimpleListItem>}
     </>
   );
 }

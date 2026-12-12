@@ -140,11 +140,7 @@ export interface TimeTrialOptions {
   maxRidersPerRow: number;
 }
 
-export type ZwiftEventType =
-  | "GROUP_RIDE"
-  | "GROUP_WORKOUT"
-  | "RACE"
-  | "TIME_TRIAL";
+export type ZwiftEventType = "GROUP_RIDE" | "GROUP_WORKOUT" | "RACE" | "TIME_TRIAL";
 
 export type Sport = "CYCLING" | "RUNNING";
 

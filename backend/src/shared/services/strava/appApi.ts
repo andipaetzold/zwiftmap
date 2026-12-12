@@ -25,10 +25,7 @@ export class StravaAppAPI {
       grant_type: "authorization_code",
       code,
     };
-    return await this.#axiosInstance.post<AuthorizeCodeResponse>(
-      "/oauth/token",
-      data
-    );
+    return await this.#axiosInstance.post<AuthorizeCodeResponse>("/oauth/token", data);
   }
 
   async refreshToken(token: string) {
@@ -36,9 +33,6 @@ export class StravaAppAPI {
       grant_type: "refresh_token",
       refresh_token: token,
     };
-    return await this.#axiosInstance.post<RefreshTokenResponse>(
-      "/oauth/token",
-      data
-    );
+    return await this.#axiosInstance.post<RefreshTokenResponse>("/oauth/token", data);
   }
 }

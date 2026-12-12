@@ -52,26 +52,13 @@ function Header({ state }: HeaderProps) {
     <>
       <Helmet>
         <title>Fog of Zwift: {state.world.name}</title>
-        <meta
-          name="description"
-          content="Explore every single piece of road on Zwift"
-        />
+        <meta name="description" content="Explore every single piece of road on Zwift" />
 
-        <meta
-          property="og:title"
-          content={`Fog of Zwift: ${state.world.name} - ZwiftMap`}
-        />
-        <meta
-          property="og:description"
-          content="Explore every single piece of road on Zwift"
-        />
+        <meta property="og:title" content={`Fog of Zwift: ${state.world.name} - ZwiftMap`} />
+        <meta property="og:description" content="Explore every single piece of road on Zwift" />
       </Helmet>
       <SimpleListItem>
-        <ButtonState
-          themeType="outline"
-          query=""
-          state={{ world: state.world, type: "default" }}
-        >
+        <ButtonState themeType="outline" query="" state={{ world: state.world, type: "default" }}>
           <TextIconSpacing icon={<ListSVGIcon />}>Route List</TextIconSpacing>
         </ButtonState>
       </SimpleListItem>

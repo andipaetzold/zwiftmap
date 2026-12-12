@@ -5,12 +5,8 @@ import {
   setLocalStorageItem,
 } from "../services/local-storage";
 
-export function useLocalStorage(
-  key: string,
-): [string | null, (newValue: string | null) => void] {
-  const [value, setValueInternal] = useState<string | null>(() =>
-    getLocalStorageItem(key),
-  );
+export function useLocalStorage(key: string): [string | null, (newValue: string | null) => void] {
+  const [value, setValueInternal] = useState<string | null>(() => getLocalStorageItem(key));
 
   useEffect(() => {
     setValueInternal(getLocalStorageItem(key));

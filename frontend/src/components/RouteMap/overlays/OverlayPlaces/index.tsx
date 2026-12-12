@@ -5,11 +5,7 @@ import { useSearch } from "../../../../hooks/useSearch";
 import { useSettings } from "../../../../hooks/useSettings";
 import { useStore } from "../../../../hooks/useStore";
 import { useAuthStatus, useWorldPlaces } from "../../../../react-query";
-import {
-  LocationState,
-  navigate,
-  useLocationState,
-} from "../../../../services/location-state";
+import { LocationState, navigate, useLocationState } from "../../../../services/location-state";
 import { PlaceMarker } from "../../../PlaceMarker";
 import { PlacesPane } from "./PlacesPane";
 
@@ -41,8 +37,7 @@ export function OverlayPlaces({ world }: Props) {
     (p) => locationState.type === "place" && p.id === locationState.placeId,
   );
 
-  const placesToShow =
-    query === "" ? places : results.place.map(({ data }) => data);
+  const placesToShow = query === "" ? places : results.place.map(({ data }) => data);
 
   const important = (
     ["default", "strava-activities", "events"] as LocationState["type"][]
@@ -65,7 +60,6 @@ export function OverlayPlaces({ world }: Props) {
               click: () =>
                 navigate({
                   type: "place",
-                  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                   world: worlds.find((w) => w.slug === currentPlace.world)!,
                   placeId: currentPlace.id,
                 }),

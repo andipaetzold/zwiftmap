@@ -22,31 +22,12 @@ app.get("/custom-route/image", handlers.handleGETCustomRouteImage);
 app.get("/strava/authorize", nocache(), handlers.handleStravaAuthorize);
 app.get("/strava/activities", nocache(), handlers.handleGETActivities);
 app.get("/strava/activities/:activityId", handlers.handleGETActivity);
-app.put(
-  "/strava/activities/:activityId",
-  nocache(),
-  handlers.handlePUTActivity
-);
-app.get(
-  "/strava/activities/:activityId/streams",
-  handlers.handleGETActivityStreams
-);
+app.put("/strava/activities/:activityId", nocache(), handlers.handlePUTActivity);
+app.get("/strava/activities/:activityId/streams", handlers.handleGETActivityStreams);
 app.get("/strava/callback", nocache(), handlers.handleStravaAuthorizeCallback);
-app.get(
-  "/strava/fog/:worldSlug/geojson",
-  nocache(),
-  handlers.handleGETStravaFogGeoJSON
-);
-app.get(
-  "/strava/fog/:worldSlug/image",
-  nocache(),
-  handlers.handleGETStravaFogImage
-);
-app.get(
-  "/strava/fog/:worldSlug/stats",
-  nocache(),
-  handlers.handleGETStravaFogStats
-);
+app.get("/strava/fog/:worldSlug/geojson", nocache(), handlers.handleGETStravaFogGeoJSON);
+app.get("/strava/fog/:worldSlug/image", nocache(), handlers.handleGETStravaFogImage);
+app.get("/strava/fog/:worldSlug/stats", nocache(), handlers.handleGETStravaFogStats);
 app.get("/strava/segments/:segmentId", nocache(), handlers.handleGETSegment);
 app.get("/strava/settings", nocache(), handlers.handleGETStravaSettings);
 app.put("/strava/settings", nocache(), handlers.handlePUTStravaSettings);
@@ -71,7 +52,7 @@ app.delete("/worlds/:worldSlug/places/:placeId", handlers.handleDELETEPlace);
 
 app.post("/uploads", handlers.handlePOSTUpload);
 
-setupExpressErrorHandler(app)
+setupExpressErrorHandler(app);
 app.use(errorHandler);
 
 export const api = app;

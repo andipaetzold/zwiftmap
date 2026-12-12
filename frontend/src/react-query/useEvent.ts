@@ -10,7 +10,7 @@ export function useEvent<TData = ZwiftEvent>(
   options?: Omit<
     UseQueryOptions<ZwiftEvent, Error, TData, QueryKey>,
     "queryKey" | "queryFn" | "staleTime"
-  >
+  >,
 ) {
   return useQuery<ZwiftEvent, Error, TData, QueryKey>({
     queryKey: queries.event(eventId),

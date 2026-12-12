@@ -1,8 +1,5 @@
 import { List, SimpleListItem } from "@react-md/list";
-import {
-  KeyboardArrowDownSVGIcon,
-  KeyboardArrowUpSVGIcon,
-} from "@react-md/material-icons";
+import { KeyboardArrowDownSVGIcon, KeyboardArrowUpSVGIcon } from "@react-md/material-icons";
 import { MenuItemSeparator } from "@react-md/menu";
 import c from "classnames";
 import { useRef, useState } from "react";
@@ -26,10 +23,7 @@ export function Sidebar() {
         ref={containerRef}
         role="main"
       >
-        <button
-          className={styles.DragHandle}
-          onClick={() => setBottomSheetOpen(false)}
-        >
+        <button className={styles.DragHandle} onClick={() => setBottomSheetOpen(false)}>
           <KeyboardArrowDownSVGIcon />
         </button>
 

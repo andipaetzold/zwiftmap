@@ -49,18 +49,10 @@ interface Data {
 
 export const ElevationChart = withErrorBoundary(ElevationChartComponent, {});
 
-function ElevationChartComponent({
-  distanceStream,
-  altitudeStream,
-  segments = [],
-}: Props) {
+function ElevationChartComponent({ distanceStream, altitudeStream, segments = [] }: Props) {
   const setHoverState = useStore((store) => store.setHoverState);
-  const [currentDistance, setCurrentDistance] = useState<number | undefined>(
-    undefined
-  );
-  const [currentAltitude, setCurrentAltitude] = useState<number | undefined>(
-    undefined
-  );
+  const [currentDistance, setCurrentDistance] = useState<number | undefined>(undefined);
+  const [currentAltitude, setCurrentAltitude] = useState<number | undefined>(undefined);
 
   const clearHover = useCallback(() => {
     setHoverState(undefined);
@@ -81,9 +73,8 @@ function ElevationChartComponent({
 
       const currentType = (segments
         .filter((s) => s.type !== "segment")
-        .find(
-          ({ range: [from, to] }) => from <= distanceInKM && distanceInKM <= to
-        )?.type ?? "regular") as "regular" | "sprint" | "climb";
+        .find(({ range: [from, to] }) => from <= distanceInKM && distanceInKM <= to)?.type ??
+        "regular") as "regular" | "sprint" | "climb";
 
       result.push({
         distance: distanceInKM,
@@ -92,13 +83,9 @@ function ElevationChartComponent({
             ? thinnedAltitudeStream[i]
             : undefined,
         elevationSegmentSprint:
-          currentType === "sprint" || prevType === "sprint"
-            ? thinnedAltitudeStream[i]
-            : undefined,
+          currentType === "sprint" || prevType === "sprint" ? thinnedAltitudeStream[i] : undefined,
         elevationSegmentKOM:
-          currentType === "climb" || prevType === "climb"
-            ? thinnedAltitudeStream[i]
-            : undefined,
+          currentType === "climb" || prevType === "climb" ? thinnedAltitudeStream[i] : undefined,
       });
 
       prevType = currentType;
@@ -108,10 +95,7 @@ function ElevationChartComponent({
   }, [distanceStream, altitudeStream, segments]);
 
   const handleChartMove = useCallback(
-    (
-      { isTooltipActive, activeTooltipIndex }: MouseHandlerDataParam,
-      event: SyntheticEvent,
-    ) => {
+    ({ isTooltipActive, activeTooltipIndex }: MouseHandlerDataParam, event: SyntheticEvent) => {
       if (event.type === "mousemove") {
         event.stopPropagation();
       }
@@ -132,9 +116,7 @@ function ElevationChartComponent({
       });
       setCurrentDistance(point.distance);
       setCurrentAltitude(
-        point.elevationRegular ??
-          point.elevationSegmentSprint ??
-          point.elevationSegmentKOM,
+        point.elevationRegular ?? point.elevationSegmentSprint ?? point.elevationSegmentKOM,
       );
     },
     [clearHover, data, setHoverState],
@@ -142,10 +124,7 @@ function ElevationChartComponent({
 
   return (
     <SimpleListItem aria-hidden="true">
-      <div
-        style={{ width: "100%", height: 100, marginBottom: "2em" }}
-        onTouchCancel={clearHover}
-      >
+      <div style={{ width: "100%", height: 100, marginBottom: "2em" }} onTouchCancel={clearHover}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
             data={data}
@@ -161,10 +140,7 @@ function ElevationChartComponent({
             <defs>
               <ElevationGradient />
             </defs>
-            <CartesianGrid
-              vertical={false}
-              stroke="var(--rmd-form-text-border-color)"
-            />
+            <CartesianGrid vertical={false} stroke="var(--rmd-form-text-border-color)" />
             <XAxis
               name="Distance"
               dataKey="distance"
@@ -184,11 +160,7 @@ function ElevationChartComponent({
               unit="m"
               hide={true}
             />
-            <Tooltip
-              content={TooltipContent}
-              isAnimationActive={false}
-              position={{ y: 10 }}
-            />
+            <Tooltip content={TooltipContent} isAnimationActive={false} position={{ y: 10 }} />
             <Area
               type="monotone"
               dataKey="elevationRegular"
@@ -221,19 +193,11 @@ function ElevationChartComponent({
         <div style={{ display: "flex", gap: "1em" }}>
           <Typography type="body-2" style={{ whiteSpace: "nowrap" }}>
             Distance:{" "}
-            {currentDistance !== undefined ? (
-              <Distance distance={currentDistance} />
-            ) : (
-              "- km"
-            )}
+            {currentDistance !== undefined ? <Distance distance={currentDistance} /> : "- km"}
           </Typography>
           <Typography type="body-2" style={{ whiteSpace: "nowrap" }}>
             Altitude:{" "}
-            {currentAltitude !== undefined ? (
-              <Elevation elevation={currentAltitude} />
-            ) : (
-              "- m"
-            )}
+            {currentAltitude !== undefined ? <Elevation elevation={currentAltitude} /> : "- m"}
           </Typography>
         </div>
       </div>

@@ -1,11 +1,5 @@
 import { Button } from "@react-md/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@react-md/dialog";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@react-md/dialog";
 import { Select, Switch } from "@react-md/form";
 import { ArrowDropDownSVGIcon } from "@react-md/material-icons";
 import { useQueryClient } from "@tanstack/react-query";

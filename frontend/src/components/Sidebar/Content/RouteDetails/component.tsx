@@ -20,20 +20,14 @@ interface Props {
   backButtonState: LocationState;
 }
 
-export default function RouteDetails({
-  route,
-  backButtonText,
-  backButtonState,
-}: Props) {
+export default function RouteDetails({ route, backButtonText, backButtonState }: Props) {
   return (
     <>
       <List>
         <RouteHelmet route={route} />
         <SimpleListItem>
           <ButtonState themeType="outline" state={backButtonState}>
-            <TextIconSpacing icon={<ListSVGIcon />}>
-              {backButtonText}
-            </TextIconSpacing>
+            <TextIconSpacing icon={<ListSVGIcon />}>{backButtonText}</TextIconSpacing>
           </ButtonState>
         </SimpleListItem>
 

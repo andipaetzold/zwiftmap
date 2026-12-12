@@ -29,13 +29,12 @@ export function SortButton() {
   const { sortState: state } = sessionSettings;
 
   const [menuVisible, setMenuVisible] = useState(false);
-  const { menuRef, menuProps, toggleRef, toggleProps } =
-    useMenu<HTMLButtonElement>({
-      baseId: "sort-button",
-      visible: menuVisible,
-      setVisible: setMenuVisible,
-      anchor: BELOW_INNER_LEFT_ANCHOR,
-    });
+  const { menuRef, menuProps, toggleRef, toggleProps } = useMenu<HTMLButtonElement>({
+    baseId: "sort-button",
+    visible: menuVisible,
+    setVisible: setMenuVisible,
+    anchor: BELOW_INNER_LEFT_ANCHOR,
+  });
 
   const handleItemClick = (key: SortKey) => {
     if (state.key === key) {
@@ -71,28 +70,16 @@ export function SortButton() {
         </Chip>
 
         <Menu portal role="list" ref={menuRef} {...menuProps}>
-          <ListItem
-            onClick={() => handleItemClick("name")}
-            leftAddon={<LabelSVGIcon />}
-          >
+          <ListItem onClick={() => handleItemClick("name")} leftAddon={<LabelSVGIcon />}>
             {NAME_MAP["name"]}
           </ListItem>
-          <ListItem
-            onClick={() => handleItemClick("distance")}
-            leftAddon={<SpaceBarSVGIcon />}
-          >
+          <ListItem onClick={() => handleItemClick("distance")} leftAddon={<SpaceBarSVGIcon />}>
             {NAME_MAP["distance"]}
           </ListItem>
-          <ListItem
-            onClick={() => handleItemClick("elevation")}
-            leftAddon={<LandscapeSVGIcon />}
-          >
+          <ListItem onClick={() => handleItemClick("elevation")} leftAddon={<LandscapeSVGIcon />}>
             {NAME_MAP["elevation"]}
           </ListItem>
-          <ListItem
-            onClick={() => handleItemClick("experience")}
-            leftAddon={<StarSVGIcon />}
-          >
+          <ListItem onClick={() => handleItemClick("experience")} leftAddon={<StarSVGIcon />}>
             {NAME_MAP["experience"]}
           </ListItem>
           <ListItem

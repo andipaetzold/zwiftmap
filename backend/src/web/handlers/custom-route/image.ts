@@ -1,9 +1,6 @@
 import { Request, Response } from "express";
 import { Record, String } from "runtypes";
-import {
-  findMultiPointRoute,
-  WORLD_ROADS,
-} from "../../../shared/browser/roads/index.js";
+import { findMultiPointRoute, WORLD_ROADS } from "../../../shared/browser/roads/index.js";
 import { createLatLngStreamImage } from "../../../shared/image/latLngStream.js";
 import { NumberString } from "../../../shared/runtypes.js";
 import { LatLng } from "../../../shared/types.js";
@@ -55,7 +52,7 @@ export async function handleGETCustomRouteImage(req: Request, res: Response) {
     {
       width: +req.query.width,
       height: +req.query.height,
-    }
+    },
   );
   res.contentType("png");
   stream.pipe(res);

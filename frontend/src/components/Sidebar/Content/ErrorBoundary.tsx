@@ -1,9 +1,4 @@
-import {
-  List,
-  ListItemLink,
-  ListItemText,
-  SimpleListItem,
-} from "@react-md/list";
+import { List, ListItemLink, ListItemText, SimpleListItem } from "@react-md/list";
 import { EmailSVGIcon, RefreshSVGIcon } from "@react-md/material-icons";
 
 interface Props {
@@ -26,11 +21,7 @@ export function ErrorBoundary({ eventId }: Props) {
       >
         <ListItemText>Reload the page</ListItemText>
       </ListItemLink>
-      <ListItemLink
-        leftAddonType="icon"
-        leftAddon={<EmailSVGIcon />}
-        href={mailtoHref}
-      >
+      <ListItemLink leftAddonType="icon" leftAddon={<EmailSVGIcon />} href={mailtoHref}>
         <ListItemText>Get in touch</ListItemText>
       </ListItemLink>
     </List>

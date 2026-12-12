@@ -2,17 +2,12 @@ import { Request, Response } from "express";
 import { Record, String } from "runtypes";
 import { isStravaAdminUser } from "../../../../shared/services/strava/index.js";
 import { worlds, WorldSlug } from "zwift-data";
-import {
-  readPlace,
-  removePlace,
-} from "../../../../shared/persistence/place.js";
+import { readPlace, removePlace } from "../../../../shared/persistence/place.js";
 import { Session } from "../../../types.js";
 
 const slugs = worlds.map((w) => w.slug as string);
 const paramsRunType = Record({
-  worldSlug: String.withConstraint<WorldSlug>((worldSlug) =>
-    slugs.includes(worldSlug)
-  ),
+  worldSlug: String.withConstraint<WorldSlug>((worldSlug) => slugs.includes(worldSlug)),
   placeId: String,
 });
 

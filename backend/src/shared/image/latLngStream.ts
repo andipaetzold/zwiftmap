@@ -12,7 +12,7 @@ const PADDING = 50;
 
 export async function createLatLngStreamImage(
   stream: LatLng[],
-  { width, height }: { width: number; height: number }
+  { width, height }: { width: number; height: number },
 ): Promise<NodeJS.ReadableStream> {
   const world = getWorld(stream[0])!;
 
@@ -33,9 +33,7 @@ export async function createLatLngStreamImage(
     await getWorldImageTag(world),
     `<polyline points="${stream
       .map((latlng) => project(latlng))
-      .join(
-        " "
-      )}" fill="none" stroke="#f26722" stroke-width="${STROKE_WIDTH}" />`,
+      .join(" ")}" fill="none" stroke="#f26722" stroke-width="${STROKE_WIDTH}" />`,
     `<circle cx="${project(stream[0])[0]}" cy="${
       project(stream[0])[1]
     }" r="${MARKER_RADIUS}" fill="green" stroke="white" stroke-width="${MARKER_STROKE}" />`,
@@ -45,9 +43,7 @@ export async function createLatLngStreamImage(
     "</svg>",
   ].join("\n");
 
-  return sharp(Buffer.from(content))
-    .flatten({ background: WORLD_BACKGROUNDS[world.slug] })
-    .png();
+  return sharp(Buffer.from(content)).flatten({ background: WORLD_BACKGROUNDS[world.slug] }).png();
 }
 
 function bbox(stream: LatLng[]): [LatLng, LatLng] {

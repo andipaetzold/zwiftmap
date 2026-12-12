@@ -8,11 +8,7 @@ interface Props {
   label?: string;
 }
 
-export function ShareImageListItem({
-  url,
-  filename,
-  label = "Share as image",
-}: Props) {
+export function ShareImageListItem({ url, filename, label = "Share as image" }: Props) {
   if ("share" in navigator) {
     return (
       <ListItem

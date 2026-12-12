@@ -41,21 +41,14 @@ export function EventFacts({ event, subgroup }: Props) {
   const distance = getEventDistance(eventOrSubgroup);
   const elevation = getEventElevation(eventOrSubgroup);
   const paceRange = subgroup
-    ? formatEventPace(
-        subgroup.paceType,
-        subgroup.fromPaceValue,
-        subgroup.toPaceValue,
-        units,
-      )
+    ? formatEventPace(subgroup.paceType, subgroup.fromPaceValue, subgroup.toPaceValue, units)
     : undefined;
 
   return (
     <>
       <SimpleListItem leftAddon={<EventSVGIcon />} leftAddonType="icon">
         <time dateTime={subgroup?.eventSubgroupStart ?? event.eventStart}>
-          {formatEventSubgroupStart(
-            subgroup?.eventSubgroupStart ?? event.eventStart,
-          )}
+          {formatEventSubgroupStart(subgroup?.eventSubgroupStart ?? event.eventStart)}
         </time>
       </SimpleListItem>
       <SimpleListItem leftAddon={<AssessmentSVGIcon />} leftAddonType="icon">
@@ -92,9 +85,7 @@ export function EventFacts({ event, subgroup }: Props) {
       )}
       {eventOrSubgroup.laps > 0 && (
         <SimpleListItem leftAddon={<RefreshSVGIcon />}>
-          {eventOrSubgroup.laps === 1
-            ? "1 Lap"
-            : `${eventOrSubgroup.laps} Laps`}
+          {eventOrSubgroup.laps === 1 ? "1 Lap" : `${eventOrSubgroup.laps} Laps`}
         </SimpleListItem>
       )}
       {paceRange && (

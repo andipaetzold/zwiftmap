@@ -34,13 +34,9 @@ export function EventOverlay({ state, streams }: Props) {
       return undefined;
     }
 
-    const matchedSegmentSlugs = data.route.segmentsOnRoute.map(
-      (sor) => sor.segment,
-    );
+    const matchedSegmentSlugs = data.route.segmentsOnRoute.map((sor) => sor.segment);
 
-    return data.route.segments.filter(
-      (segmentSlug) => !matchedSegmentSlugs.includes(segmentSlug),
-    );
+    return data.route.segments.filter((segmentSlug) => !matchedSegmentSlugs.includes(segmentSlug));
   }, [data]);
 
   if (!data || !streams || unmatchedSegments === undefined) {

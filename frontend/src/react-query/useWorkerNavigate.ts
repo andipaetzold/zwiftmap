@@ -1,8 +1,4 @@
-import {
-  QueryFunctionContext,
-  useQuery,
-  UseQueryOptions,
-} from "@tanstack/react-query";
+import { QueryFunctionContext, useQuery, UseQueryOptions } from "@tanstack/react-query";
 import { LatLngTuple } from "leaflet";
 import range from "lodash-es/range";
 import { WorldSlug } from "zwift-data";
@@ -14,16 +10,11 @@ interface Params {
   points: LatLngTuple[];
 }
 
-const createQueryKey = (params: Params | undefined) =>
-  ["worker", "navigate", params] as const;
+const createQueryKey = (params: Params | undefined) => ["worker", "navigate", params] as const;
 type QueryKey = ReturnType<typeof createQueryKey>;
 
-async function queryFn({
-  queryKey: [, , params],
-}: QueryFunctionContext<QueryKey>) {
-  const noNullPoints = params!.points.filter(
-    (p): p is LatLngTuple => p !== null
-  );
+async function queryFn({ queryKey: [, , params] }: QueryFunctionContext<QueryKey>) {
+  const noNullPoints = params!.points.filter((p): p is LatLngTuple => p !== null);
 
   if (noNullPoints.length < 2) {
     return null;
@@ -31,12 +22,8 @@ async function queryFn({
 
   const routes = await Promise.all(
     range(0, noNullPoints.length - 1).map((index) =>
-      worker.navigate(
-        noNullPoints[index],
-        noNullPoints[index + 1],
-        params!.world
-      )
-    )
+      worker.navigate(noNullPoints[index], noNullPoints[index + 1], params!.world),
+    ),
   );
 
   return ([] as LatLngAlt[]).concat.apply([], routes);
@@ -47,7 +34,7 @@ export function useWorkerNavigate<TData = LatLngAlt[] | null>(
   options?: Omit<
     UseQueryOptions<LatLngAlt[] | null, unknown, TData, QueryKey>,
     "queryKey" | "queryFn" | "staleTime" | "cacheTime"
-  >
+  >,
 ) {
   return useQuery(getWorkerNavigateQueryOptions<TData>(params, options));
 }
@@ -57,7 +44,7 @@ export function getWorkerNavigateQueryOptions<TData = LatLngAlt[] | null>(
   options?: Omit<
     UseQueryOptions<LatLngAlt[] | null, unknown, TData, QueryKey>,
     "queryFn" | "queryKey" | "staleTime" | "cacheTime"
-  >
+  >,
 ): UseQueryOptions<LatLngAlt[] | null, unknown, TData, QueryKey> {
   return {
     queryKey: createQueryKey(params),

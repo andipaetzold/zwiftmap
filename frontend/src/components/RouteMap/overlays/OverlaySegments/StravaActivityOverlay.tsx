@@ -25,14 +25,9 @@ export function StravaActivityOverlay({ state }: Props) {
       const segmentEffortsWithSegment = activity.segmentEfforts
         .map((segmentEffort) => ({
           segmentEffort,
-          segment: segments.find(
-            (segment) => segment.stravaSegmentId === segmentEffort.segment.id,
-          ),
+          segment: segments.find((segment) => segment.stravaSegmentId === segmentEffort.segment.id),
         }))
-        .filter(
-          ({ segment }) =>
-            segment && SEGMENTS_TO_DISPLAY.includes(segment.type),
-        ) as {
+        .filter(({ segment }) => segment && SEGMENTS_TO_DISPLAY.includes(segment.type)) as {
         segmentEffort: DetailedSegmentEffort;
         segment: Segment;
       }[];
@@ -44,22 +39,17 @@ export function StravaActivityOverlay({ state }: Props) {
       const sections = getSectionsFromIntervals<
         LatLngTuple,
         { segmentEffort: DetailedSegmentEffort; segment: Segment }
-      >(
-        activity.streams.latlng,
-        segmentEffortsWithSegment,
-        ({ segmentEffort }) => [
-          segmentEffort.start_index,
-          segmentEffort.end_index,
-        ],
-      );
+      >(activity.streams.latlng, segmentEffortsWithSegment, ({ segmentEffort }) => [
+        segmentEffort.start_index,
+        segmentEffort.end_index,
+      ]);
 
       return {
         activity,
         sections: sections.map((section) => ({
           latlng: section.stream,
           type:
-            (section.ref?.segment.type as "sprint" | "climb" | undefined) ??
-            ("regular" as const),
+            (section.ref?.segment.type as "sprint" | "climb" | undefined) ?? ("regular" as const),
         })),
       };
     },

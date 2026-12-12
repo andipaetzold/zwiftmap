@@ -9,4 +9,3 @@ const stream: LatLngAlt[] = [
 ];
 
 export default stream;
-

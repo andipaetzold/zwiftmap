@@ -27,14 +27,10 @@ export function StravaActivityFacts({ activity }: Props) {
       <SimpleListItem leftAddon={<LandscapeSVGIcon />} leftAddonType="icon">
         <Elevation elevation={activity.elevation} />
       </SimpleListItem>
-      <SimpleListItem leftAddon={<MapSVGIcon />}>
-        {activity.world.name}
-      </SimpleListItem>
+      <SimpleListItem leftAddon={<MapSVGIcon />}>{activity.world.name}</SimpleListItem>
 
       {activity.kudos > 0 && (
-        <SimpleListItem leftAddon={<ThumbUpSVGIcon />}>
-          {activity.kudos}
-        </SimpleListItem>
+        <SimpleListItem leftAddon={<ThumbUpSVGIcon />}>{activity.kudos}</SimpleListItem>
       )}
     </>
   );

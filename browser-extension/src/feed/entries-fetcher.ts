@@ -20,7 +20,6 @@ export function createFeedEntriesFetcher({
   feedType,
 }: FeedProps) {
   let hasMore = page !== "profile";
-  let maxEntries = true;
 
   const entries = [...preFetchedEntries];
 
@@ -46,9 +45,7 @@ export function createFeedEntriesFetcher({
     }
 
     url = url.concat(`?feed_type=${feedType}`);
-    url = currentAthleteId
-      ? url.concat(`&athlete_id=${currentAthleteId}`)
-      : url;
+    url = currentAthleteId ? url.concat(`&athlete_id=${currentAthleteId}`) : url;
     url = clubId ? url.concat(`&club_id=${clubId}`) : url;
     url = updated_at ? url.concat(`&before=${updated_at}`) : url; // See README for how before and rank cursor works
     url = rank ? url.concat(`&cursor=${rank}`) : url;
@@ -64,7 +61,6 @@ export function createFeedEntriesFetcher({
 
     const data = await request<FeedResponseData>(url);
     entries.push(...data.entries);
-    maxEntries = data.pagination.maxEntries;
     hasMore = data.pagination.hasMore && data.entries.length !== 0;
   });
 

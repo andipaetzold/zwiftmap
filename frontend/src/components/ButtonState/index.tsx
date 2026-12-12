@@ -3,15 +3,10 @@ import { Link, LinkProps } from "@react-md/link";
 import c from "classnames";
 import { useCallback } from "react";
 import { useStore } from "../../hooks/useStore";
-import {
-  createUrl,
-  LocationState,
-  navigate,
-} from "../../services/location-state";
+import { createUrl, LocationState, navigate } from "../../services/location-state";
 import styles from "./index.module.scss";
 
-type Props = { state: LocationState; query?: string } & ButtonThemeProps &
-  LinkProps;
+type Props = { state: LocationState; query?: string } & ButtonThemeProps & LinkProps;
 
 export function ButtonState({
   className,

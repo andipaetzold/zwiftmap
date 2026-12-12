@@ -1,24 +1,14 @@
 import { ListItemLink, ListItemLinkProps } from "@react-md/list";
 import { useCallback } from "react";
 import { useStore } from "../../hooks/useStore";
-import {
-  createUrl,
-  LocationState,
-  navigate,
-} from "../../services/location-state";
+import { createUrl, LocationState, navigate } from "../../services/location-state";
 
 type Props = Omit<ListItemLinkProps, "href" | "target"> & {
   state: LocationState;
   query?: string;
 };
 
-export function ListItemState({
-  state,
-  query,
-  children,
-  onClick,
-  ...props
-}: Props) {
+export function ListItemState({ state, query, children, onClick, ...props }: Props) {
   const setQuery = useStore((state) => state.setQuery);
   const handleClick = useCallback(
     (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -38,12 +28,7 @@ export function ListItemState({
     [query, setQuery, state, onClick],
   );
   return (
-    <ListItemLink
-      {...props}
-      href={createUrl(state)}
-      onClick={handleClick}
-      primaryText={children}
-    />
+    <ListItemLink {...props} href={createUrl(state)} onClick={handleClick} primaryText={children} />
   );
 }
 

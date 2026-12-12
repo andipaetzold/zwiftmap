@@ -28,8 +28,9 @@ export function getRouteSections(
     )?.segment;
 
     const type = segmentSlug
-      ? (segments.find((s) => s.slug === segmentSlug && s.type !== "segment")
-          ?.type as "sprint" | "climb") ?? "regular"
+      ? ((segments.find((s) => s.slug === segmentSlug && s.type !== "segment")?.type as
+          | "sprint"
+          | "climb") ?? "regular")
       : "regular";
 
     curLatLng.push(latlng);

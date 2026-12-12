@@ -54,8 +54,7 @@ async function fetchWorld() {
       case "event": {
         const event = await getEvent(state.eventId);
         if (isEqual(stateBefore, state)) {
-          const eventOrSubGroup =
-            getSubgroupFromEvent(event, state.subgroupLabel) ?? event;
+          const eventOrSubGroup = getSubgroupFromEvent(event, state.subgroupLabel) ?? event;
           const world = getWorldFromEvent(eventOrSubGroup);
 
           if (world) {
@@ -70,9 +69,7 @@ async function fetchWorld() {
         if (isEqual(stateBefore, state)) {
           switch (share.type) {
             case "strava-activity": {
-              const world = getWorld(
-                share.activity.start_latlng as [number, number],
-              );
+              const world = getWorld(share.activity.start_latlng as [number, number]);
               if (!world) {
                 break;
               }

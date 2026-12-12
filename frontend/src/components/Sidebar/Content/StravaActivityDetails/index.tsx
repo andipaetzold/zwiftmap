@@ -26,11 +26,7 @@ export function StravaActivityDetails(props: Props) {
 
 function StravaActivityDetailsContent({ state }: Props) {
   const isLoggedInStrava = useIsLoggedInStrava();
-  const {
-    data: activity,
-    isLoading,
-    error,
-  } = useStravaActivity(state.stravaActivityId);
+  const { data: activity, isLoading, error } = useStravaActivity(state.stravaActivityId);
 
   const genericHelmet = (
     <Helmet>
@@ -65,8 +61,8 @@ function StravaActivityDetailsContent({ state }: Props) {
             <>
               {genericHelmet}
               <SimpleListItem threeLines>
-                You do not have permission to access this activity. You can only
-                access your own activities.
+                You do not have permission to access this activity. You can only access your own
+                activities.
               </SimpleListItem>
             </>
           );
@@ -86,8 +82,7 @@ function StravaActivityDetailsContent({ state }: Props) {
             <>
               {genericHelmet}
               <SimpleListItem threeLines>
-                ZwiftMap received too many requests and got rate limited by
-                Strava.
+                ZwiftMap received too many requests and got rate limited by Strava.
                 <br />
                 Please try again in a few minutes.
               </SimpleListItem>
