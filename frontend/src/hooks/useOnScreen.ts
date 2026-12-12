@@ -26,7 +26,7 @@ export function useOnScreen(ref: MutableRefObject<HTMLElement | null>) {
       // always return true if browser doesn't support IntersectionObserver
       setIntersecting(true);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
   return isIntersecting;
 }

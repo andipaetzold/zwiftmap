@@ -90,7 +90,6 @@ export function useSearch(
 } {
   return useMemo(() => {
     if (REGEX_STRAVA_ACTIVITY.test(term)) {
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       const [, stravaActivityId] = REGEX_STRAVA_ACTIVITY.exec(term)!;
       return {
         "strava-activity": [

@@ -44,7 +44,6 @@ export function DeleteListItem({ place, disabled }: Props) {
       });
       navigate({
         type: "default",
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         world: worlds.find((w) => w.slug === place.world)!,
       });
     },

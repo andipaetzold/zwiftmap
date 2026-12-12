@@ -125,13 +125,11 @@ export function PlaceEditForm({ place, world }: Props) {
           navigate({
             type: "place",
             placeId: placeFromServer.id,
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             world: worlds.find((w) => w.slug === world.slug)!,
           });
         } else {
           navigate({
             type: "default",
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             world: worlds.find((w) => w.slug === world.slug)!,
           });
         }

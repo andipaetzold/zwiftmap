@@ -65,7 +65,6 @@ export function OverlayPlaces({ world }: Props) {
               click: () =>
                 navigate({
                   type: "place",
-                  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                   world: worlds.find((w) => w.slug === currentPlace.world)!,
                   placeId: currentPlace.id,
                 }),

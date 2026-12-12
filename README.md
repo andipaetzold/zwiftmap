@@ -28,3 +28,9 @@ https://zwiftmap.com
 ![Strava Activity Feed](./browser-extension/screenshots/activity-feed.png)
 ![Strava Activity](./browser-extension/screenshots/activity.png)
 ![Strava Segment](./browser-extension/screenshots/segment.png)
+
+## Lint and format
+
+Run `npm ci` at the repository root to install the shared tools and set up
+the pre-commit hook. Use `npm run lint` to lint all three packages,
+`npm run format` to apply formatting, and `npm run format:check` to check it.

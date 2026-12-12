@@ -30,7 +30,6 @@ export function PlacesPane({ places, important }: Props) {
             click: () =>
               navigate({
                 type: "place",
-                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                 world: worlds.find((w) => w.slug === place.world)!,
                 placeId: place.id,
               }),

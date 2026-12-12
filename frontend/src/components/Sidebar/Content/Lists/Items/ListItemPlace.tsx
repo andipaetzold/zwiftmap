@@ -7,7 +7,6 @@ export interface Props {
 }
 
 export function ListItemPlace({ place }: Props) {
-  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   const world = worlds.find((w) => w.slug === place.world)!;
 
   const secondaryText = `${world.name}${place.verified ? "" : " | Unverified"}`;

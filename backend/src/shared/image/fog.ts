@@ -37,7 +37,7 @@ export async function createFogImage(
     '<?xml version="1.0" encoding="UTF-8"?>',
     `<svg viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" preserveAspectRatio="xMidYMid meet">`,
     await getWorldImageTag(world),
-    ...(await getPolygonTags(fog, world)),
+    ...(await getPolygonTags(fog)),
     "</svg>",
   ].join("\n");
 
@@ -45,8 +45,7 @@ export async function createFogImage(
 }
 
 async function getPolygonTags(
-  fog: Feature<Polygon | MultiPolygon, GeoJsonProperties>,
-  world: World
+  fog: Feature<Polygon | MultiPolygon, GeoJsonProperties>
 ): Promise<string[]> {
   const multiPolygons = (
     fog.geometry.type === "MultiPolygon"

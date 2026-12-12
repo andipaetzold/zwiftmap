@@ -49,31 +49,31 @@ declare module "@turf/buffer" {
   /**
    * http://turfjs.org/docs/#buffer
    */
-  declare function buffer<Geom extends Point | LineString | Polygon>(
+  function buffer<Geom extends Point | LineString | Polygon>(
     feature: Feature<Geom> | Geom,
     radius?: number,
     options?: Options
   ): Feature<Polygon>;
-  declare function buffer<
+  function buffer<
     Geom extends MultiPoint | MultiLineString | MultiPolygon
   >(
     feature: Feature<Geom> | Geom,
     radius?: number,
     options?: Options
   ): Feature<MultiPolygon>;
-  declare function buffer<Geom extends Point | LineString | Polygon>(
+  function buffer<Geom extends Point | LineString | Polygon>(
     feature: FeatureCollection<Geom>,
     radius?: number,
     options?: Options
   ): FeatureCollection<Polygon>;
-  declare function buffer<
+  function buffer<
     Geom extends MultiPoint | MultiLineString | MultiPolygon
   >(
     feature: FeatureCollection<Geom>,
     radius?: number,
     options?: Options
   ): FeatureCollection<MultiPolygon>;
-  declare function buffer(
+  function buffer(
     feature:
       | FeatureCollection<any>
       | Feature<GeometryCollection>
@@ -81,7 +81,7 @@ declare module "@turf/buffer" {
     radius?: number,
     options?: Options
   ): FeatureCollection<Polygon | MultiPolygon>;
-  declare function buffer(
+  function buffer(
     feature: Feature<any> | GeometryObject,
     radius?: number,
     options?: Options
@@ -775,7 +775,7 @@ declare module "@turf/nearest-point-on-line" {
    * var addToMap = [line, pt, snapped];
    * snapped.properties['marker-color'] = '#00f';
    */
-  declare function nearestPointOnLine<G extends LineString | MultiLineString>(
+  function nearestPointOnLine<G extends LineString | MultiLineString>(
     lines: Feature<G> | G,
     pt: Coord,
     options?: {
@@ -884,7 +884,7 @@ declare module "@turf/distance" {
    * from.properties.distance = distance;
    * to.properties.distance = distance;
    */
-  declare function distance(
+  function distance(
     from: Coord | Point,
     to: Coord | Point,
     options?: {
@@ -916,7 +916,7 @@ declare module "@turf/point-to-line-distance" {
    * var distance = turf.pointToLineDistance(pt, line, {units: 'miles'});
    * //=69.11854715938406
    */
-  declare function pointToLineDistance(
+  function pointToLineDistance(
     pt: Coord,
     line: Feature<LineString> | LineString,
     options?: {

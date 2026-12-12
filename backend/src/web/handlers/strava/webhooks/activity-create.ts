@@ -29,7 +29,7 @@ export async function handleActivityCreate(
   try {
     const api = new CachedStravaUserAPI(athleteId);
     activity = (await api.getActivityById(activityId)).result;
-  } catch (e) {
+  } catch {
     logger.error("Error fetching activity");
     return;
   }

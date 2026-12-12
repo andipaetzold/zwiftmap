@@ -17,8 +17,6 @@ import {
 } from "../../../../shared/services/strava/index.js";
 import { Session } from "../../../types.js";
 
-const RADIUS = 50;
-
 const slugs = worlds.map((w) => w.slug as string);
 const paramsRunType = Record({
   worldSlug: String.withConstraint((worldSlug) => slugs.includes(worldSlug)),

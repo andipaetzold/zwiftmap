@@ -25,7 +25,7 @@ export async function handleActivityUpdate(
     try {
       const api = new CachedStravaUserAPI(athleteId);
       activity = (await api.getActivityById(activityId)).result;
-    } catch (e) {
+    } catch {
       logger.error("Error fetching activity");
       return;
     }

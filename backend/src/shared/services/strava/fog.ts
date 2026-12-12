@@ -72,9 +72,8 @@ export async function calcFogPolygon(
     .reduce((prev, cur) => {
       try {
         // Activities can never cover the whole map
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         return difference(prev, cur)!;
-      } catch (e) {
+      } catch {
         return prev;
       }
     }, boundsPolygon as Feature<Polygon | MultiPolygon>);

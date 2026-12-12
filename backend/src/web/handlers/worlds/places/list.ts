@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { Boolean, Literal, Record, String, Union } from "runtypes";
+import { Literal, Record, String, Union } from "runtypes";
 import { Session } from "../../../../web/types.js";
 import { worlds, WorldSlug } from "zwift-data";
 import { readPlacesByWorld } from "../../../../shared/persistence/index.js";

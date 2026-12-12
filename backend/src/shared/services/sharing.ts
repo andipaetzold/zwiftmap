@@ -69,7 +69,7 @@ export async function addLinkToActivity(
 async function createShare(
   activity: DetailedActivity,
   activityStreams: Partial<StreamSet>,
-  logger: Logger
+  _logger: Logger
 ) {
   if (
     !activityStreams.altitude ||
