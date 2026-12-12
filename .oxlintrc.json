@@ -14,7 +14,7 @@
   "overrides": [
     {
       "files": ["frontend/**/*.{js,jsx,ts,tsx,cjs,mjs,cts,mts}"],
-      "plugins": ["react"],
+      "plugins": ["typescript", "unicorn", "oxc", "react"],
       "rules": {
         "react/rules-of-hooks": "error",
         "react/exhaustive-deps": "error"
