@@ -85,7 +85,7 @@
     "schema-dts": "2.1.0",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
-    "vite": "7.3.8",
+    "vite": "8.4.2",
     "vite-plugin-pwa": "1.3.0",
     "vitest": "4.1.12"
   }
