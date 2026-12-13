@@ -13,6 +13,8 @@ initSentry();
 
 const container = document.getElementById("root")!;
 const root = createRoot(container);
+// Helmet supplies the title after the app mounts.
+document.head.querySelector("title[data-static-title]")?.remove();
 root.render(
   <StrictMode>
     <ReactQueryProvider>

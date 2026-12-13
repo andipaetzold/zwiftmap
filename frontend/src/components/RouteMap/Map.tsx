@@ -144,7 +144,7 @@ export function Map({ state, world, routeStreams, place }: Props) {
   );
 }
 
-function useFlyToBounds(mapRef: RefObject<MapType>) {
+function useFlyToBounds(mapRef: RefObject<MapType | null>) {
   const prefersReducedMotion = usePrefersReducedMotion();
   return useCallback(
     (bounds: LatLngBoundsExpression) => {
