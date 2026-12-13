@@ -82,7 +82,7 @@ function ShareActivity({ activity }: Props) {
 function ShareActivityAsImage({ activity }: Props) {
   const [loading, setLoading] = useState<boolean>(false);
   const addMessage = useAddMessage();
-  const pollInterval = useRef<number>();
+  const pollInterval = useRef<number | undefined>(undefined);
   const pollCounter = useRef(0);
 
   const reset = () => {
