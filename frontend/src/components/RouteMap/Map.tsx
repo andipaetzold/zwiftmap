@@ -1,6 +1,6 @@
-import { LatLngBounds, LatLngBoundsExpression, Map as MapType } from "leaflet";
-import { RefObject, useCallback, useEffect, useRef } from "react";
-import { LayerGroup, LayersControl, MapContainer, ZoomControl } from "react-leaflet";
+import { LatLngBounds, LatLngBoundsExpression } from "leaflet";
+import { useEffect, useRef } from "react";
+import { LayerGroup, LayersControl, MapContainer, useMap, ZoomControl } from "react-leaflet";
 import { World } from "zwift-data";
 import { worldConfigs } from "../../constants/worldConfigs";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
@@ -36,69 +36,10 @@ export function Map({ state, world, routeStreams, place }: Props) {
   usePrefetchRoads(state);
   const [overlay, setOverlay] = useSettings((state) => [state.overlay, state.setOverlay]);
 
-  const mapRef = useRef<MapType>(null);
-
-  useEffect(() => {
-    if (!mapRef.current) {
-      return;
-    }
-
-    const minZoom = mapRef.current.getBoundsZoom(world.bounds, false);
-    mapRef.current.setMinZoom(minZoom);
-    // TODO: do not depend on ref
-    // oxlint-disable-next-line react/exhaustive-deps
-  }, [mapRef.current, world.bounds]);
-
-  const flyToBounds = useFlyToBounds(mapRef);
-  const firstLoad = useRef<boolean>(true);
-
-  useEffect(() => {
-    if (!mapRef.current) {
-      return;
-    }
-
-    const worldConfig = worldConfigs[world.slug];
-
-    mapRef.current.invalidateSize();
-
-    if (["default", "fog"].includes(state.type)) {
-      if (firstLoad.current) {
-        mapRef.current.fitBounds(worldConfig.initialBounds, { animate: false });
-        firstLoad.current = false;
-      } else {
-        flyToBounds(worldConfig.initialBounds);
-      }
-    } else if (routeStreams) {
-      if (state.type === "custom-route" && !firstLoad.current) {
-        // only fly to custom route on first load
-      } else {
-        const bounds = getBounds(routeStreams.latlng);
-
-        if (firstLoad.current) {
-          mapRef.current.fitBounds(bounds, { animate: false });
-          firstLoad.current = false;
-        } else {
-          flyToBounds(bounds);
-        }
-      }
-    } else if (place) {
-      const bounds = new LatLngBounds(place.position, place.position);
-      if (firstLoad.current) {
-        mapRef.current.fitBounds(bounds, { animate: false });
-        firstLoad.current = false;
-      } else {
-        flyToBounds(bounds);
-      }
-    }
-    // TODO: do not depend on ref
-    // oxlint-disable-next-line react/exhaustive-deps
-  }, [mapRef.current, routeStreams, place, world, state.type, flyToBounds]);
-
   const worldConfig = worldConfigs[world.slug];
 
   return (
     <MapContainer
-      ref={mapRef}
       bounds={world.bounds}
       maxBounds={world.bounds}
       style={{ backgroundColor: worldConfig.backgroundColor }}
@@ -107,6 +48,7 @@ export function Map({ state, world, routeStreams, place }: Props) {
       className={styles.MapContainer}
       zoomControl={false}
     >
+      <MapViewport stateType={state.type} world={world} routeStreams={routeStreams} place={place} />
       <ZoomControl position="topright" />
       <WorldImage world={world} />
       <HoverStateOverlay />
@@ -144,20 +86,51 @@ export function Map({ state, world, routeStreams, place }: Props) {
   );
 }
 
-function useFlyToBounds(mapRef: RefObject<MapType | null>) {
+function MapViewport({
+  stateType,
+  world,
+  routeStreams,
+  place,
+}: Omit<Props, "state"> & { stateType: LocationState["type"] }) {
+  const map = useMap();
   const prefersReducedMotion = usePrefersReducedMotion();
-  return useCallback(
-    (bounds: LatLngBoundsExpression) => {
-      if (!mapRef.current) {
+  const firstLoad = useRef(true);
+
+  useEffect(() => {
+    const minZoom = map.getBoundsZoom(world.bounds, false);
+    map.setMinZoom(minZoom);
+  }, [map, world.bounds]);
+
+  useEffect(() => {
+    // The initial fit also applies when StrictMode replays the mounting effects.
+    firstLoad.current = true;
+  }, [map]);
+
+  useEffect(() => {
+    map.invalidateSize();
+
+    let bounds: LatLngBoundsExpression;
+    if (stateType === "default" || stateType === "fog") {
+      bounds = worldConfigs[world.slug].initialBounds;
+    } else if (routeStreams) {
+      // Keep the user's view while they edit a custom route.
+      if (stateType === "custom-route" && !firstLoad.current) {
         return;
       }
+      bounds = getBounds(routeStreams.latlng);
+    } else if (place) {
+      bounds = new LatLngBounds(place.position, place.position);
+    } else {
+      return;
+    }
 
-      if (prefersReducedMotion) {
-        mapRef.current.fitBounds(bounds, { animate: false });
-      } else {
-        mapRef.current.flyToBounds(bounds);
-      }
-    },
-    [mapRef, prefersReducedMotion],
-  );
+    if (firstLoad.current || prefersReducedMotion) {
+      map.fitBounds(bounds, { animate: false });
+    } else {
+      map.flyToBounds(bounds);
+    }
+    firstLoad.current = false;
+  }, [map, routeStreams, place, world, stateType, prefersReducedMotion]);
+
+  return null;
 }
