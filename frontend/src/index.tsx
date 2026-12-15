@@ -8,6 +8,9 @@ import { Head } from "./components/Head";
 import { ReactQueryProvider } from "./components/ReactQueryProvider";
 import "./index.scss";
 import { initSentry } from "./sentry";
+import { handlePreloadError } from "./preloadError";
+
+window.addEventListener("vite:preloadError", handlePreloadError);
 
 initSentry();
 
