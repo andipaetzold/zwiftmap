@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@google-cloud/firestore": "9.4.1",
-    "@google-cloud/logging-winston": "6.0.2",
+    "@google-cloud/logging-winston": "7.4.0",
     "@google-cloud/secret-manager": "8.1.0",
     "@google-cloud/storage": "7.22.0",
     "@mapbox/polyline": "1.2.1",
