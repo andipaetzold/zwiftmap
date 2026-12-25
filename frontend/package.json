@@ -83,7 +83,7 @@
     "cli-progress": "3.12.0",
     "happy-dom": "21.0.4",
     "pwa-asset-generator": "8.1.7",
-    "sass": "1.109.0",
+    "sass": "2.3.0",
     "schema-dts": "2.1.0",
     "tsx": "4.23.16",
     "typescript": "7.0.2",
