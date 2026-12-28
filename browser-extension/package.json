@@ -9,7 +9,7 @@
     "dev": "esbuild src/inject.ts src/script.ts --bundle --outdir=dist --watch"
   },
   "dependencies": {
-    "zwift-data": "1.51.0"
+    "zwift-data": "2.3.0"
   },
   "devDependencies": {
     "@types/adm-zip": "0.6.0",
