@@ -3,7 +3,9 @@ import { handlePreloadError } from "./preloadError";
 
 function preloadError() {
   const event = new Event("vite:preloadError", { cancelable: true });
-  handlePreloadError(event);
+  window.addEventListener("vite:preloadError", handlePreloadError);
+  window.dispatchEvent(event);
+  window.removeEventListener("vite:preloadError", handlePreloadError);
   return event;
 }
 
@@ -13,12 +15,13 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-it("only cancels the first failure and offers a manual reload on recurrence", () => {
+it("keeps failures observable, reloads only once, and offers a manual fallback", () => {
   const reload = vi.spyOn(window.location, "reload").mockImplementation(() => {
     expect(sessionStorage.length).toBe(1);
   });
 
-  expect(preloadError().defaultPrevented).toBe(true);
+  expect(preloadError().defaultPrevented).toBe(false);
+  expect(document.querySelector("dialog[open] button")).not.toBeNull();
   expect(preloadError().defaultPrevented).toBe(false);
   expect(preloadError().defaultPrevented).toBe(false);
   expect(reload).toHaveBeenCalledTimes(1);
@@ -26,6 +29,17 @@ it("only cancels the first failure and offers a manual reload on recurrence", ()
 
   document.querySelector("dialog button")?.dispatchEvent(new Event("click"));
   expect(reload).toHaveBeenCalledTimes(2);
+});
+
+it("preserves the original failure and manual fallback when reloading throws", () => {
+  const reload = vi.spyOn(window.location, "reload").mockImplementation(() => {
+    throw new DOMException("Navigation blocked");
+  });
+
+  expect(preloadError().defaultPrevented).toBe(false);
+  expect(preloadError().defaultPrevented).toBe(false);
+  expect(reload).toHaveBeenCalledTimes(1);
+  expect(document.querySelector("dialog[open] button")).not.toBeNull();
 });
 
 it.each(["getItem", "setItem"] as const)(
@@ -37,9 +51,7 @@ it.each(["getItem", "setItem"] as const)(
     const reload = vi.spyOn(window.location, "reload");
     expect(preloadError().defaultPrevented).toBe(false);
     expect(reload).not.toHaveBeenCalled();
-    expect(document.querySelector("dialog[open] button")?.textContent).toBe(
-      "Reload the page",
-    );
+    expect(document.querySelector("dialog[open] button")?.textContent).toBe("Reload the page");
   },
 );
 

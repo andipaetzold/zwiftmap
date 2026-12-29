@@ -10,13 +10,18 @@ function claimReload() {
   }
 }
 
-export function handlePreloadError(event: Event) {
+export function handlePreloadError() {
+  // Do not cancel the event: Vite would resolve the failed import with undefined,
+  // causing React.lazy to throw a secondary error instead of the original failure.
   if (claimReload()) {
-    event.preventDefault();
-    window.location.reload();
-    return;
+    try {
+      window.location.reload();
+    } catch {
+      // Keep the manual fallback available if navigation is blocked.
+    }
   }
 
+  // Reloading may be delayed or unsuccessful, so offer a fallback immediately.
   // Some lazy imports are outside the sidebar's error boundary.
   if (document.getElementById("preload-error")) return;
   const dialog = document.createElement("dialog");
