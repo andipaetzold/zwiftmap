@@ -11,7 +11,7 @@
   "devDependencies": {
     "husky": "9.1.7",
     "lint-staged": "17.7.1",
-    "oxfmt": "0.83.0",
+    "oxfmt": "0.84.0",
     "oxlint": "1.98.0"
   },
   "lint-staged": {
