@@ -86,7 +86,7 @@
     "sass": "1.109.0",
     "schema-dts": "2.1.0",
     "tsx": "4.23.16",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite": "8.4.6",
     "vite-plugin-pwa": "2.0.0",
     "vitest": "5.1.2"
